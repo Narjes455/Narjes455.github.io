@@ -25,11 +25,11 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--berry);outline-offset:2px}
 
 /* افتتاحية */
-#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background-color:#e7ccc5;background-image:linear-gradient(90deg,#d76c89 0 58%,#e7ccc5 58% 100%);background-repeat:repeat;transition:opacity .7s,visibility .7s}
+#intro{position:fixed;inset:0;z-index:50;background:var(--pink);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
 #intro.gone{opacity:0;visibility:hidden}
-#intro img{width:min(100vw,75vh);height:auto;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);animation:peek 1.2s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes peek{from{transform:translateY(30px) scale(.92);opacity:0}to{transform:none;opacity:1}}
-#intro .h{position:absolute;color:#fff;text-shadow:0 2px 6px rgba(122,21,48,.35);font-size:26px;animation:rise 2.4s ease-out both}
+#intro img{width:min(78vw,420px);border-radius:8px;animation:pop 1.1s cubic-bezier(.3,1.6,.5,1) both}
+#intro .h{position:absolute;color:var(--cream);font-size:26px;animation:rise 2.4s ease-out both}
+#intro small{position:absolute;bottom:12vh;color:var(--cream);font-weight:700;letter-spacing:.5px;animation:fade 1s .8s both}
 @keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(40px) scale(.5);opacity:0}50%{opacity:1}to{transform:translateY(-120px) scale(1.1);opacity:0}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -138,10 +138,11 @@ footer p{margin:6px 0}
 <body>
 
 <div id="intro" aria-hidden="true">
-  <img id="introImg" src="img/intro.jpg" alt="">
-  <span class="h" style="right:16%;top:70%">♥</span>
-  <span class="h" style="left:14%;top:74%;animation-delay:.5s">♥</span>
-  <span class="h" style="left:46%;top:78%;animation-delay:1s;font-size:18px">♥</span>
+  <img src="img/logo.jpg" alt="">
+  <span class="h" style="right:22%;top:58%">♥</span>
+  <span class="h" style="left:20%;top:62%;animation-delay:.4s">♥</span>
+  <span class="h" style="left:46%;top:66%;animation-delay:.8s;font-size:18px">♥</span>
+  <small>a little matcha love in every sip</small>
 </div>
 
 <header>
@@ -285,11 +286,7 @@ const status=()=>{
 status();setInterval(status,60000);
 
 // الافتتاحية
-const fitStripes=()=>{const i=$('introImg'),r={left:i.offsetLeft,width:i.offsetWidth};if(!r.width)return;const s=r.width/960,P=200*s;
-  $('intro').style.backgroundSize=P+'px 100%';$('intro').style.backgroundPosition=(r.left+80*s)+'px 0';};
-$('introImg').complete?fitStripes():$('introImg').addEventListener('load',fitStripes);
-addEventListener('resize',fitStripes);
-setTimeout(()=>$('intro').classList.add('gone'),2800);
+setTimeout(()=>$('intro').classList.add('gone'),2300);
 $('intro').onclick=()=>$('intro').classList.add('gone');
 
 $('f').addEventListener('submit',e=>{
