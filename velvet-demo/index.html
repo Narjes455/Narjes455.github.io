@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velvet Swan | اطلب ماتشتك</title>
+<meta name="theme-color" content="#fdfcf6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600&family=Marcellus+SC&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, soft, a little romantic — "Made for slow moments"
+   IDEA: the brand's own pinstripe cup sleeve + the line-art swan + the red "love love love" heart sticker
+   COLOUR and TYPE: cream #fdfcf6 with grey pinstripes, maroon #4e1f1a ink, matcha green + heart red as accents; Marcellus SC for English caps like their tagline
+   LAYOUT: phone-first ordering page; demo switcher for customer / cashier / admin */
+:root{color-scheme:light;
+--cream:#fdfcf6;--stripe:#e7e4dd;--ink:#4e1f1a;--ink2:#7a3a30;--mute:#8a7470;--line:#ebe5da;--card:#fffefa;
+--green:#5f8f35;--green2:#e9f1dc;--heart:#cf2f3d;--blue:#8e9cc0;--ok:#2f7d4f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.65 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;
+ background:var(--cream) repeating-linear-gradient(90deg,transparent 0 46px,var(--stripe) 46px 50px)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.en{font-family:"Marcellus SC",serif;letter-spacing:.06em;direction:ltr;unicode-bidi:isolate}
+.hide{display:none!important}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;transition:opacity 1s,visibility 1s;
+ background:var(--cream) repeating-linear-gradient(90deg,transparent 0 46px,var(--stripe) 46px 50px)}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .swan{width:clamp(110px,28vw,170px);display:block;margin:0 auto}
+.swan path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#intro .swan path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.2s ease forwards}
+#intro .swan path:nth-child(n+3){animation-delay:.9s;animation-duration:1.6s}
+#intro .wm{width:clamp(190px,52vw,300px);margin:6px auto 0;display:block;opacity:0;animation:rise 1.4s 1.6s ease forwards}
+#intro .tag{font-size:clamp(13px,3.6vw,18px);margin-top:10px;opacity:0;animation:rise 1.2s 2.4s ease forwards;line-height:1.5}
+#intro .slow{color:var(--mute);font-size:14px;margin-top:16px;opacity:0;animation:rise 1.2s 3s ease forwards}
+#intro .skip{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px;padding:12px 22px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-8px) rotate(var(--r,0deg))}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* demo switcher */
+nav.demo{position:sticky;top:0;z-index:20;background:#4e1f1aee;color:#fdfcf6;backdrop-filter:blur(6px)}
+nav.demo .wrap{display:flex;align-items:center;gap:6px;padding-block:8px;flex-wrap:wrap}
+nav.demo span{font-size:12px;opacity:.75;margin-inline-end:auto}
+nav.demo button{padding:6px 14px;border-radius:99px;font-size:14px;color:#fdfcf6;position:relative}
+nav.demo button.on{background:#fdfcf6;color:var(--ink)}
+.dot{position:absolute;top:-2px;left:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--heart);color:#fff;font:600 11px/18px "Readex Pro";font-style:normal}
+
+/* hero */
+.hero{padding:34px 0 18px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.hero .wm{width:min(250px,60vw);display:block}
+.hero .tagl{font-size:15px;margin:4px 0 14px}
+.hero h1{font-size:clamp(24px,4.4vw,36px);font-weight:500;line-height:1.35;margin:0 0 8px}
+.hero p{color:var(--mute);margin:0 0 16px;max-width:42ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ok);font-style:normal}
+.chip.closed i{background:var(--heart)}
+.cups{position:relative;height:330px}
+.cups img{position:absolute;height:250px;filter:drop-shadow(0 14px 18px #4e1f1a22);animation:float 6s ease-in-out infinite}
+.cups img:nth-child(1){right:2%;top:40px;--r:-5deg;transform:rotate(-5deg)}
+.cups img:nth-child(2){left:2%;top:46px;--r:5deg;transform:rotate(5deg);animation-delay:-2s}
+.cups img:nth-child(3){left:50%;top:0;height:290px;margin-left:-110px;z-index:2;animation-delay:-4s}
+
+.ribbon{background:var(--ink);color:var(--cream);margin:10px 0 0}
+.ribbon .wrap{display:flex;gap:14px;align-items:center;padding-block:14px}
+.ribbon svg{flex:none;width:56px}
+.ribbon b{display:block;font-weight:500}
+.ribbon small{opacity:.8}
+
+/* menu */
+.cats{position:sticky;top:46px;z-index:10;background:#fdfcf6f2;border-bottom:1px solid var(--line)}
+.cats .wrap{display:flex;gap:8px;padding-block:10px}
+.cats button{padding:7px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.cats button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.sec{padding:22px 0 6px;scroll-margin-top:110px}
+.sec h2{font-weight:500;font-size:22px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+.sec h2 .en{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:start;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;position:relative}
+.item:hover{transform:translateY(-3px);box-shadow:0 14px 30px #4e1f1a14}
+.item .pic{height:210px;display:grid;place-items:center;background:#f7f3ea repeating-linear-gradient(90deg,transparent 0 22px,#ece6da 22px 24px);position:relative}
+.item .pic img{height:190px;filter:drop-shadow(0 8px 10px #4e1f1a22);transition:transform .4s}
+.item:hover .pic img{transform:scale(1.05) rotate(-2deg)}
+.item .pic img.photo{height:100%!important;width:100%;object-fit:cover;filter:none}
+.item .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.item h3{margin:0;font-size:18px;font-weight:500}
+.item .enn{font-size:12px;color:var(--mute)}
+.item p{margin:4px 0 8px;font-size:14px;color:var(--mute);flex:1}
+.item .row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:600;font-size:19px}.price small{font-size:12px;font-weight:400}
+.add{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:22px;line-height:1}
+.heart{position:absolute;top:10px;left:10px;width:54px;height:50px;display:grid;place-items:center;color:#fff;font:9px/1.15 "Marcellus SC",serif;text-align:center;animation:beat 2.6s infinite}
+.heart svg{position:absolute;inset:0;width:100%;height:100%}
+.heart span{position:relative;margin-top:-4px}
+.item.out{opacity:.55}.item.out .pic img{filter:grayscale(1)}
+.badge{font-size:12px;background:#f3e4e2;color:var(--heart);padding:3px 10px;border-radius:99px}
+.icechip{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--green);background:var(--green2);border-radius:99px;padding:2px 9px;margin-top:4px;align-self:flex-start}
+.info{margin:24px 0 90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.info b{display:block;font-weight:500}.info small{color:var(--mute)}
+.info a{color:var(--ink)}
+
+/* cart & sheet */
+.cartbar{position:fixed;bottom:16px;left:50%;transform:translate(-50%,140%);z-index:30;background:var(--ink);color:var(--cream);border-radius:99px;padding:10px 12px 10px 22px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px #4e1f1a55;transition:transform .35s;width:min(420px,92vw)}
+.cartbar{visibility:hidden}.cartbar.show{transform:translate(-50%,0);visibility:visible}
+.cartbar .n{background:var(--cream);color:var(--ink);border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;font-weight:600}
+.cartbar span:nth-child(2){flex:1;text-align:start}
+.veil{position:fixed;inset:0;z-index:50;background:#2a0f0c66;display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.3s}
+.veil.show{opacity:1;visibility:visible}
+.sheet{background:var(--cream);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:24px 20px 22px;position:relative;transform:translateY(30px);transition:transform .3s}
+.veil.show .sheet{transform:none}
+@media(min-width:700px){.veil{align-items:center}.sheet{border-radius:26px}}
+.sheet h3{margin:0 0 2px;font-size:22px;font-weight:500}
+.x{position:absolute;top:12px;left:14px;width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:22px;line-height:1}
+.ihead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.ihead img{height:120px;flex:none;filter:drop-shadow(0 8px 10px #4e1f1a22)}
+.ihead img.photo{height:110px;width:90px;object-fit:cover;border-radius:14px;filter:none}
+.lbl{font-weight:500;margin:16px 0 8px}
+.ice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ice button{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px}
+.ice button small{font-size:12px;color:var(--mute)}
+.ice button.on{border-color:var(--green);background:var(--green2)}
+.ice svg{height:58px}
+.ice svg .cup{fill:#fff;stroke:var(--ink);stroke-width:2}
+.ice svg .liq{fill:#8fb85c}
+.ice svg .cube{fill:#d6eef4;stroke:#6aa6b6;stroke-width:1.5}
+.row2{display:flex;justify-content:space-between;align-items:center}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.f{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+.f input,.f textarea{display:block;width:100%;margin-top:4px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta{display:block;width:100%;margin-top:18px;padding:14px;border-radius:99px;background:var(--ink);color:var(--cream);font-size:17px;font-weight:500}
+.cta:disabled{opacity:.4;cursor:not-allowed}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line small{display:block;color:var(--green);font-size:13px}
+.line .qty b{white-space:nowrap}
+.line .qty button{width:28px;height:28px;font-size:16px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes button{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px}
+.modes button small{color:var(--mute);font-size:12px;text-align:center}
+.modes button.on{border-color:var(--ink);background:#f6ece8}
+.modes svg{height:28px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.fee{background:#f6ece8;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+.warn{background:#fdf0ea;border:1px solid #f1cfc3;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:10px}
+
+/* tracking */
+.track{text-align:center}
+.track .no{font-family:"Marcellus SC",serif;font-size:42px;line-height:1.1}
+.track .swan{width:96px;margin:8px auto 0;display:block}
+.track .swan.glide{animation:float 3s ease-in-out infinite}
+.steps{display:flex;justify-content:space-between;margin:18px 0 6px;position:relative}
+.steps:before{content:"";position:absolute;top:14px;right:12%;left:12%;height:2px;background:var(--line)}
+.steps div{position:relative;flex:1;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:4px}
+.steps i{width:30px;height:30px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
+.steps .done i{background:var(--green);border-color:var(--green);color:#fff}
+.steps .cur i{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.steps .cur{color:var(--ink);font-weight:500}
+
+/* staff */
+.staff{padding:26px 0 60px}
+.staff h2{font-weight:500;margin:0}
+.sub{color:var(--mute);margin:2px 0 18px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ord.fresh{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.94);box-shadow:0 0 0 6px #cf2f3d33}}
+.ord .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ord .top b{font-family:"Marcellus SC",serif;font-size:20px;margin-inline-end:auto}
+.pill{font-size:12px;padding:2px 10px;border-radius:99px;background:#f1ece3}
+.pill.del{background:#e8ecf6;color:#3d4f86}
+.st-new{background:#fbe3e5;color:var(--heart)}.st-prep{background:var(--green2);color:var(--green)}.st-ready{background:#fff1cf;color:#8a6510}
+.ord ul{margin:4px 0;padding:0 18px 0 0;font-size:15px}
+.ord li em{font-style:normal;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--green2);color:var(--green);margin-inline-start:4px}
+.ord li em.sep{background:#d9eef3;color:#2a6f80;font-weight:600}
+.ord .addr{font-size:14px;background:#f4f6fb;border-radius:12px;padding:8px 10px}
+.feeIn{display:flex;gap:6px;align-items:center}
+.feeIn input{width:90px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.feeIn button{padding:7px 12px;border-radius:10px;background:#e8ecf6;color:#3d4f86;font-size:14px}
+.go{padding:10px;border-radius:14px;background:var(--ink);color:var(--cream);margin-top:4px}
+.go:disabled{opacity:.35;cursor:not-allowed}
+.empty{color:var(--mute);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:20px;background:var(--card)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi small{color:var(--mute);display:block}.kpi b{font-size:24px;font-weight:500}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.panel h3{margin:0 0 10px;font-weight:500;font-size:18px}
+.bar{display:grid;grid-template-columns:8em 1fr 2.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar div{height:10px;background:#f1ece3;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:6px}
+.split{display:flex;height:18px;border-radius:9px;overflow:hidden;margin:6px 0}
+.split i{display:block;height:100%}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:6px}
+.tog{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tog span{flex:1}
+.sw{width:46px;height:26px;border-radius:99px;background:var(--green);position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.off{background:#d9d2c6}.sw.off:after{right:23px}
+
+footer{border-top:1px solid var(--line);background:#fdfcf6e8}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:16px;font-size:13px;color:var(--mute)}
+footer a{color:var(--ink)}
+
+@media(max-width:700px){
+ .hero .wrap{grid-template-columns:1fr}
+ .cups{height:250px;order:-1}
+ .cups img{height:190px}.cups img:nth-child(3){height:220px;margin-left:-84px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .item .pic{height:160px}.item .pic img{height:146px}
+ .item h3{font-size:16px}.item p{font-size:13px}
+ .heart{width:44px;height:40px;font-size:7.5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro .swan path{stroke-dashoffset:0}#intro .wm,#intro .tag,#intro .slow{opacity:1}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="دخول">
+  <div>
+    <svg class="swan" viewBox="0 0 200 200" aria-hidden="true"><path d="M70 186C34 156 36 108 70 82C96 60 98 30 80 19C66 11 50 19 51 34L38 47L55 42"/><path d="M70 186C112 196 158 182 176 146"/><path d="M176 146C178 120 170 98 154 82C150 118 128 142 98 152"/><path d="M168 108C158 132 136 150 108 160"/><path d="M178 128C164 150 142 166 116 172"/></svg>
+    <img class="wm" src="wordmark.webp" alt="Velvet Swan">
+    <div class="tag en">VELVET MATCHA CRAFTED<br>ONLY FOR YOU</div>
+    <div class="slow en">Made for slow moments</div>
+  </div>
+  <button class="skip" id="skip">اضغط للدخول</button>
+</div>
+
+<nav class="demo" aria-label="وضع العرض"><div class="wrap">
+  <span>نسخة عرض تجريبية</span>
+  <button data-v="cust" class="on">العميل</button>
+  <button data-v="cash">الكاشير <em class="dot hide" id="newDot"></em></button>
+  <button data-v="admin">الإدارة</button>
+</div></nav>
+
+<main id="cust">
+  <header class="hero"><div class="wrap">
+    <div>
+      <img class="wm" src="wordmark.webp" alt="Velvet Swan">
+      <div class="tagl en">VELVET MATCHA CRAFTED ONLY FOR YOU</div>
+      <h1>ماتشا ناعمة كالمخمل، محضّرة لك أنت</h1>
+      <p>اختر ماتشتك، وقل لنا تبي الثلج داخل الكوب أو منفصل عشان توصلك بنفس طعمها. استلمها من المحل أو خلّ المندوب يجيبها لك.</p>
+      <div class="chips">
+        <span class="chip" id="openChip"><i></i><b id="openTxt" style="font-weight:500">مفتوح الحين</b></span>
+        <span class="chip">من 9 صباحاً حتى 10 مساءً</span>
+      </div>
+    </div>
+    <div class="cups" aria-hidden="true">
+      <img src="strawberry.webp" alt=""><img src="mango.webp" alt=""><img src="brulee.webp" alt="">
+    </div>
+  </div></header>
+
+  <div class="ribbon"><div class="wrap">
+    <svg viewBox="0 0 80 50" fill="none" stroke="#fdfcf6" stroke-width="2" stroke-linejoin="round"><path d="M6 8h22l-3 38H9z"/><path d="M8 24h18"/><rect x="11" y="27" width="6" height="6" fill="#bfe3ec" stroke="none"/><path d="M38 25h8"/><path d="M42 21l4 4-4 4"/><path d="M54 18h20l-2 28H56z"/><rect x="57" y="24" width="7" height="7" fill="#bfe3ec" stroke="none"/><rect x="64" y="33" width="7" height="7" fill="#bfe3ec" stroke="none"/></svg>
+    <div><b>ماتشتك ما تذوب في الطريق</b><small>مع كل كوب ماتشا تختار: الثلج داخل الكوب، أو في كوب منفصل تضيفه وقت ما تشرب.</small></div>
+  </div></div>
+
+  <div class="cats"><div class="wrap" id="cats"></div></div>
+  <div class="wrap" id="menu"></div>
+  <div class="wrap info">
+    <div><b>أوقات الدوام</b><small>يومياً من 9 صباحاً حتى 10 مساءً</small></div>
+    <div><b>الاستلام</b><small>من المحل B15، أو توصيل مع مندوب والسعر حسب منطقتك</small></div>
+    <div><b>تواصل معنا</b><small><a href="tel:0509759287" class="en">0509759287</a></small></div>
+  </div>
+</main>
+
+<section id="cash" class="staff wrap hide">
+  <h2>شاشة الكاشير</h2>
+  <p class="sub">الطلبات توصل هنا لحظياً. «ثلج منفصل» مميز بلون أزرق عشان ما ينسى. طلبات التوصيل: حدد رسوم المنطقة قبل التحضير وتوصل للعميل مباشرة.</p>
+  <div class="board" id="board"></div>
+</section>
+
+<section id="admin" class="staff wrap hide">
+  <h2>لوحة الإدارة</h2>
+  <p class="sub">ملخص اليوم، وتوقيف أي صنف لما يخلص بضغطة.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="panel"><h3>الأكثر طلباً اليوم</h3><div id="top"></div></div>
+  <div class="panel"><h3>اختيار الثلج في طلبات الماتشا</h3><div id="iceStat"></div></div>
+  <div class="panel"><h3>توفر الأصناف</h3><div id="avail"></div>
+    <p class="note">المنيو والأسعار تُعدّل من جدول Google Sheets خاص بالمحل، وتتحدث في الموقع مباشرة.</p></div>
+</section>
+
+<button class="cartbar" id="cartbar"><span class="n" id="cartN">0</span><span>عرض السلة</span><b id="cartT">0 ر.س</b></button>
+<div class="veil" id="veil"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<footer><div class="wrap">
+  <span><span class="en">Velvet Swan</span> · <span class="en">Made for slow moments</span> · <a href="tel:0509759287">0509759287</a></span>
+  <a href="https://narjes455.github.io/" target="_blank" rel="noopener">تطوير نرجس العمري</a>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const CATS=[['matcha','الماتشا','Matcha'],['coffee','القهوة','Coffee']];
+const MENU=[
+ {id:'classic',cat:'matcha',name:'الكلاسيك',en:'Classic Matcha',desc:'ماتشا مخفوقة فوق حليب بارد، ناعمة وبسيطة',price:14,img:'classic.webp',fav:false},
+ {id:'straw',cat:'matcha',name:'الفراولة',en:'Strawberry Matcha',desc:'ماتشا مع حليب الفراولة وكريمة فراولة ورشة ماتشا',price:16,img:'strawberry.webp',fav:true},
+ {id:'brulee',cat:'matcha',name:'ماتشا بروليه',en:'Matcha Brûlée',desc:'ماتشا تحت طبقة كريمة بروليه بسكر مكرمل مقرمش',price:18,img:'brulee.webp',fav:true},
+ {id:'mango',cat:'matcha',name:'ماتشا مانجو',en:'Mango Matcha',desc:'ماتشا مع مانجو وكريمة مانجو وقطع مانجو طازجة',price:17,img:'mango.webp',fav:false},
+ {id:'v60',cat:'coffee',name:'قهوة V60',en:'V60 Coffee',desc:'قهوة مختصة مقطّرة على مهل',price:12,img:'v60.webp',photo:true}];
+const ICE={in:'الثلج داخل الكوب',sep:'ثلج منفصل'};
+const byId=id=>MENU.find(m=>m.id===id);
+const fmt=n=>(Math.round(n*100)/100).toString()+' ر.س';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SWAN=`<path d="M70 186C34 156 36 108 70 82C96 60 98 30 80 19C66 11 50 19 51 34L38 47L55 42"/><path d="M70 186C112 196 158 182 176 146"/><path d="M176 146C178 120 170 98 154 82C150 118 128 142 98 152"/><path d="M168 108C158 132 136 150 108 160"/><path d="M178 128C164 150 142 166 116 172"/>`;
+const HEART=`<svg viewBox="0 0 54 50"><path d="M27 47C10 34 2 25 2 15A12 12 0 0 1 27 9a12 12 0 0 1 25 6c0 10-8 19-25 32z" fill="#cf2f3d"/></svg>`;
+
+// hours (Riyadh)
+function isOpen(){const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Riyadh'}).format(new Date());return h>=9&&h<22}
+function renderOpen(){const o=isOpen();$('#openChip').classList.toggle('closed',!o);$('#openTxt').textContent=o?'مفتوح الحين':'مغلق الحين · نفتح 9 الصبح'}
+
+// state
+let cart=[],orders=[],seq=104,soldOut=new Set(),view='cust',myOrder=null,unseen=0,mode='pickup';
+const now=Date.now();
+orders.push({no:101,name:'ريم',mode:'pickup',items:[{id:'brulee',qty:1,ice:'sep'},{id:'v60',qty:1}],st:'done',t:now-36e5});
+orders.push({no:102,name:'أبو خالد',phone:'0551234567',mode:'del',area:'حي العزيزية',addr:'شارع الأمير نايف، عمارة 12',fee:15,items:[{id:'straw',qty:2,ice:'sep'},{id:'mango',qty:1,ice:'in'}],st:'prep',t:now-9e5});
+orders.push({no:103,name:'لمى',mode:'pickup',items:[{id:'classic',qty:1,ice:'in'},{id:'brulee',qty:1,ice:'in'}],st:'new',t:now-2e5});
+const lineTotal=l=>byId(l.id).price*l.qty;
+const subTotal=o=>o.items.reduce((s,l)=>s+lineTotal(l),0);
+const orderTotal=o=>subTotal(o)+(o.mode==='del'&&o.fee?o.fee:0);
+
+// menu
+let curCat='matcha';
+function renderMenu(){
+ $('#cats').innerHTML=CATS.map(([k,n])=>`<button data-c="${k}" class="${k===curCat?'on':''}">${n}</button>`).join('');
+ $('#menu').innerHTML=CATS.map(([k,n,en])=>`<section class="sec" id="s-${k}"><h2>${n}<span class="en">${en}</span></h2><div class="grid">${MENU.filter(m=>m.cat===k).map(m=>{
+  const out=soldOut.has(m.id);
+  return `<button class="item ${out?'out':''}" data-id="${m.id}" ${out?'aria-disabled="true"':''}><div class="pic"><img src="${m.img}" alt="${m.name}" class="${m.photo?'photo':''}" loading="lazy">${m.fav&&!out?`<span class="heart">${HEART}<span>love<br>love<br>love</span></span>`:''}</div>
+  <div class="body"><h3>${m.name}</h3><span class="enn en">${m.en}</span><p>${m.desc}</p>${m.cat==='matcha'?'<span class="icechip">خيار ثلج منفصل</span>':''}<div class="row" style="margin-top:8px"><span class="price">${m.price} <small>ر.س</small></span>${out?'<span class="badge">نفدت اليوم</span>':'<span class="add" aria-hidden="true">+</span>'}</div></div></button>`}).join('')}</div></section>`).join('');
+}
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;curCat=b.dataset.c;
+ document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b));
+ const t=$('#s-'+curCat);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-110,behavior:'smooth'})};
+$('#menu').onclick=e=>{const b=e.target.closest('.item');if(!b||soldOut.has(b.dataset.id))return;openItem(b.dataset.id)};
+
+function sheet(html){$('#sheet').innerHTML='<button class="x" data-close aria-label="إغلاق">×</button>'+html;$('#veil').classList.add('show')}
+function close(){$('#veil').classList.remove('show')}
+$('#veil').onclick=e=>{if(e.target.id==='veil'||e.target.closest('[data-close]'))close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const cupIn=`<svg viewBox="0 0 50 60"><path class="cup" d="M8 6h34l-4 50H12z"/><path class="liq" d="M10 18h30l-3 36H13z"/><rect class="cube" x="15" y="22" width="9" height="9" rx="2"/><rect class="cube" x="26" y="28" width="9" height="9" rx="2"/><rect class="cube" x="17" y="36" width="9" height="9" rx="2"/></svg>`;
+const cupSep=`<svg viewBox="0 0 90 60"><path class="cup" d="M6 6h34l-4 50H10z"/><path class="liq" d="M8 18h30l-3 36H11z"/><path class="cup" d="M54 22h28l-3 34H57z"/><rect class="cube" x="58" y="32" width="9" height="9" rx="2"/><rect class="cube" x="68" y="40" width="9" height="9" rx="2"/><rect class="cube" x="60" y="44" width="8" height="8" rx="2"/></svg>`;
+
+function openItem(id){
+ const m=byId(id);let q=1,ice='in';const mt=m.cat==='matcha';
+ sheet(`<div class="ihead"><img src="${m.img}" alt="" class="${m.photo?'photo':''}"><div><h3>${m.name}</h3><div class="en" style="color:var(--mute);font-size:13px">${m.en}</div><p style="color:var(--mute);margin:6px 0 0;font-size:14px">${m.desc}</p></div></div>
+ ${mt?`<p class="lbl">الثلج</p><div class="ice"><button data-ice="in" class="on">${cupIn}${ICE.in}<small>جاهزة تشربها على طول</small></button><button data-ice="sep">${cupSep}${ICE.sep}<small>توصلك ثقيلة وما تذوب</small></button></div>`:''}
+ <div class="row2" style="margin-top:18px"><span>الكمية</span><div class="qty"><button data-q="-1" aria-label="أقل">−</button><b id="q">1</b><button data-q="1" aria-label="أكثر">+</button></div></div>
+ <button class="cta" id="addBtn">أضف للسلة · <span id="ip">${fmt(m.price)}</span></button>`);
+ $('#sheet').onclick=e=>{
+  const ib=e.target.closest('[data-ice]');if(ib){ice=ib.dataset.ice;document.querySelectorAll('.ice button').forEach(x=>x.classList.toggle('on',x===ib));return}
+  const b=e.target.closest('[data-q]');if(b){q=Math.max(1,q+ +b.dataset.q);$('#q').textContent=q;$('#ip').textContent=fmt(m.price*q);return}
+  if(e.target.closest('#addBtn')){const l={id,qty:q};if(mt)l.ice=ice;const same=cart.find(x=>x.id===id&&x.ice===l.ice);same?same.qty+=q:cart.push(l);close();renderCart()}};
+}
+function renderCart(){
+ const n=cart.reduce((s,l)=>s+l.qty,0);$('#cartN').textContent=n;$('#cartT').textContent=fmt(cart.reduce((s,l)=>s+lineTotal(l),0));
+ $('#cartbar').classList.toggle('show',n>0&&view==='cust');
+}
+$('#cartbar').onclick=openCart;
+function openCart(){
+ const tot=cart.reduce((s,l)=>s+lineTotal(l),0);const open=isOpen();
+ sheet(`<h3>سلتك</h3>
+ ${cart.map((l,i)=>`<div class="line"><div>${l.qty} × ${byId(l.id).name}${l.ice?`<small>${ICE[l.ice]}</small>`:''}</div><div class="qty"><b>${fmt(lineTotal(l))}</b><button data-del="${i}" aria-label="حذف">×</button></div></div>`).join('')}
+ <p class="lbl" style="margin-top:18px">كيف تبي تستلم؟</p>
+ <div class="modes">
+  <button data-m="pickup" class="${mode==='pickup'?'on':''}"><svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l3-8h26l3 8M4 11v14h32V11M4 11h32"/><rect x="15" y="16" width="10" height="9"/></svg>استلام من المحل<small>المحل B15، تجي وتاخذها جاهزة</small></button>
+  <button data-m="del" class="${mode==='del'?'on':''}"><svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h6l4-10h10l4 10h8"/><circle cx="10" cy="22" r="4"/><circle cx="36" cy="22" r="4"/><path d="M26 10h8v6"/></svg>توصيل مع مندوب<small>السعر يتحدد حسب منطقتك</small></button>
+ </div>
+ <form id="f">
+  <div class="two"><label class="f">الاسم<input id="nm" required autocomplete="name"></label><label class="f">الجوال<input id="ph" required inputmode="tel" pattern="05[0-9]{8}" placeholder="05xxxxxxxx"></label></div>
+  <div id="delF" class="${mode==='del'?'':'hide'}">
+   <label class="f">الحي<input id="ar" placeholder="مثال: حي العزيزية"></label>
+   <label class="f">العنوان أو رابط الموقع<input id="ad" placeholder="الشارع، رقم البيت، أو رابط خرائط"></label>
+   <div class="fee">رسوم التوصيل تختلف حسب المنطقة. بعد ما ترسل الطلب نحدد لك السعر ويظهر في صفحة طلبك قبل ما نبدأ التحضير.</div>
+  </div>
+  <label class="f">ملاحظة<input id="nt" placeholder="مثال: حلا أقل"></label>
+  ${open?'':'<div class="warn">مغلقين الحين. نستقبل الطلبات من 9 صباحاً حتى 10 مساءً، وتقدر ترسل طلبك ونجهزه أول ما نفتح.</div>'}
+  <div class="line" style="border:0;font-weight:600;font-size:18px;margin-top:8px"><span>الإجمالي${mode==='del'?' <small style="display:inline;color:var(--mute);font-weight:400">+ التوصيل</small>':''}</span><span>${fmt(tot)}</span></div>
+  <button class="cta" ${cart.length?'':'disabled'}>أرسل الطلب · الدفع عند الاستلام</button>
+ </form>`);
+ $('#sheet').onclick=e=>{
+  const d=e.target.closest('[data-del]');if(d){cart.splice(+d.dataset.del,1);renderCart();cart.length?openCart():close();return}
+  const m=e.target.closest('[data-m]');if(m){keep();mode=m.dataset.m;openCart();restore()}};
+ $('#f').onsubmit=e=>{e.preventDefault();
+  if(mode==='del'&&(!$('#ar').value.trim()||!$('#ad').value.trim())){(!$('#ar').value.trim()?$('#ar'):$('#ad')).focus();return}
+  const o={no:seq++,name:$('#nm').value.trim(),phone:$('#ph').value.trim(),mode,area:mode==='del'?$('#ar').value.trim():'',addr:mode==='del'?$('#ad').value.trim():'',fee:null,note:$('#nt').value.trim(),items:cart.map(l=>({...l})),st:'new',t:Date.now(),fresh:true};
+  orders.unshift(o);myOrder=o;cart=[];renderCart();unseen++;badge();renderStaff();showTrack()};
+}
+let kept={};const keep=()=>['nm','ph','ar','ad','nt'].forEach(k=>{const el=$('#'+k);if(el)kept[k]=el.value});
+const restore=()=>['nm','ph','ar','ad','nt'].forEach(k=>{const el=$('#'+k);if(el&&kept[k])el.value=kept[k]});
+
+const STEPS=[['new','استلمنا طلبك'],['prep','نحضّرها لك'],['ready','جاهزة'],['done','تم التسليم']];
+function showTrack(){
+ const o=myOrder;if(!o)return;const idx=STEPS.findIndex(s=>s[0]===o.st);const del=o.mode==='del';
+ const msgs=[del&&o.fee==null?`وصلنا طلبك يا ${esc(o.name)}، نحدد رسوم التوصيل لمنطقتك الحين`:`وصلنا طلبك يا ${esc(o.name)}، دقايق ونبدأ فيه`,
+  'نحضّر ماتشتك على مهل، لحظتك الهادية قرّبت',
+  del?'طلبك جاهز وطلع مع المندوب':'طلبك جاهز، تفضل للمحل B15',
+  'بالعافية! نشوفك في لحظة هادية ثانية'];
+ sheet(`<div class="track"><small style="color:var(--mute)">رقم طلبك</small><div class="no">#${o.no}</div>
+ <svg class="swan ${idx===1||idx===2?'glide':''}" viewBox="0 0 200 200" aria-hidden="true">${SWAN}</svg>
+ <p style="font-weight:500;font-size:18px;margin:6px 0 0">${msgs[idx]}</p>
+ <div class="steps">${STEPS.map((s,i)=>`<div class="${i<idx?'done':i===idx?'cur':''}"><i>${i<idx?'✓':i+1}</i>${s[1]}</div>`).join('')}</div>
+ <div style="text-align:start;margin-top:12px">${o.items.map(l=>`<div class="line"><div>${l.qty} × ${byId(l.id).name}${l.ice?`<small>${ICE[l.ice]}</small>`:''}</div><b>${fmt(lineTotal(l))}</b></div>`).join('')}
+ ${del?`<div class="line"><div>التوصيل<small style="color:var(--mute)">${esc(o.area)}</small></div><b>${o.fee==null?'يُحدد الحين…':fmt(o.fee)}</b></div>`:''}
+ <div class="line" style="border:0;font-weight:600"><span>الإجمالي</span><span>${fmt(orderTotal(o))}${del&&o.fee==null?' + التوصيل':''}</span></div></div>
+ <p class="note">للتجربة: افتح «الكاشير» من الشريط فوق${del?'، حدد رسوم التوصيل،':''} وحرّك الطلب. الصفحة هنا تتحدث تلقائياً.</p>
+ <button class="cta" data-close>تمام</button></div>`);
+ $('#sheet').onclick=null;
+}
+
+// staff
+function badge(){const d=$('#newDot');d.textContent=unseen;d.classList.toggle('hide',!unseen)}
+const mins=t=>Math.max(0,Math.round((Date.now()-t)/6e4));
+const NEXT={new:['prep','ابدأ التحضير'],prep:['ready','جاهزة'],ready:['done','تم التسليم']};
+function renderStaff(){
+ const act=orders.filter(o=>o.st!=='done');
+ $('#board').innerHTML=act.length?act.map(o=>{const nx=NEXT[o.st];const stN=STEPS.find(s=>s[0]===o.st)[1];const del=o.mode==='del';const needFee=del&&o.fee==null;
+  return `<article class="ord ${o.fresh?'fresh':''}"><div class="top"><b>#${o.no}</b><span class="pill ${del?'del':''}">${del?'توصيل':'استلام من المحل'}</span><span class="pill st-${o.st}">${stN}</span></div>
+  <div style="font-size:14px;color:var(--mute)">${esc(o.name)}${o.phone?` · <span class="en">${esc(o.phone)}</span>`:''} · قبل ${mins(o.t)} د</div>
+  <ul>${o.items.map(l=>`<li>${l.qty} × ${byId(l.id).name}${l.ice?`<em class="${l.ice}">${ICE[l.ice]}</em>`:''}</li>`).join('')}</ul>
+  ${o.note?`<div style="font-size:14px">ملاحظة: ${esc(o.note)}</div>`:''}
+  ${del?`<div class="addr"><b>${esc(o.area)}</b><br>${esc(o.addr)}</div>
+   ${needFee?`<div class="feeIn"><span style="font-size:14px">رسوم التوصيل</span><input type="number" min="0" step="1" inputmode="numeric" id="fee-${o.no}" placeholder="ر.س"><button data-fee="${o.no}">اعتمد</button></div>`:`<div style="font-size:14px">رسوم التوصيل: <b>${fmt(o.fee)}</b></div>`}`:''}
+  <div class="row2"><span style="font-size:14px;color:var(--mute)">الدفع عند الاستلام</span><b>${fmt(orderTotal(o))}${needFee?' + توصيل':''}</b></div>
+  <button class="go" data-no="${o.no}" ${needFee?'disabled title="حدد رسوم التوصيل أول"':''}>${o.st==='ready'&&del?'سُلّم للمندوب':nx[1]}</button></article>`}).join(''):'<div class="empty">ما فيه طلبات حالياً</div>';
+ orders.forEach(o=>o.fresh=false);
+ renderAdmin();
+}
+$('#board').onclick=e=>{
+ const f=e.target.closest('[data-fee]');if(f){const o=orders.find(x=>x.no==f.dataset.fee);const v=parseFloat($('#fee-'+o.no).value);if(isNaN(v)||v<0){$('#fee-'+o.no).focus();return}o.fee=v;renderStaff();refreshTrack(o);return}
+ const b=e.target.closest('[data-no]');if(!b||b.disabled)return;const o=orders.find(x=>x.no==b.dataset.no);o.st=NEXT[o.st][0];renderStaff();refreshTrack(o)};
+function refreshTrack(o){if(myOrder===o&&view==='cust'&&$('#veil').classList.contains('show'))showTrack()}
+
+function renderAdmin(){
+ const tot=orders.reduce((s,o)=>s+orderTotal(o),0);const delN=orders.filter(o=>o.mode==='del').length;
+ $('#kpis').innerHTML=[['طلبات اليوم',orders.length],['المبيعات',fmt(tot)],['متوسط الطلب',fmt(orders.length?tot/orders.length:0)],['توصيل / استلام',`${delN} / ${orders.length-delN}`]].map(([k,v])=>`<div class="kpi"><small>${k}</small><b>${v}</b></div>`).join('');
+ const cnt={};let iin=0,isep=0;orders.forEach(o=>o.items.forEach(l=>{cnt[l.id]=(cnt[l.id]||0)+l.qty;if(l.ice==='in')iin+=l.qty;if(l.ice==='sep')isep+=l.qty}));
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);const mx=top.length?top[0][1]:1;
+ $('#top').innerHTML=top.map(([id,n])=>`<div class="bar"><span>${byId(id).name}</span><div><i style="width:${n/mx*100}%"></i></div><span>${n}</span></div>`).join('');
+ const T=iin+isep||1;
+ $('#iceStat').innerHTML=`<div class="split"><i style="width:${iin/T*100}%;background:var(--green)"></i><i style="width:${isep/T*100}%;background:#6aa6b6"></i></div>
+  <div class="legend"><span style="--c:var(--green)">${ICE.in}: ${iin} كوب</span><span style="--c:#6aa6b6">${ICE.sep}: ${isep} كوب</span></div>
+  <p class="note">يساعدك تعرفين كم كوب ثلج منفصل تجهزين، خصوصاً مع طلبات التوصيل.</p>`;
+ $('#avail').innerHTML=MENU.map(m=>`<div class="tog"><span>${m.name}</span><small style="color:var(--mute)">${soldOut.has(m.id)?'نفدت':'متوفر'}</small><button class="sw ${soldOut.has(m.id)?'off':''}" data-t="${m.id}" role="switch" aria-checked="${!soldOut.has(m.id)}" aria-label="${m.name}"></button></div>`).join('');
+}
+$('#avail').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const id=b.dataset.t;soldOut.has(id)?soldOut.delete(id):soldOut.add(id);renderAdmin();renderMenu()};
+
+document.querySelector('.demo').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;
+ document.querySelectorAll('.demo [data-v]').forEach(x=>x.classList.toggle('on',x===b));
+ ['cust','cash','admin'].forEach(v=>$('#'+v).classList.toggle('hide',v!==view));
+ if(view==='cash'){unseen=0;badge()}close();renderCart();renderStaff();scrollTo(0,0);
+ if(view==='cust'&&myOrder&&myOrder.st!=='done')setTimeout(showTrack,250)};
+
+const hideIntro=()=>$('#intro').classList.add('gone');
+$('#intro').onclick=hideIntro;setTimeout(hideIntro,5200);
+setInterval(()=>{renderOpen();if(view==='cash')renderStaff()},30000);
+renderOpen();renderMenu();renderStaff();renderCart();
+}
+</script>
+</body>
+</html>
