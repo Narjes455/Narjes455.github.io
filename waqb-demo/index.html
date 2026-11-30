@@ -7,6 +7,8 @@
 <title>محمصة وقب | اطلب كوبك</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: هادئ وواثق، محمصة تقدّم "لحظة هدوء" بعيد عن الزحمة
@@ -142,6 +144,8 @@ label{display:grid;gap:4px;margin-top:12px;font-size:15px;font-weight:500}
 .line img{width:56px;height:56px;border-radius:12px;object-fit:cover}
 .line .g{flex:1}.line small{color:var(--mute);display:block}
 .tot{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;font-family:"Readex Pro"}
+.map{height:240px;border-radius:14px;overflow:hidden;direction:ltr;margin-top:10px;background:var(--soft);border:1px solid var(--line);z-index:0}
+#geo{gap:8px}
 .dist{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
 .dist.bad{background:#fdecea;color:var(--warn)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0;text-align:center;font-size:13px}
@@ -464,39 +468,84 @@ function renderBar(){const n=cart.reduce((s,l)=>s+l.q,0);$("#bn").textContent=n;
 $("#barBtn").onclick=openCart;
 
 let form={name:"",phone:"",street:"",time:0},picked=false;
+const COORD={"القرينية":[21.318,39.262],"الفضلية":[21.345,39.225],"السنابل":[21.372,39.270],"الهدى":[21.402,39.240],"المشروع":[21.392,39.232],"الأجاويد":[21.356,39.292],"الجوهرة":[21.365,39.232],"الوزيرية":[21.400,39.258],"المحجر":[21.432,39.215],"العدل":[21.385,39.252],
+"الهنداوية":[21.468,39.180],"النزلة":[21.455,39.205],"القريات":[21.446,39.218],"الجامعة":[21.492,39.245],"الروابي":[21.448,39.250],"أبرق الرغامة":[21.535,39.265],"البغدادية":[21.495,39.192],"البلد":[21.485,39.187],"السليمانية":[21.505,39.258],"الفيحاء":[21.474,39.246],"الشرفية":[21.513,39.197],"الرويس":[21.515,39.175],"الورود":[21.528,39.215],"النسيم":[21.487,39.262],"بني مالك":[21.524,39.232],"النخيل":[21.425,39.236],
+"مشرفة":[21.537,39.205],"الرحاب":[21.548,39.226],"العزيزية":[21.556,39.205],"الفيصلية":[21.565,39.172],"الواحة":[21.575,39.220],"السامر":[21.585,39.240],"الأجواد":[21.592,39.262],"المنار":[21.566,39.246],"المروة":[21.615,39.205],"الصفا":[21.586,39.200],"الربوة":[21.597,39.178],"البوادي":[21.603,39.165],"الزهراء":[21.586,39.140],"السلامة":[21.597,39.152],"الخالدية":[21.560,39.140],"الروضة":[21.574,39.157],"الحمراء":[21.530,39.157],"النعيم":[21.615,39.142],"النهضة":[21.626,39.130],"النزهة":[21.620,39.180],"الشاطئ":[21.585,39.110],"التيسير":[21.640,39.246],"المحاميد":[21.602,39.272],
+"الريان":[21.622,39.240],"بريمان":[21.650,39.222],"الكوثر":[21.652,39.262],"الحمدانية":[21.700,39.230],"الرحمانية":[21.665,39.186],"الصالحية":[21.715,39.200],"الفروسية":[21.680,39.250],"الفلاح":[21.660,39.205],"البشائر":[21.690,39.180],"المحمدية":[21.645,39.142],"البساتين":[21.660,39.122],"المرجان":[21.672,39.110],
+"مخطط الرياض":[21.735,39.170],"الوفاء":[21.725,39.232],"أبحر":[21.760,39.130],"طيبة":[21.745,39.200],"الأصالة":[21.780,39.170]};
+const JED=[21.55,39.19];
+const hav=(a,b)=>{const r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+let loc=null,outside=false,map=null,pin=null;
+function nearest(p){let bi=-1,bd=1e9;ZONES.forEach((z,i)=>{const c=COORD[z.n];if(!c)return;const d=hav(p,c);if(d<bd){bd=d;bi=i}});return {i:bi,d:bd}}
+const mapsUrl=p=>`https://www.google.com/maps?q=${p[0].toFixed(5)},${p[1].toFixed(5)}`;
+function calc(){
+  const drinks=hasDrinks();let f=0,ready=true;const tz=zone>=0?ZONES[zone].t:null;
+  if(mode==="delivery"){if(tz==null||outside)ready=false;else f=fee(tz)}
+  if(mode==="ship"){if(city<0)ready=false;else f=shipFee(city)}
+  return {f,ready,tz,canPay:ready&&!(drinks&&full())};
+}
+function updDyn(){
+  const {f,ready,tz,canPay}=calc(),drinks=hasDrinks();
+  const zi=$("#zoneInfo");
+  if(zi)zi.innerHTML=outside?`<div class="dist bad">الموقع خارج نطاق التوصيل داخل جدة. حرّك الدبوس أو اختر الاستلام من الفرع.</div>`
+    :tz==null?`<div class="dist">حدد موقعك عشان يطلع لك سعر التوصيل. الأسعار من ${sar(TIERS[0].f)} إلى ${sar(TIERS[TIERS.length-1].f)} حسب الحي.</div>`
+    :`<div class="dist">موقعك في حي <b>${ZONES[zone].n}</b> · رسوم التوصيل <b>${sar(f)}</b> · يوصلك خلال <b>${eta(tz)} دقيقة</b> تقريبًا</div>`;
+  $("#sumBox").innerHTML=`<div class="tot"><span>المنتجات</span><span>${sar(sub())}</span></div>
+  ${mode!=="pickup"?`<div class="tot" style="font-weight:500"><span>${mode==="ship"?"الشحن":"التوصيل"}</span><span>${ready?(f?sar(f):"مجاني"):"—"}</span></div>`:""}
+  <div class="tot" style="font-size:20px"><span>الإجمالي</span><span>${sar(sub()+f)}</span></div>`;
+  const b=$("#payBtn");b.disabled=!canPay;b.textContent=drinks&&full()?"اكتملت طلبات اليوم":mode==="delivery"&&!ready?"حدد موقعك أولًا":"المتابعة للدفع";
+}
+function setLoc(p,pan){
+  loc=p;const n=nearest(p);outside=n.d>6;zone=outside?-1:n.i;
+  if(map){if(!pin)pin=L.marker(p,{draggable:true}).addTo(map).on("dragend",e=>{const q=e.target.getLatLng();setLoc([q.lat,q.lng])});else pin.setLatLng(p);if(pan)map.setView(p,15)}
+  const s=$("#fZone");if(s)s.value=zone;updDyn();
+}
+function initMap(){
+  map=null;pin=null;const el=$("#map");if(!el)return;
+  if(!window.L){el.innerHTML='<p class="note" style="padding:14px;text-align:center">الخريطة تظهر في الرابط المنشور. تقدر تختار حيّك من القائمة.</p>';return}
+  map=L.map(el,{attributionControl:true}).setView(loc||JED,loc?15:11);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+  map.on("click",e=>setLoc([e.latlng.lat,e.latlng.lng]));
+  if(loc)setLoc(loc);
+  setTimeout(()=>map&&map.invalidateSize(),350);
+}
 function openCart(){
   if(!cart.length){close();return}
   const drinks=hasDrinks(),allowed=drinks?["pickup","delivery"]:["ship","pickup","delivery"];
   if(!drinks&&!picked)mode="ship";
   if(!allowed.includes(mode))mode=drinks?"pickup":"ship";
-  const tz=zone>=0?ZONES[zone].t:null;
-  let f=0,out=false,ready=true;
-  if(mode==="delivery"){if(tz==null)ready=false;else f=fee(tz)}
-  if(mode==="ship"){if(city<0)ready=false;else f=shipFee(city)}
-  const canPay=ready&&!(drinks&&full());
   open(`<h2>سلتك</h2>${cart.map((l,i)=>{const d=byId(l.id);return `<div class="line"><img src="${d.img}" alt=""><div class="g"><b>${esc(d.ar)}</b><small>${desc(l)}</small></div><span class="pr">${l.q}× ${sar(unit(l))}</span><button data-rm="${i}" aria-label="حذف" style="width:40px;color:var(--mute)">×</button></div>`}).join("")}
   <div class="opt"><b>طريقة الطلب</b><div class="seg" id="sMode">${allowed.map(m=>`<button data-x="${m}" class="${mode===m?"on":""}">${MODES[m]}</button>`).join("")}</div>
   ${drinks&&cart.some(l=>byId(l.id).shop)?'<p class="note">البن يجيك مع المشروبات. الشحن للمدن الثانية متاح للطلبات اللي فيها بن ومنتجات فقط.</p>':""}</div>
-  ${mode==="delivery"?`<label>الحي (داخل جدة)<select id="fZone"><option value="-1">اختر حيّك</option>${ZONES.map((z,i)=>`<option value="${i}" ${i===zone?"selected":""}>${z.n}</option>`).join("")}</select></label>
-   ${tz==null?`<div class="dist">نوصّل لكل أحياء جدة، ورسوم التوصيل من ${sar(TIERS[0].f)} إلى ${sar(TIERS[TIERS.length-1].f)} حسب الحي.</div>`:`<div class="dist">التوصيل إلى <b>${ZONES[zone].n}</b> · الرسوم <b>${sar(f)}</b> · يوصلك خلال <b>${eta(tz)} دقيقة</b> تقريبًا</div>`}`:""}
+  ${mode==="delivery"?`<div class="opt"><b>حدد موقع التوصيل</b>
+    <button type="button" class="btn alt w" id="geo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>استخدم موقعي الحالي</button>
+    <div id="map" class="map"></div>
+    <p class="note" id="geoTx">أو اضغط على الخريطة واسحب الدبوس لمكانك بالضبط.</p>
+    <label>الحي<select id="fZone"><option value="-1">يتحدد تلقائيًا من موقعك</option>${ZONES.map((z,i)=>`<option value="${i}" ${i===zone?"selected":""}>${z.n}</option>`).join("")}</select></label>
+    <div id="zoneInfo"></div></div>`:""}
   ${mode==="ship"?`<label>المدينة<select id="fCity"><option value="-1">اختر مدينتك</option>${CITIES.map(([n],i)=>`<option value="${i}" ${i===city?"selected":""}>${n}</option>`).join("")}</select></label>
-   ${city<0?`<div class="dist">الشحن مجاني للطلبات فوق ${sar(set.free)}.</div>`:`<div class="dist">الشحن إلى <b>${CITIES[city][0]}</b> · ${f?`رسوم <b>${sar(f)}</b>`:"<b>شحن مجاني</b>"} · يوصل خلال <b>${CITIES[city][2]}</b>، ويجيك رقم تتبع أول ما ينشحن</div>`}`:""}
+   ${city<0?`<div class="dist">الشحن مجاني للطلبات فوق ${sar(set.free)}.</div>`:`<div class="dist">الشحن إلى <b>${CITIES[city][0]}</b> · ${calc().f?`رسوم <b>${sar(calc().f)}</b>`:"<b>شحن مجاني</b>"} · يوصل خلال <b>${CITIES[city][2]}</b>، ويجيك رقم تتبع أول ما ينشحن</div>`}`:""}
   <form id="fo">
   <label>الاسم<input id="fName" required autocomplete="name" value="${esc(form.name)}"></label>
   <label>رقم الجوال<input id="fPhone" required inputmode="tel" pattern="05[0-9]{8}" placeholder="05xxxxxxxx" value="${esc(form.phone)}"></label>
-  ${mode==="pickup"?`<label>وقت الاستلام<select id="fTime">${["أول ما يجهز","بعد 15 دقيقة","بعد 30 دقيقة"].map((t,i)=>`<option value="${i}" ${i===form.time?"selected":""}>${t}</option>`).join("")}</select></label>`:`<label>${mode==="ship"?"العنوان الوطني أو الحي والشارع":"الشارع ورقم البيت"}<input id="fStreet" required value="${esc(form.street)}"></label>`}
-  <div class="tot"><span>المنتجات</span><span>${sar(sub())}</span></div>
-  ${mode!=="pickup"?`<div class="tot" style="font-weight:500"><span>${mode==="ship"?"الشحن":"التوصيل"}</span><span>${ready?(f?sar(f):"مجاني"):"—"}</span></div>`:""}
-  <div class="tot" style="font-size:20px"><span>الإجمالي</span><span>${sar(sub()+f)}</span></div>
-  <button class="btn w" style="margin-top:14px" ${canPay?"":"disabled"}>${drinks&&full()?"اكتملت طلبات اليوم":"المتابعة للدفع"}</button></form>`);
+  ${mode==="pickup"?`<label>وقت الاستلام<select id="fTime">${["أول ما يجهز","بعد 15 دقيقة","بعد 30 دقيقة"].map((t,i)=>`<option value="${i}" ${i===form.time?"selected":""}>${t}</option>`).join("")}</select></label>`:`<label>${mode==="ship"?"العنوان الوطني أو الحي والشارع":"وصف البيت (رقم البيت، الدور، علامة مميزة)"}<input id="fStreet" required value="${esc(form.street)}"></label>`}
+  <div id="sumBox"></div>
+  <button class="btn w" id="payBtn" style="margin-top:14px">المتابعة للدفع</button></form>`);
+  updDyn();
   const keep=()=>{form.name=$("#fName").value;form.phone=$("#fPhone").value;if($("#fStreet"))form.street=$("#fStreet").value;if($("#fTime"))form.time=+$("#fTime").value};
   sheet.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{keep();cart.splice(+b.dataset.rm,1);renderBar();openCart()});
   $("#sMode").onclick=e=>{const b=e.target.closest("button");if(!b)return;keep();picked=true;setMode(b.dataset.x);openCart()};
-  if($("#fZone"))$("#fZone").onchange=e=>{keep();zone=+e.target.value;openCart()};
+  if(mode==="delivery"){
+    initMap();
+    $("#fZone").onchange=e=>{zone=+e.target.value;outside=false;if(zone>=0){const c=COORD[ZONES[zone].n];loc=c;if(map){setLoc(c,true);return}}updDyn()};
+    $("#geo").onclick=()=>{const t=$("#geoTx");t.textContent="جاري تحديد موقعك…";
+      try{navigator.geolocation.getCurrentPosition(p=>{t.textContent="تم تحديد موقعك. تقدر تسحب الدبوس لو تبغى تعدّله.";setLoc([p.coords.latitude,p.coords.longitude],true)},
+        ()=>{t.textContent="ما قدرنا نوصل لموقعك. اضغط على الخريطة أو اختر حيّك من القائمة."},{enableHighAccuracy:true,timeout:10000})}catch(err){t.textContent="ما قدرنا نوصل لموقعك. اضغط على الخريطة أو اختر حيّك من القائمة."}};
+  }
   if($("#fCity"))$("#fCity").onchange=e=>{keep();city=+e.target.value;openCart()};
-  $("#fo").onsubmit=e=>{e.preventDefault();keep();if(!canPay)return;
+  $("#fo").onsubmit=e=>{e.preventDefault();keep();const {f,tz,canPay}=calc();if(!canPay)return;
     const when=mode==="pickup"?["أول ما يجهز","بعد 15 دقيقة","بعد 30 دقيقة"][form.time]:mode==="delivery"?`${ZONES[zone].n} · ${form.street.trim()}`:`${CITIES[city][0]} · ${form.street.trim()}`;
-    openPay({name:form.name.trim(),mode,tier:mode==="delivery"?tz:null,zn:mode==="delivery"?ZONES[zone].n:null,city:mode==="ship"?city:null,when,fee:f,total:sub()+f})};
+    openPay({name:form.name.trim(),mode,tier:mode==="delivery"?tz:null,zn:mode==="delivery"?ZONES[zone].n:null,loc:mode==="delivery"?(loc||COORD[ZONES[zone].n]):null,city:mode==="ship"?city:null,when,fee:f,total:sub()+f})};
 }
 
 // payment (simulated gateway)
@@ -510,7 +559,7 @@ function openPay(o){
   $("#payGo").onclick=()=>{open(`<div class="spin"></div><p style="text-align:center" class="mute">جاري تأكيد الدفع…</p>`,1);
     setTimeout(()=>{
       if(o.mode!=="ship"&&hasDrinks()&&full()){open(`<h2>اكتملت طلبات اليوم</h2><p class="mute">ما تم الخصم.</p><button class="btn alt w" data-close>رجوع</button>`);return}
-      const ord={no:++seq,name:o.name,mode:o.mode,tier:o.tier,zn:o.zn,city:o.city,when:o.when,pay:PAYS.find(p=>p[0]===payM)[1],items:cart.map(l=>({...l})),fee:o.fee,total:o.total,st:0,t:new Date()};
+      const ord={no:++seq,name:o.name,mode:o.mode,tier:o.tier,zn:o.zn,loc:o.loc,city:o.city,when:o.when,pay:PAYS.find(p=>p[0]===payM)[1],items:cart.map(l=>({...l})),fee:o.fee,total:o.total,st:0,t:new Date()};
       ord.items.forEach(l=>{byId(l.id).stock=Math.max(0,byId(l.id).stock-l.q)});
       orders.unshift(ord);myOrder=ord.no;cart=[];picked=false;refresh();showStatus();toast("تم الدفع ووصل طلبك للمحمصة")},1300)};
 }
@@ -529,7 +578,7 @@ function showStatus(){
 
 // cashier
 const sample=[["ريم","pickup",null,null,"بعد 15 دقيقة",[["m-straw",2],["s-cc966",1]],0],["عبدالله","delivery","الروضة",null,"الروضة · شارع الأمير سلطان",[["a-brulee",1]],1],["هند","ship",null,3,"الرياض · حي الملقا",[["b-hambela",2],["b-drip",1]],0],["سارة","pickup",null,null,"أول ما يجهز",[["t-brulee",1],["m-lotus",1]],1],["فهد","pickup",null,null,"أول ما يجهز",[["c-suada",2]],2],["نوف","delivery","الحمدانية",null,"الحمدانية · شارع الأمير فواز",[["m-brulee",1],["m-kimore",1]],2]];
-sample.forEach(([name,mode,zn,ci,when,its,st],i)=>{const items=its.map(([id,q])=>({id,q,milk:0,sw:1,w:0,g:2,note:""}));const s=items.reduce((a,l)=>a+unit(l)*l.q,0);const tier=zn?tierOf(zn):null;const f=zn?fee(tier):ci!=null?(s>=set.free?0:CITIES[ci][1]):0;orders.push({no:seq-i,name,mode,tier,zn,city:ci,when,pay:"مدى",items,fee:f,total:s+f,st,t:new Date(Date.now()-(i+1)*7*60000)})});
+sample.forEach(([name,mode,zn,ci,when,its,st],i)=>{const items=its.map(([id,q])=>({id,q,milk:0,sw:1,w:0,g:2,note:""}));const s=items.reduce((a,l)=>a+unit(l)*l.q,0);const tier=zn?tierOf(zn):null;const loc=zn?COORD[zn]:null;const f=zn?fee(tier):ci!=null?(s>=set.free?0:CITIES[ci][1]):0;orders.push({no:seq-i,name,mode,tier,zn,loc,city:ci,when,pay:"مدى",items,fee:f,total:s+f,st,t:new Date(Date.now()-(i+1)*7*60000)})});
 const ACT={pickup:["ابدأ التحضير","جاهز · أبلغ العميل","تم الاستلام"],delivery:["ابدأ التحضير","جاهز · سلّم للمندوب","تم التوصيل"],ship:["ابدأ التجهيز","تم التغليف · اشحن","تم التسليم"]};
 function pill(o){return o.mode==="pickup"?'<span class="pill">استلام</span>':o.mode==="delivery"?`<span class="pill d">توصيل · ${o.zn}</span>`:`<span class="pill d">شحن · ${CITIES[o.city][0]}</span>`}
 function renderBoard(){
@@ -537,7 +586,7 @@ function renderBoard(){
   $("#board").innerHTML=cols.map(([h,c])=>{const list=orders.filter(o=>o.st===c);
     return `<div class="col"><h3>${h}<span>${list.length}</span></h3>${list.map(o=>`<div class="oc"><div class="hd"><span>#${o.no} · ${esc(o.name)}</span>${pill(o)}</div>
       <ul>${o.items.map(l=>{const d=byId(l.id);return `<li>${l.q}× ${esc(d.ar)}${d.shop?(desc(l)?" · "+desc(l):""):(l.milk?" · "+MILK[l.milk][0]:"")+(l.sw!==1?" · حلا "+SWEET[l.sw]:"")+(l.note?" · "+esc(l.note):"")}</li>`}).join("")}</ul>
-      <div class="meta">${esc(o.when)} · ${esc(o.pay)} · مدفوع ${sar(o.total)} · ${o.t.toLocaleTimeString("ar-SA",{hour:"numeric",minute:"2-digit"})}${o.track?" · تتبع "+o.track:""}</div>
+      <div class="meta">${esc(o.when)} · ${esc(o.pay)} · مدفوع ${sar(o.total)} · ${o.t.toLocaleTimeString("ar-SA",{hour:"numeric",minute:"2-digit"})}${o.track?" · تتبع "+o.track:""}${o.loc?` · <a href="${mapsUrl(o.loc)}" style="color:var(--blue);font-weight:600">الموقع على الخريطة</a>`:""}</div>
       <button class="btn ${c===2?"alt":""}" data-adv="${o.no}">${ACT[o.mode][c]}</button></div>`).join("")||'<div class="empty">ما فيه طلبات</div>'}</div>`}).join("");
   const d=orders.filter(o=>o.st===3).length;$("#doneTx").textContent=d?`تم إغلاق ${d} طلب اليوم.`:"";
 }
