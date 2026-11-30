@@ -347,6 +347,14 @@ const D=[
 ["t-matcha","taro","تارو ماتشا (رغوة تارو)","Taro Matcha Cold Foam",25,"ماتشا تحت رغوة تارو","creamy",0],
 ["t-matcha2","taro","تارو ماتشا (رغوة ماتشا)","Taro Matcha Cold Foam",25,"تارو تحت رغوة ماتشا","creamy",0]
 ].map(([id,cat,ar,en,price,desc,mood,hot],i)=>({id,cat:cat==="sig"||cat==="amer"?"coffee":cat,ar,en,price,desc,mood:mood.split(','),hot,on:true,img:`img/${id}.jpg`,stock:[3,12,20,15,15,18,20,20,20,4,10,25,25,25,25,15,25,25,20,20,15,15,15,15,15][i]}));
+[
+["d-orange-cheese","كيكة البرتقال بصوص الجبن","Orange Cake · Cheese Sauce",18,"كيكة برتقال مع صوص الجبن والقرفة وبشر البرتقال"],
+["d-orange-cin","كيكة البرتقال بالقرفة","Orange Cake · Cinnamon Drizzle",16,"كيكة برتقال مع صوص القرفة وبشر البرتقال"],
+["d-crinkle","كوكيز كرنكل","Crinkle Cookie",15,"كوكيز شوكولاتة مشققة بالسكر البودرة، فوقها كريمة شوكولاتة وتوت"],
+["d-muffin","مافن دبل شوكولاتة","Double Chocolate Muffin",16,"مافن شوكولاتة بالكاكاو وكريمة النسكافيه"],
+["d-carrot","كب كيك الجزر","Carrot Cupcake",15,"كب كيك جزر بكريمة الجبن وصوص القرفة"],
+["d-date","كوكيز التمر","Date Cookie",14,"كوكيز محشي تمر مع صوص كراميل وحبة بيكان"]
+].forEach(([id,ar,en,price,desc])=>D.push({id,cat:"sweets",plain:1,ar,en,price,desc,mood:[],hot:id==="d-orange-cheese"?1:0,on:true,stock:12,img:`img/${id}.jpg`}));
 const W250=[["250 غ",1],["1 كغ",3.4]];
 [
 ["b-hambela","هامبيلا","Hambela · Ethiopia","إثيوبيا · نكهات زهرية وتوت، حموضة لامعة. مناسب للتقطير.",65,W250,1,30],
@@ -356,7 +364,7 @@ const W250=[["250 غ",1],["1 كغ",3.4]];
 ["b-filter","فلاتر ورقية V60 (100 فلتر)","V60 Paper Filters","فلاتر ورقية لتقطير القهوة بأداة V60.",25,[["علبة",1]],0,30]
 ].forEach(([id,ar,en,desc,price,w,grind,stock])=>D.push({id,cat:"shop",shop:1,ar,en,desc,price,w,grind,stock,on:true,mood:[],hot:0,img:id.startsWith("b-")&&w.length>1?"img/bag.jpg":`img/${id}.svg`}));
 const GRIND=["حبوب كاملة","إسبريسو","تقطير V60","فرنش برس","تركي"];
-const CATS=[["all","الكل"],["matcha","ماتشا"],["coffee","قهوة"],["taro","تارو"]];
+const CATS=[["all","الكل"],["matcha","ماتشا"],["coffee","قهوة"],["taro","تارو"],["sweets","الحلا"]];
 const TIERS=[[15,"القرينية"],[20,"الفضلية"],[25,"السنابل،الهدى،المشروع،الأجاويد،الجوهرة،الوزيرية،المحجر،العدل"],[30,"الهنداوية،النزلة،القريات،الجامعة،الروابي،أبرق الرغامة،البغدادية،البلد،السليمانية،الفيحاء،الشرفية،الرويس،الورود،النسيم،بني مالك،النخيل"],[35,"مشرفة،الرحاب،العزيزية،الفيصلية،الواحة،السامر،الأجواد،المنار،المروة،الصفا،الربوة،البوادي،الزهراء،السلامة،الخالدية،الروضة،الحمراء،النعيم،النهضة،النزهة،الشاطئ،التيسير،المحاميد"],[40,"الريان،بريمان،الكوثر،الحمدانية،الرحمانية،الصالحية،الفروسية،الفلاح،البشائر،المحمدية،البساتين،المرجان"],[45,"مخطط الرياض،الوفاء،أبحر،طيبة،الأصالة"]].map(([f,l])=>({f,l:l.split("،")}));
 const ZONES=TIERS.flatMap((t,i)=>t.l.map(n=>({n,t:i}))).sort((a,b)=>a.n.localeCompare(b.n,"ar"));
 const tierOf=n=>TIERS.findIndex(t=>t.l.includes(n));
@@ -404,7 +412,7 @@ function card(d){
     <div class="row"><span class="pr">${d.shop&&d.w.length>1?"من ":""}${sar(d.price)}</span><span class="add" aria-hidden="true">+</span></div></div></button>`;
 }
 function renderGrid(){
-  $("#grid").innerHTML=CATS.slice(1).filter(([k])=>cat==="all"||cat===k).map(([k,v])=>{const l=D.filter(d=>!d.shop&&d.cat===k);return `<h2 class="sech">${v}<span>${l.length} مشروب</span></h2><div class="grid">${l.map(card).join("")}</div>`}).join("");
+  $("#grid").innerHTML=CATS.slice(1).filter(([k])=>cat==="all"||cat===k).map(([k,v])=>{const l=D.filter(d=>!d.shop&&d.cat===k);return `<h2 class="sech">${v}<span>${l.length} ${k==="sweets"?"صنف":"مشروب"}</span></h2><div class="grid">${l.map(card).join("")}</div>`}).join("");
   $("#shopGrid").innerHTML=D.filter(d=>d.shop).map(card).join("");
 }
 function setMode(m){mode=m;document.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
@@ -422,18 +430,19 @@ scrim.addEventListener("click",e=>{if(e.target===scrim||e.target.closest("[data-
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 
 const inCart=id=>cart.filter(l=>l.id===id).reduce((s,l)=>s+l.q*(byId(id).shop?1:1),0);
-const cups=()=>cart.filter(l=>!byId(l.id).shop).reduce((s,l)=>s+l.q,0);
+const cups=()=>cart.filter(l=>!byId(l.id).shop&&!byId(l.id).plain).reduce((s,l)=>s+l.q,0);
 const hasDrinks=()=>cart.some(l=>!byId(l.id).shop);
 const unit=l=>{const d=byId(l.id);return d.shop?Math.round(d.price*d.w[l.w||0][1]):d.price+MILK[l.milk][1]};
 const sub=()=>cart.reduce((s,l)=>s+unit(l)*l.q,0);
-const desc=l=>{const d=byId(l.id);return d.shop?[d.w.length>1?d.w[l.w][0]:"",d.grind?GRIND[l.g]:""].filter(Boolean).join(" · "):`حليب ${MILK[l.milk][0]} · حلا ${SWEET[l.sw]}${l.note?" · "+esc(l.note):""}`};
+const desc=l=>{const d=byId(l.id);if(d.plain)return l.note?esc(l.note):"";return d.shop?[d.w.length>1?d.w[l.w][0]:"",d.grind?GRIND[l.g]:""].filter(Boolean).join(" · "):`حليب ${MILK[l.milk][0]} · حلا ${SWEET[l.sw]}${l.note?" · "+esc(l.note):""}`};
 
 function openItem(id){
   const d=byId(id);let milk=0,sw=1,q=1,w=0,g=d.grind?2:0;
-  const lim=()=>Math.max(0,d.shop?Math.min(d.stock-inCart(id),10):Math.min(d.stock-inCart(id),set.cups-cups()));
+  const lim=()=>Math.max(0,d.shop||d.plain?Math.min(d.stock-inCart(id),10):Math.min(d.stock-inCart(id),set.cups-cups()));
   const opts=d.shop?`${d.w.length>1?`<div class="opt"><b>الوزن</b><div class="seg" id="sW">${d.w.map((x,i)=>`<button data-i="${i}" class="${i?"":"on"}">${x[0]} · ${sar(Math.round(d.price*x[1]))}</button>`).join("")}</div></div>`:""}
     ${d.grind?`<div class="opt"><b>الطحنة</b><div class="seg" id="sG">${GRIND.map((n,i)=>`<button data-i="${i}" class="${i===2?"on":""}">${n}</button>`).join("")}</div></div>`:""}
     <div class="dist">يُشحن لكل مدن المملكة، ويُستلم من الفرع، ويوصل مع طلب المشروبات.</div>`
+   :d.plain?`<label>ملاحظة<textarea id="iNote" maxlength="120" placeholder="مثلًا: بدون صوص"></textarea></label>`
    :`<div class="opt"><b>نوع الحليب</b><div class="seg" id="sMilk">${MILK.map(([n,p],i)=>`<button data-i="${i}" class="${i?"":"on"}">${n}${p?" +"+p:""}</button>`).join("")}</div></div>
     <div class="opt"><b>درجة الحلا</b><div class="seg" id="sSw">${SWEET.map((n,i)=>`<button data-i="${i}" class="${i===1?"on":""}">${n}</button>`).join("")}</div></div>
     <label>ملاحظة على الكوب<textarea id="iNote" maxlength="120" placeholder="مثلًا: ثلج خفيف"></textarea></label>`;
