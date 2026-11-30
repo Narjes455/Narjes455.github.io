@@ -242,15 +242,15 @@ td input{width:76px;padding:6px 8px}
     </div>
     <div class="cupbox">
       <svg viewBox="0 0 300 300" aria-hidden="true"><path fill="none" stroke="#dfe2fb" stroke-width="3" d="M150 150m0 0c8 0 14 6 14 14s-10 20-24 20-28-14-28-30 18-36 40-36 46 20 46 46-26 56-58 56-64-30-64-64 36-74 74-74 84 38 84 84"/></svg>
-      <img src="img/s-cc966.jpg" alt="مشروب Çc966">
-      <div class="tag"><b class="rx">Çc966</b> · توقيع وقب</div>
+      <img src="img/m-straw.jpg" alt="ماتشا فراولة كولد فوم">
+      <div class="tag"><b class="rx">ماتشا فراولة</b> · الأكثر طلبًا</div>
     </div>
   </div></div>
 
   <div class="wrap band" style="padding-top:0">
     <div class="cats" style="margin-top:0"><div class="chips" id="cats"></div></div>
     <div id="grid"></div>
-    <p class="note">أسعار المشروبات في هذا العرض تقديرية، وتتعدل حسب المحمصة. رسوم التوصيل حسب أحياء جدة.</p>
+    <p class="note">الأسعار حسب منيو مقهى وقب. رسوم التوصيل حسب أحياء جدة.</p>
   </div>
 
   <div class="beans band" id="shop"><div class="wrap">
@@ -325,40 +325,45 @@ td input{width:76px;padding:6px 8px}
 <script>
 {
 const D=[
-["s-cc966","sig","Çc966","Çc966",25,"حليب جوز الهند، سيرب كراميل محروق، كريمة تشيز ودبل شوت إسبريسو","sweet,coffee",1],
-["s-trung","sig","كا فيه ترونغ","Cà Phê Trứng",24,"قهوة البيض الفيتنامية: قهوة سوداء باردة تحت كريمة مخفوقة وكراميل","sweet,coffee",0],
-["m-straw","matcha","ماتشا كولد فوم فراولة","Matcha Cold Foam Strawberry",24,"ماتشا فوق هريس فراولة، ورغوة باردة مع قطع فراولة مجففة","fruity",1],
-["m-mango","matcha","ماتشا كولد فوم مانجو","Matcha Cold Foam Mango",24,"ماتشا فوق مانجو، ورغوة مانجو مع مكعبات مانجو","fruity",0],
-["m-cherry","matcha","ماتشا كولد فوم كرز","Matcha Cold Foam Cherry",24,"ماتشا فوق هريس كرز، ورغوة وردية","fruity",0],
-["m-lotus","matcha","ماتشا كولد فوم لوتس","Matcha Cold Foam Lotus",25,"ماتشا ناعمة مع كريمة لوتس","sweet,creamy",1],
-["m-cheese","matcha","ماتشا كولد فوم تشيز","Matcha Cold Foam Cheese",24,"ماتشا وحليب تحت رغوة تشيز مرشوشة ماتشا","creamy",0],
-["m-custard","matcha","ماتشا كولد فوم كاسترد","Matcha Cold Foam Custard",24,"ماتشا فوق كاسترد، ورغوة كاسترد","creamy",0],
-["m-salted","matcha","ماتشا سولتد كراميل","Matcha Salted Caramel",25,"ماتشا وحليب مع صوص سولتد كراميل","sweet",0],
-["m-brulee","matcha","ماتشا بروليه","Matcha Brulée",26,"ماتشا تحت طبقة كريمة مكرملة بالنار","creamy,sweet",1],
-["m-kimore","matcha","كيمور ماتشا","Kimore Matcha",27,"ماتشا مع كرتين آيسكريم ماتشا وكراميل وبسكويت","sweet",0],
-["c-macch","coffee","آيس وقب ماكياتو","Iced WAQB Macchiato",21,"حليب بارد وإسبريسو ورغوة بالكراميل","creamy,coffee",0],
-["c-cheese","coffee","تشيز فوم لاتيه","Cheese Foam Latte",22,"قهوة ناعمة تحت رغوة تشيز كريمية","creamy,coffee",0],
-["c-vanilla","coffee","فانيلا كولد فوم لاتيه","Vanilla Cold Foam Latte",22,"لاتيه بارد مع رغوة فانيلا متوازنة","creamy,coffee",0],
-["c-suada","coffee","لاتيه كافيه سوا دا","Café Sua Dá Latte",22,"دبل شوت إسبريسو مع سيرب القرفة","sweet,coffee",0],
-["a-brulee","amer","أمريكانو بروليه","Americano Brûlée",23,"أمريكانو بارد تحت كريمة مكرملة","coffee,creamy",1],
-["a-cheese","amer","أمريكانو كولد فوم تشيز","Americano Cold Foam Cheese",21,"أمريكانو ورغوة تشيز باردة","coffee,creamy",0],
-["a-matcha","amer","أمريكانو كولد فوم ماتشا","Americano Cold Foam Matcha",22,"أمريكانو تحت رغوة ماتشا","coffee",0],
-["a-salted","amer","أمريكانو كولد فوم سولتد كراميل","Americano Cold Foam Salted Caramel",22,"أمريكانو مع رغوة سولتد كراميل ورقائق ملح","coffee,sweet",0],
-["a-taro","amer","أمريكانو كولد فوم تارو","Americano Cold Foam Taro",22,"أمريكانو تحت رغوة تارو بنفسجية","coffee",0],
-["t-cheese","taro","تارو تشيز ماتشا","Taro Cheese Matcha",25,"تارو وحليب تحت رغوة تشيز وحبيبات تارو","creamy",0],
-["t-custard","taro","كاسترد كولد فوم تارو","Custard Cold Foam Taro",25,"تارو غني مع رغوة كاسترد","creamy,sweet",0],
-["t-brulee","taro","تارو بروليه","Taro Brulee",26,"تارو تحت كريمة مكرملة وفتات تارو","creamy,sweet",1],
-["t-matcha","taro","تارو ماتشا (رغوة تارو)","Taro Matcha Cold Foam",25,"ماتشا تحت رغوة تارو","creamy",0],
-["t-matcha2","taro","تارو ماتشا (رغوة ماتشا)","Taro Matcha Cold Foam",25,"تارو تحت رغوة ماتشا","creamy",0]
-].map(([id,cat,ar,en,price,desc,mood,hot],i)=>({id,cat:cat==="sig"||cat==="amer"?"coffee":cat,ar,en,price,desc,mood:mood.split(','),hot,on:true,img:`img/${id}.jpg`,stock:[3,12,20,15,15,18,20,20,20,4,10,25,25,25,25,15,25,25,20,20,15,15,15,15,15][i]}));
-[
-["d-orange-cheese","كيكة البرتقال بصوص الجبن","Orange Cake · Cheese Sauce",18,"كيكة برتقال مع صوص الجبن والقرفة وبشر البرتقال"],
-["d-orange-cin","كيكة البرتقال بالقرفة","Orange Cake · Cinnamon Drizzle",16,"كيكة برتقال مع صوص القرفة وبشر البرتقال"],
-["d-crinkle","كوكيز كرنكل","Crinkle Cookie",15,"كوكيز شوكولاتة مشققة بالسكر البودرة، فوقها كريمة شوكولاتة وتوت"],
-["d-muffin","مافن دبل شوكولاتة","Double Chocolate Muffin",16,"مافن شوكولاتة بالكاكاو وكريمة النسكافيه"],
-["d-carrot","كب كيك الجزر","Carrot Cupcake",15,"كب كيك جزر بكريمة الجبن وصوص القرفة"],
-["d-date","كوكيز التمر","Date Cookie",14,"كوكيز محشي تمر مع صوص كراميل وحبة بيكان"]
-].forEach(([id,ar,en,price,desc])=>D.push({id,cat:"sweets",plain:1,ar,en,price,desc,mood:[],hot:id==="d-orange-cheese"?1:0,on:true,stock:12,img:`img/${id}.jpg`}));
+["c-suada","latte","كافيه سوا دا لاتيه","Café Sua Dá Latte",19,"دبل شوت إسبريسو مع سيروب القرفة والحليب","milk"],
+["c-cheese","latte","تشيز لاتيه","Cheese Latte",19,"لاتيه بارد تحت رغوة تشيز كريمية","milk,cream"],
+["c-vanilla","latte","فانيلا كولد فوم لاتيه بسيروب الهيل","Vanilla Cold Foam Latte · Cardamom",20,"لاتيه بسيروب الهيل تحت رغوة فانيلا باردة","milk,cream"],
+["m-cheese","matcha","ماتشا تشيز","Matcha Cheese",25,"ماتشا وحليب تحت رغوة تشيز مرشوشة ماتشا","milk,cream,dbl"],
+["m-salted","matcha","ماتشا سولتد كراميل","Matcha Salted Caramel",25,"ماتشا وحليب مع صوص سولتد كراميل","milk,cream,dbl"],
+["m-mango","matcha","ماتشا مانجو كولد فوم تشيز","Matcha Mango Cold Foam Cheese",25,"ماتشا فوق مانجو، ورغوة مانجو مع مكعبات مانجو","milk,cream,dbl"],
+["m-straw","matcha","ماتشا فراولة كولد فوم","Matcha Strawberry Cold Foam",25,"ماتشا فوق هريس فراولة، ورغوة باردة مع فراولة مجففة","milk,cream,dbl,hot"],
+["m-vanilla","matcha","ماتشا كولد فوم فانيلا","Matcha Cold Foam Vanilla",25,"ماتشا وحليب تحت رغوة فانيلا باردة","milk,cream,dbl,ph"],
+["m-pure","matcha","بيور ماتشا","Pure Matcha",20,"ماتشا صافية مخفوقة على الثلج","dbl,ph"],
+["m-classic","matcha","كلاسيك ماتشا","Classic Matcha",18,"ماتشا لاتيه كلاسيك بالحليب","milk,dbl,ph"],
+["a-cheese","espresso","أمريكانو تشيز","Americano Cheese",20,"أمريكانو بارد ورغوة تشيز","cream"],
+["a-salted","espresso","أمريكانو سولتد كراميل","Americano Salted Caramel",18,"أمريكانو مع رغوة سولتد كراميل ورقائق ملح","cream"],
+["a-brulee","espresso","أمريكانو بروليه","Americano Brûlée",19,"أمريكانو بارد تحت كريمة مكرملة بالنار","cream,hot"],
+["a-matcha","espresso","أمريكانو كولد فوم ماتشا تشيز","Americano Cold Foam Matcha Cheese",23,"أمريكانو تحت رغوة ماتشا تشيز","cream"],
+["a-taro","espresso","أمريكانو كولد فوم تارو تشيز","Americano Cold Foam Taro Cheese",23,"أمريكانو تحت رغوة تارو تشيز بنفسجية","cream"],
+["f-espresso","freddo","فريدو إسبريسو","Freddo Espresso",21,"إسبريسو مخفوق بارد على الثلج","ph"],
+["f-brazil","freddo","فريدو برازيلي","Freddo Brazilian",21,"فريدو من المحصول البرازيلي","ph"],
+["f-colombia","freddo","فريدو كولومبي","Freddo Colombian",21,"فريدو من المحصول الكولومبي","ph"],
+["f-hela","freddo","فريدو هيلا","Freddo Hela",21,"فريدو من بليند هيلا","ph"],
+["f-maryam","freddo","فريدو مريم","Freddo Maryam",21,"فريدو من بليند مريم","ph"],
+["v-brazil","v60","محصول برازيلي كيت كات فاخر","Brazil Kit Kat · Premium",23,"قهوة مقطّرة بأداة V60 من محصول برازيلي فاخر","ph"],
+["v-colombia","v60","محصول كولومبي فاكمي فاخر","Colombia · Premium",23,"قهوة مقطّرة بأداة V60 من محصول كولومبي فاخر","ph"],
+["v-hela","v60","بليند هيلا","Hela Blend",19,"قهوة مقطّرة بأداة V60 من بليند هيلا","ph"],
+["v-maryam","v60","بليند مريم","Maryam Blend",19,"قهوة مقطّرة بأداة V60 من بليند مريم","ph"],
+["d-date","sweets","كوكيز تمر","Date Cookie",12,"كوكيز محشي تمر مع صوص كراميل وحبة بيكان","plain"],
+["d-carrot","sweets","مافن جزر","Carrot Muffin",10,"مافن جزر بكريمة الجبن وصوص القرفة","plain"],
+["d-muffin","sweets","مافن دبل شوكلت","Double Chocolate Muffin",12,"مافن شوكولاتة بالكاكاو وكريمة النسكافيه","plain"],
+["d-classic","sweets","كوكيز كلاسيك","Classic Cookie",9,"كوكيز كلاسيك بقطع الشوكولاتة","plain,ph"],
+["d-orange-cheese","sweets","تشيز أورنج كيك","Cheese Orange Cake",15,"كيكة برتقال مع صوص الجبن والقرفة وبشر البرتقال","plain,hot"],
+["d-orange-cin","sweets","سينابون أورنج كيك","Cinnabon Orange Cake",15,"كيكة برتقال مع صوص القرفة وبشر البرتقال","plain"],
+["d-toffee","sweets","توفي أورنج كيك","Toffee Orange Cake",15,"كيكة برتقال مع صوص التوفي","plain,ph"],
+["x-mgrad","special","ماتشا تخرج","Graduation Matcha",35,"كوب ماتشا مزيّن لمناسبة التخرج، مع اسم المتخرج على الكوب","milk,cream,dbl,name,ph"],
+["x-cgrad","special","قهوة تخرج","Graduation Coffee",35,"كوب قهوة مزيّن لمناسبة التخرج، مع اسم المتخرج على الكوب","milk,cream,name,ph"],
+["x-mbday","special","ماتشا ميلاد","Birthday Matcha",35,"كوب ماتشا مزيّن لعيد الميلاد، مع اسم صاحب المناسبة على الكوب","milk,cream,dbl,name,ph"],
+["x-cbday","special","قهوة ميلاد","Birthday Coffee",35,"كوب قهوة مزيّن لعيد الميلاد، مع اسم صاحب المناسبة على الكوب","milk,cream,name,ph"]
+].map(([id,cat,ar,en,price,desc,f])=>{const o=f.split(",");const PH={matcha:"matcha",freddo:"freddo",v60:"v60",sweets:"sweet",special:"special"};
+  return {id,cat,ar,en,price,desc,milk:o.includes("milk"),adds:[o.includes("cream")?0:-1,o.includes("dbl")?1:-1].filter(x=>x>=0),name:o.includes("name"),plain:o.includes("plain")?1:0,hot:o.includes("hot")?1:0,
+    img:o.includes("ph")?`img/ph-${PH[cat]}.svg`:`img/${id}.jpg`,on:true,stock:cat==="special"?8:20,mood:[]}});
+const MILK=[["عادي",0],["فانيلا",2.5],["كوكنت",3],["خالي اللاكتوز",1],["كامل الدسم",2.5]],SWEET=["أقل","عادي","زيادة"],ADDS=[["زيادة كريمة",3],["زيادة دبل ماتشا",3]];
 const W250=[["250 غ",1],["1 كغ",3.4]];
 [
 ["b-hambela","هامبيلا","Hambela · Ethiopia","إثيوبيا · نكهات زهرية وتوت، حموضة لامعة. مناسب للتقطير.",65,W250,1,30],
@@ -368,7 +373,7 @@ const W250=[["250 غ",1],["1 كغ",3.4]];
 ["b-filter","فلاتر ورقية V60 (100 فلتر)","V60 Paper Filters","فلاتر ورقية لتقطير القهوة بأداة V60.",25,[["علبة",1]],0,30]
 ].forEach(([id,ar,en,desc,price,w,grind,stock])=>D.push({id,cat:"shop",shop:1,ar,en,desc,price,w,grind,stock,on:true,mood:[],hot:0,img:id.startsWith("b-")&&w.length>1?"img/bag.jpg":`img/${id}.svg`}));
 const GRIND=["حبوب كاملة","إسبريسو","تقطير V60","فرنش برس","تركي"];
-const CATS=[["all","الكل"],["matcha","ماتشا"],["coffee","قهوة"],["taro","تارو"],["sweets","الحلا"]];
+const CATS=[["all","الكل"],["latte","بار اللاتيه"],["matcha","الماتشا"],["espresso","بار الإسبريسو"],["freddo","فريدو"],["v60","V60"],["sweets","سويت"],["special","اسبيشل"]];
 const TIERS=[[15,"القرينية"],[20,"الفضلية"],[25,"السنابل،الهدى،المشروع،الأجاويد،الجوهرة،الوزيرية،المحجر،العدل"],[30,"الهنداوية،النزلة،القريات،الجامعة،الروابي،أبرق الرغامة،البغدادية،البلد،السليمانية،الفيحاء،الشرفية،الرويس،الورود،النسيم،بني مالك،النخيل"],[35,"مشرفة،الرحاب،العزيزية،الفيصلية،الواحة،السامر،الأجواد،المنار،المروة،الصفا،الربوة،البوادي،الزهراء،السلامة،الخالدية،الروضة،الحمراء،النعيم،النهضة،النزهة،الشاطئ،التيسير،المحاميد"],[40,"الريان،بريمان،الكوثر،الحمدانية،الرحمانية،الصالحية،الفروسية،الفلاح،البشائر،المحمدية،البساتين،المرجان"],[45,"مخطط الرياض،الوفاء،أبحر،طيبة،الأصالة"]].map(([f,l])=>({f,l:l.split("،")}));
 const ZONES=TIERS.flatMap((t,i)=>t.l.map(n=>({n,t:i}))).sort((a,b)=>a.n.localeCompare(b.n,"ar"));
 const tierOf=n=>TIERS.findIndex(t=>t.l.includes(n));
@@ -380,7 +385,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const sar=n=>(Math.round(n*100)/100)+" ر.س";
 const byId=id=>D.find(d=>d.id===id);
 let cat="all",mode="pickup",cart=[],orders=[],seq=1040,myOrder=null,zone=-1,city=-1,payM="mada";
-const MILK=[["عادي",0],["شوفان",3],["لوز",3]],SWEET=["أقل","عادي","زيادة"];
 const MODES={pickup:"استلام من الفرع",delivery:"توصيل",ship:"شحن"};
 
 const fee=t=>TIERS[t].f;
@@ -416,7 +420,7 @@ function card(d){
     <div class="row"><span class="pr">${d.shop&&d.w.length>1?"من ":""}${sar(d.price)}</span><span class="add" aria-hidden="true">+</span></div></div></button>`;
 }
 function renderGrid(){
-  $("#grid").innerHTML=CATS.slice(1).filter(([k])=>cat==="all"||cat===k).map(([k,v])=>{const l=D.filter(d=>!d.shop&&d.cat===k);return `<h2 class="sech">${v}<span>${l.length} ${k==="sweets"?"صنف":"مشروب"}</span></h2><div class="grid">${l.map(card).join("")}</div>`}).join("");
+  $("#grid").innerHTML=CATS.slice(1).filter(([k])=>cat==="all"||cat===k).map(([k,v])=>{const l=D.filter(d=>!d.shop&&d.cat===k);return `<h2 class="sech">${v}<span>${l.length} صنف</span></h2><div class="grid">${l.map(card).join("")}</div>`}).join("");
   $("#shopGrid").innerHTML=D.filter(d=>d.shop).map(card).join("");
 }
 function setMode(m){mode=m;document.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
@@ -436,18 +440,20 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 const inCart=id=>cart.filter(l=>l.id===id).reduce((s,l)=>s+l.q*(byId(id).shop?1:1),0);
 const cups=()=>cart.filter(l=>!byId(l.id).shop&&!byId(l.id).plain).reduce((s,l)=>s+l.q,0);
 const hasDrinks=()=>cart.some(l=>!byId(l.id).shop);
-const unit=l=>{const d=byId(l.id);return d.shop?Math.round(d.price*d.w[l.w||0][1]):d.price+MILK[l.milk][1]};
+const unit=l=>{const d=byId(l.id);return d.shop?Math.round(d.price*d.w[l.w||0][1]):d.price+(d.milk?MILK[l.milk||0][1]:0)+(l.ad||[]).reduce((a,i)=>a+ADDS[i][1],0)};
 const sub=()=>cart.reduce((s,l)=>s+unit(l)*l.q,0);
-const desc=l=>{const d=byId(l.id);if(d.plain)return l.note?esc(l.note):"";return d.shop?[d.w.length>1?d.w[l.w][0]:"",d.grind?GRIND[l.g]:""].filter(Boolean).join(" · "):`حليب ${MILK[l.milk][0]} · حلا ${SWEET[l.sw]}${l.note?" · "+esc(l.note):""}`};
+const desc=l=>{const d=byId(l.id);if(d.plain)return l.note?esc(l.note):"";return d.shop?[d.w.length>1?d.w[l.w][0]:"",d.grind?GRIND[l.g]:""].filter(Boolean).join(" · "):[d.milk?"حليب "+MILK[l.milk||0][0]:"","حلا "+SWEET[l.sw],...(l.ad||[]).map(i=>ADDS[i][0]),l.nm?"الاسم: "+esc(l.nm):"",l.note?esc(l.note):""].filter(Boolean).join(" · ")};
 
 function openItem(id){
-  const d=byId(id);let milk=0,sw=1,q=1,w=0,g=d.grind?2:0;
+  const d=byId(id);let milk=0,sw=1,q=1,w=0,g=d.grind?2:0,ad=[];
   const lim=()=>Math.max(0,d.shop||d.plain?Math.min(d.stock-inCart(id),10):Math.min(d.stock-inCart(id),set.cups-cups()));
   const opts=d.shop?`${d.w.length>1?`<div class="opt"><b>الوزن</b><div class="seg" id="sW">${d.w.map((x,i)=>`<button data-i="${i}" class="${i?"":"on"}">${x[0]} · ${sar(Math.round(d.price*x[1]))}</button>`).join("")}</div></div>`:""}
     ${d.grind?`<div class="opt"><b>الطحنة</b><div class="seg" id="sG">${GRIND.map((n,i)=>`<button data-i="${i}" class="${i===2?"on":""}">${n}</button>`).join("")}</div></div>`:""}
     <div class="dist">يُشحن لكل مدن المملكة، ويُستلم من الفرع، ويوصل مع طلب المشروبات.</div>`
    :d.plain?`<label>ملاحظة<textarea id="iNote" maxlength="120" placeholder="مثلًا: بدون صوص"></textarea></label>`
-   :`<div class="opt"><b>نوع الحليب</b><div class="seg" id="sMilk">${MILK.map(([n,p],i)=>`<button data-i="${i}" class="${i?"":"on"}">${n}${p?" +"+p:""}</button>`).join("")}</div></div>
+   :`${d.milk?`<div class="opt"><b>نوع الحليب</b><div class="seg" id="sMilk">${MILK.map(([n,p],i)=>`<button data-i="${i}" class="${i?"":"on"}">${n}${p?" +"+p:""}</button>`).join("")}</div></div>`:""}
+    ${d.adds.length?`<div class="opt"><b>الإضافات</b><div class="seg" id="sAd">${d.adds.map(i=>`<button data-a="${i}">${ADDS[i][0]} +${ADDS[i][1]}</button>`).join("")}</div></div>`:""}
+    ${d.name?`<label>الاسم على الكوب<input id="iName" maxlength="30" placeholder="مثلًا: سارة"></label>`:""}
     <div class="opt"><b>درجة الحلا</b><div class="seg" id="sSw">${SWEET.map((n,i)=>`<button data-i="${i}" class="${i===1?"on":""}">${n}</button>`).join("")}</div></div>
     <label>ملاحظة على الكوب<textarea id="iNote" maxlength="120" placeholder="مثلًا: ثلج خفيف"></textarea></label>`;
   open(`<h2>${esc(d.ar)}</h2><span class="en" style="display:block;text-align:start">${esc(d.en)}</span>
@@ -455,14 +461,14 @@ function openItem(id){
   <p class="note" id="limTx"></p>
   <div class="row" style="margin-top:14px"><div class="qty"><button id="qm" aria-label="أقل">−</button><b id="qv">1</b><button id="qp" aria-label="أكثر">+</button></div>
   <button class="btn" id="addBtn" style="flex:1;max-width:260px"></button></div>`);
-  const price=()=>d.shop?Math.round(d.price*d.w[w][1]):d.price+MILK[milk][1];
+  const price=()=>d.shop?Math.round(d.price*d.w[w][1]):d.price+(d.milk?MILK[milk][1]:0)+ad.reduce((a,i)=>a+ADDS[i][1],0);
   const upd=()=>{const L=lim();q=Math.min(q,Math.max(1,L));$("#qv").textContent=q;
     $("#limTx").textContent=L<=0?(d.stock-inCart(id)<=0?"وصلت لآخر كمية متاحة من هذا المنتج.":`الحد الأقصى ${set.cups} أكواب للطلب الواحد.`):`تقدر تضيف ${L} كحد أقصى.`;
     const b=$("#addBtn");b.disabled=L<=0;b.textContent="أضف للسلة · "+sar(price()*q)};upd();
   const seg=(el,f)=>el&&el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));f(+b.dataset.i);upd()});
-  seg($("#sMilk"),i=>milk=i);seg($("#sSw"),i=>sw=i);seg($("#sW"),i=>w=i);seg($("#sG"),i=>g=i);
+  seg($("#sMilk"),i=>milk=i);if($("#sAd"))$("#sAd").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const i=+b.dataset.a;ad=ad.includes(i)?ad.filter(x=>x!==i):[...ad,i];b.classList.toggle("on",ad.includes(i));upd()};seg($("#sSw"),i=>sw=i);seg($("#sW"),i=>w=i);seg($("#sG"),i=>g=i);
   $("#qm").onclick=()=>{q=Math.max(1,q-1);upd()};$("#qp").onclick=()=>{q=Math.min(lim(),q+1)||1;upd()};
-  $("#addBtn").onclick=()=>{if(lim()<=0)return;cart.push({id,q,milk,sw,w,g,note:d.shop?"":$("#iNote").value.trim()});close();renderBar();toast("انضاف للسلة")};
+  $("#addBtn").onclick=()=>{if(lim()<=0)return;cart.push({id,q,milk,sw,w,g,ad:[...ad].sort(),nm:$("#iName")?$("#iName").value.trim():"",note:d.shop?"":$("#iNote").value.trim()});close();renderBar();toast("انضاف للسلة")};
 }
 function renderBar(){const n=cart.reduce((s,l)=>s+l.q,0);$("#bn").textContent=n;$("#bt").textContent=sar(sub());$("#bar").classList.toggle("show",n>0&&!["#cashier","#admin"].includes(location.hash))}
 $("#barBtn").onclick=openCart;
@@ -577,7 +583,7 @@ function showStatus(){
 }
 
 // cashier
-const sample=[["ريم","pickup",null,null,"بعد 15 دقيقة",[["m-straw",2],["s-cc966",1]],0],["عبدالله","delivery","الروضة",null,"الروضة · شارع الأمير سلطان",[["a-brulee",1]],1],["هند","ship",null,3,"الرياض · حي الملقا",[["b-hambela",2],["b-drip",1]],0],["سارة","pickup",null,null,"أول ما يجهز",[["t-brulee",1],["m-lotus",1]],1],["فهد","pickup",null,null,"أول ما يجهز",[["c-suada",2]],2],["نوف","delivery","الحمدانية",null,"الحمدانية · شارع الأمير فواز",[["m-brulee",1],["m-kimore",1]],2]];
+const sample=[["ريم","pickup",null,null,"بعد 15 دقيقة",[["m-straw",2],["c-suada",1]],0],["عبدالله","delivery","الروضة",null,"الروضة · شارع الأمير سلطان",[["a-brulee",1]],1],["هند","ship",null,3,"الرياض · حي الملقا",[["b-hambela",2],["b-drip",1]],0],["سارة","pickup",null,null,"أول ما يجهز",[["d-orange-cheese",1],["m-cheese",1]],1],["فهد","pickup",null,null,"أول ما يجهز",[["c-suada",2]],2],["نوف","delivery","الحمدانية",null,"الحمدانية · شارع الأمير فواز",[["x-mgrad",1],["v-brazil",1]],2]];
 sample.forEach(([name,mode,zn,ci,when,its,st],i)=>{const items=its.map(([id,q])=>({id,q,milk:0,sw:1,w:0,g:2,note:""}));const s=items.reduce((a,l)=>a+unit(l)*l.q,0);const tier=zn?tierOf(zn):null;const loc=zn?COORD[zn]:null;const f=zn?fee(tier):ci!=null?(s>=set.free?0:CITIES[ci][1]):0;orders.push({no:seq-i,name,mode,tier,zn,loc,city:ci,when,pay:"مدى",items,fee:f,total:s+f,st,t:new Date(Date.now()-(i+1)*7*60000)})});
 const ACT={pickup:["ابدأ التحضير","جاهز · أبلغ العميل","تم الاستلام"],delivery:["ابدأ التحضير","جاهز · سلّم للمندوب","تم التوصيل"],ship:["ابدأ التجهيز","تم التغليف · اشحن","تم التسليم"]};
 function pill(o){return o.mode==="pickup"?'<span class="pill">استلام</span>':o.mode==="delivery"?`<span class="pill d">توصيل · ${o.zn}</span>`:`<span class="pill d">شحن · ${CITIES[o.city][0]}</span>`}
@@ -585,7 +591,7 @@ function renderBoard(){
   const cols=[["جديد",0],["قيد التحضير",1],["جاهز / انطلق",2]];
   $("#board").innerHTML=cols.map(([h,c])=>{const list=orders.filter(o=>o.st===c);
     return `<div class="col"><h3>${h}<span>${list.length}</span></h3>${list.map(o=>`<div class="oc"><div class="hd"><span>#${o.no} · ${esc(o.name)}</span>${pill(o)}</div>
-      <ul>${o.items.map(l=>{const d=byId(l.id);return `<li>${l.q}× ${esc(d.ar)}${d.shop?(desc(l)?" · "+desc(l):""):(l.milk?" · "+MILK[l.milk][0]:"")+(l.sw!==1?" · حلا "+SWEET[l.sw]:"")+(l.note?" · "+esc(l.note):"")}</li>`}).join("")}</ul>
+      <ul>${o.items.map(l=>{const d=byId(l.id);return `<li>${l.q}× ${esc(d.ar)}${desc(l)?" · "+desc(l):""}</li>`}).join("")}</ul>
       <div class="meta">${esc(o.when)} · ${esc(o.pay)} · مدفوع ${sar(o.total)} · ${o.t.toLocaleTimeString("ar-SA",{hour:"numeric",minute:"2-digit"})}${o.track?" · تتبع "+o.track:""}${o.loc?` · <a href="${mapsUrl(o.loc)}" style="color:var(--blue);font-weight:600">الموقع على الخريطة</a>`:""}</div>
       <button class="btn ${c===2?"alt":""}" data-adv="${o.no}">${ACT[o.mode][c]}</button></div>`).join("")||'<div class="empty">ما فيه طلبات</div>'}</div>`}).join("");
   const d=orders.filter(o=>o.st===3).length;$("#doneTx").textContent=d?`تم إغلاق ${d} طلب اليوم.`:"";
