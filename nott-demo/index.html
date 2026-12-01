@@ -55,15 +55,15 @@ iframe{border:0;width:100%;height:100%;display:block;background:#080706}
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
 &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
 &lt;style&gt;
-/* Single dark world: a black room with one warm lamp. Narrow centered column, menu rows like the printed NOTT menu. */
+/* A black room with one warm lamp. Home = two ways to order (car / counter); menu = category circles, picks, rows. */
 :root{
   --night:#080706;
   --panel:#110f0c;
+  --raised:#16120e;
   --line:#2a241c;
   --ivory:#efe6d6;
   --muted:#8c8273;
   --amber:#e2ab6a;
-  --amber-deep:#9a5a24;
   --display:&quot;Cormorant Garamond&quot;, &quot;Times New Roman&quot;, serif;
   --body:&quot;IBM Plex Sans Arabic&quot;, &quot;Segoe UI&quot;, Tahoma, sans-serif;
   color-scheme:dark;
@@ -72,9 +72,11 @@ iframe{border:0;width:100%;height:100%;display:block;background:#080706}
 html,body{background:var(--night);color:var(--ivory);font-family:var(--body);-webkit-font-smoothing:antialiased}
 body{min-height:100%;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
 a{color:inherit}
 .latin{font-family:var(--display);letter-spacing:.18em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
 
 /* ---------- INTRO ---------- */
 #intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;overflow:hidden;transition:opacity 1.1s ease, visibility 1.1s}
@@ -102,115 +104,167 @@ a{color:inherit}
 @keyframes fade{to{opacity:1}}
 #skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--muted);padding:8px 18px;border:1px solid #241e17;border-radius:999px}
 
-/* ---------- HERO ---------- */
+/* ---------- SHARED ---------- */
 .demo-strip{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px;border-bottom:1px solid var(--line);background:#0c0a08}
-.hero{position:relative;padding:72px 20px 56px;text-align:center;overflow:hidden;isolation:isolate}
-#dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero::before{content:&quot;&quot;;position:absolute;z-index:-2;top:-40px;left:50%;width:560px;height:520px;transform:translateX(-50%);
-  background:radial-gradient(ellipse at 50% 0%,rgba(226,171,106,.30),rgba(154,90,36,.10) 45%,transparent 70%)}
-.lamp{width:1px;height:46px;background:linear-gradient(transparent,#5b4a36);margin:-72px auto 0}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.chipbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;background:rgba(8,7,6,.7);transition:border-color .3s}
+.chipbtn:hover{border-color:var(--amber)}
+.chipbtn svg{width:16px;height:16px}
+.chipbtn.solid{background:#1b1510;border-color:#3a2f22;color:var(--amber)}
+.status-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.status-row span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:#6b625a}
+.open .dot{background:#9cc28a;box-shadow:0 0 8px #9cc28a}
+.lamp{width:1px;height:46px;background:linear-gradient(transparent,#5b4a36);margin:0 auto}
 .lamp::after{content:&quot;&quot;;display:block;width:10px;height:10px;border-radius:50%;margin:46px 0 0 -4.5px;background:#fff1da;box-shadow:0 0 30px 10px rgba(226,171,106,.8),0 0 120px 40px rgba(226,171,106,.25);animation:breathe 5s ease-in-out infinite}
 @keyframes breathe{50%{box-shadow:0 0 22px 7px rgba(226,171,106,.65),0 0 100px 30px rgba(226,171,106,.18)}}
-.wordmark{font-family:var(--display);font-weight:400;font-size:clamp(56px,16vw,96px);letter-spacing:.22em;padding-inline-start:.22em;margin-top:30px;line-height:1;position:relative;display:inline-block}
-.wordmark sup{font-size:.14em;position:absolute;top:0;left:-.4em;color:var(--muted)}
-.tag{margin-top:14px;font-size:12.5px;color:var(--amber)}
-.status{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:999px;background:rgba(8,7,6,.6)}
-.dot{width:7px;height:7px;border-radius:50%;background:#6b625a}
-.status.open .dot{background:#9cc28a;box-shadow:0 0 8px #9cc28a}
-.status.open b{color:var(--ivory);font-weight:500}
-.cta{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
-.btn{padding:12px 22px;border-radius:2px;font-size:14px;border:1px solid var(--line);text-decoration:none;transition:border-color .3s, background .3s}
-.btn:hover{border-color:var(--amber)}
-.btn.primary{background:var(--ivory);color:#0b0907;border-color:var(--ivory);font-weight:500}
-.btn.primary:hover{background:var(--amber);border-color:var(--amber)}
+.wordmark{font-family:var(--display);font-weight:400;letter-spacing:.22em;padding-inline-start:.22em;line-height:1;direction:ltr}
 
-main{max-width:640px;margin:0 auto;padding:0 18px 140px}
+/* ---------- HOME ---------- */
+#home{position:relative;min-height:calc(100vh - 34px);display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+#home::before{content:&quot;&quot;;position:absolute;z-index:-2;top:-40px;left:50%;width:620px;height:560px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 0%,rgba(226,171,106,.30),rgba(154,90,36,.10) 45%,transparent 70%)}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.home-top{display:flex;justify-content:flex-start;padding:16px 18px 0}
+.home-mark{text-align:center;padding-top:6px}
+.home-mark .wordmark{font-size:clamp(60px,17vw,100px);margin-top:28px}
+.home-mark .tag{margin-top:14px;font-size:12px;color:var(--amber)}
+.welcome{display:flex;align-items:center;gap:14px;margin:36px 0 18px;color:var(--muted);font-size:14px}
+.welcome::before,.welcome::after{content:&quot;&quot;;flex:1;height:1px;background:var(--line)}
+.choices{display:grid;gap:12px}
+.choice{display:flex;align-items:center;gap:16px;padding:20px 18px;border:1px solid var(--line);background:var(--panel);text-align:start;width:100%;transition:border-color .3s, transform .3s}
+.choice:hover{border-color:#4a3c2c;transform:translateY(-1px)}
+.choice .ic{flex:0 0 auto;width:58px;height:58px;border-radius:50%;border:1px solid #3a3027;display:grid;place-items:center}
+.choice .ic svg{width:26px;height:26px}
+.choice .tx{flex:1}
+.choice b{display:block;font-size:18px;font-weight:500}
+.choice small{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.choice .go{font-size:20px;color:var(--muted)}
+.choice.primary{background:linear-gradient(135deg,#2a1d10,#16100a);border-color:#5a4228}
+.choice.primary .ic{border-color:var(--amber);color:var(--amber)}
+.choice.primary small{color:#c9ab86}
+.browse{display:block;margin:16px auto 0;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#4a3c2c}
+.home-foot{margin-top:auto;padding:30px 0 26px}
 
-/* signature */
-.sig{position:relative;margin:8px 0 46px;padding:26px 22px;border:1px solid var(--line);background:linear-gradient(160deg,#16110b,#0b0907 60%);overflow:hidden}
-.sig::after{content:&quot;&quot;;position:absolute;inset:-1px;border:1px solid transparent;background:linear-gradient(120deg,transparent 30%,rgba(226,171,106,.55),transparent 70%) border-box;
-  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;background-size:250% 100%;animation:sweep 6s linear infinite;pointer-events:none}
-@keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
-.sig small{font-size:11px;color:var(--amber)}
-.sig h2{font-size:24px;font-weight:500;margin-top:8px;text-wrap:balance}
-.sig .en{font-size:14px;color:var(--muted);margin-top:2px}
-.sig p{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.8}
-.sig .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
-.price{font-variant-numeric:tabular-nums;font-weight:500}
-.price span{font-size:11px;color:var(--muted);font-weight:400;margin-inline-start:3px}
+/* ---------- MENU ---------- */
+.menu-hero{position:relative;text-align:center;padding:16px 0 26px;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
+.menu-hero::before{content:&quot;&quot;;position:absolute;z-index:-1;top:-60px;left:50%;width:520px;height:360px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 0%,rgba(226,171,106,.22),transparent 65%)}
+.bar-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 18px}
+.mode-line{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px auto 16px;color:var(--ivory);font-size:15px;max-width:320px}
+.mode-line::before,.mode-line::after{content:&quot;&quot;;flex:1;height:1px;background:var(--line)}
 
-/* tabs */
-.tabs{position:sticky;top:0;z-index:10;background:rgba(8,7,6,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -18px;padding:0 14px}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;padding:15px 12px 13px;font-size:14px;color:var(--muted);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
-.tab.on{color:var(--ivory);border-color:var(--amber)}
+.cats{position:sticky;top:0;z-index:10;background:rgba(8,7,6,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.cats-in{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:14px 18px 10px;max-width:640px;margin:0 auto}
+.cats-in::-webkit-scrollbar{display:none}
+.cat-btn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);width:78px;text-align:center}
+.cat-btn .circ{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#1e1812,#0d0b09);transition:border-color .3s, box-shadow .3s}
+.cat-btn .circ svg{width:28px;height:28px;color:#cdb79a}
+.cat-btn.on{color:var(--amber)}
+.cat-btn.on .circ{border:2px solid var(--amber);box-shadow:0 0 18px rgba(226,171,106,.25)}
 
-section.cat{padding-top:40px;scroll-margin-top:52px}
-.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.reorder{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:15px 16px;border:1px solid var(--line);background:var(--panel);width:100%;text-align:start}
+.reorder svg{width:20px;height:20px;color:var(--muted);flex:0 0 auto}
+.reorder span{flex:1;font-size:14px}
+.reorder b{color:var(--amber);font-weight:500;font-size:14px}
+
+.picks-head{display:flex;align-items:center;gap:10px;margin:30px 0 14px}
+.picks-head h2{font-size:21px;font-weight:500}
+.picks-head svg{width:22px;height:22px;color:var(--amber)}
+.picks{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x mandatory}
+.picks::-webkit-scrollbar{display:none}
+.pick{flex:0 0 172px;scroll-snap-align:start;border:1px solid var(--line);background:linear-gradient(170deg,#1d1610,#0c0a08 70%);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pick .art{height:118px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 35%,rgba(226,171,106,.20),transparent 62%)}
+.pick .art svg{width:54px;height:54px;color:#e8cfa8}
+.pick .badge{position:absolute;top:10px;inset-inline-start:10px;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--amber);color:#120d08;font-weight:500}
+.pick .bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pick .ar{font-size:14.5px}
+.pick .en{font-family:var(--display);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pick .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+
+section.cat{padding-top:36px;scroll-margin-top:116px}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
 .cat-head h3{font-size:20px;font-weight:500}
 .cat-head .latin{font-size:13px;color:var(--muted)}
-.item{display:grid;grid-template-columns:1fr auto 38px;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);opacity:1}
-.item.reveal{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:.15;transform:translateY(10px)}}
+.cat-head .idx{font-family:var(--display);color:var(--amber);font-size:15px;margin-inline-end:8px}
+.item{display:grid;grid-template-columns:1fr auto 38px;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
 .item .ar{font-size:15.5px}
 .item .en{font-family:var(--display);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .item .cal{font-size:11px;color:var(--muted);margin-top:2px;text-align:center}
 .item .price{text-align:center;min-width:56px}
+.price{font-variant-numeric:tabular-nums;font-weight:500}
+.price span{font-size:11px;color:var(--muted);font-weight:400;margin-inline-start:3px}
 .add{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;transition:all .25s}
 .add:hover{border-color:var(--amber);color:var(--amber)}
 .add.pop{animation:pop .4s}
 @keyframes pop{40%{transform:scale(1.25);background:var(--amber);color:#0b0907;border-color:var(--amber)}}
-.item.soldout .ar,.item.soldout .en,.item.soldout .price{opacity:.35}
-.item.soldout .add{width:auto;padding:0 8px;border-radius:2px;font-size:11px;color:var(--muted);cursor:default}
-.sig [data-add]:disabled{opacity:.5;cursor:default}
-.paused-note{display:none;margin-top:14px;font-size:13px;color:var(--amber)}
-body.paused .paused-note{display:block}
 .qty-badge{font-size:11px;color:var(--amber);margin-top:4px;text-align:center}
+.item.soldout .ar,.item.soldout .en,.item.soldout .price{opacity:.35}
+.soldout .add,.add:disabled{width:auto;padding:0 8px;border-radius:2px;font-size:11px;color:var(--muted);cursor:default}
+.pick.soldout{opacity:.5}
 
-.notes{margin-top:46px;display:grid;gap:10px;font-size:13px;color:var(--muted);line-height:1.8}
-.info{margin-top:40px;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.info h4{font-size:12px;color:var(--amber);font-weight:400;margin-bottom:6px}
-.info p{font-size:14px;line-height:1.7}
-.info a{color:var(--ivory);text-underline-offset:4px;text-decoration-color:var(--amber)}
-footer{text-align:center;font-size:12px;color:var(--muted);margin-top:56px;line-height:2}
+.allergens{margin-top:40px;border:1px solid var(--line);padding:16px}
+.allergens h4{font-size:13px;color:var(--amber);font-weight:400;margin-bottom:10px}
+.allergens ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.allergens li{font-size:12.5px;border:1px solid var(--line);padding:5px 11px;border-radius:999px;color:var(--muted)}
+.notes{margin-top:18px;display:grid;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.8}
+footer{text-align:center;font-size:12px;color:var(--muted);margin:44px 0 0;line-height:2;padding-bottom:130px}
 
 /* cart bar */
-#bar{position:fixed;bottom:16px;left:50%;transform:translate(-50%,140%);width:min(608px,calc(100% - 32px));z-index:20;display:flex;justify-content:space-between;align-items:center;
+#bar{position:fixed;bottom:16px;left:50%;transform:translate(-50%,140%);width:min(608px,calc(100% - 32px));z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;
   padding:14px 18px;background:var(--ivory);color:#0b0907;border-radius:3px;box-shadow:0 10px 40px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 #bar.show{transform:translate(-50%,0)}
 #bar b{font-weight:600}
 #bar .count{font-size:13px}
+#bar .price span{color:#5c5248}
 
 /* sheet */
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;opacity:0;visibility:hidden;transition:.35s}
 #scrim.show{opacity:1;visibility:visible}
-#sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(640px,100%);max-height:88%;overflow-y:auto;z-index:31;background:var(--panel);border-top:1px solid var(--line);padding:24px 20px 28px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(640px,100%);max-height:90%;overflow-y:auto;z-index:31;background:var(--panel);border-top:1px solid var(--line);padding:22px 20px 28px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #sheet.show{transform:translate(-50%,0)}
-.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .sheet-head h3{font-size:19px;font-weight:500}
 .x{width:34px;height:34px;border:1px solid var(--line);border-radius:50%}
-.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin:6px 0 4px}
+.mode-switch button{padding:11px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
+.mode-switch button svg{width:17px;height:17px}
+.mode-switch button.on{background:#221a12;color:var(--amber)}
+.cline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .stepper{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
 .stepper button{width:28px;height:28px;border:1px solid var(--line);border-radius:50%}
-.label{font-size:12px;color:var(--amber);margin:22px 0 10px}
+.label{display:block;font-size:12px;color:var(--amber);margin:20px 0 9px}
+.sublabel{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{padding:9px 14px;border:1px solid var(--line);font-size:13px;border-radius:2px}
 .chip.on{border-color:var(--amber);color:var(--amber)}
-input[type=text],textarea{width:100%;background:#0b0907;border:1px solid var(--line);color:var(--ivory);font:inherit;font-size:14px;padding:12px;border-radius:2px}
-textarea{resize:vertical;min-height:60px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;border:1px solid #4a4036}
+.sw.on{box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--amber)}
+input[type=text],input[type=tel],textarea{width:100%;background:#0b0907;border:1px solid var(--line);color:var(--ivory);font:inherit;font-size:14px;padding:12px;border-radius:2px}
+textarea{resize:vertical;min-height:56px}
 input:focus,textarea:focus{outline:none;border-color:var(--amber)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:8px}
 .total{display:flex;justify-content:space-between;margin-top:22px;font-size:16px}
-.submit{width:100%;margin-top:16px;padding:15px;background:var(--ivory);color:#0b0907;font-weight:500;border-radius:2px}
+.submit{width:100%;margin-top:14px;padding:15px;background:var(--ivory);color:#0b0907;font-weight:500;border-radius:2px}
 .submit:hover{background:var(--amber)}
+.submit.amber{background:var(--amber)}
+.submit.ghost{background:transparent;color:var(--ivory);border:1px solid var(--line)}
 .err{color:#e08a7a;font-size:12.5px;margin-top:8px;min-height:1em}
 .demo-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:12px}
 
-.done-view{text-align:center;padding:20px 0 6px}
-.done-view .glow{width:12px;height:12px;border-radius:50%;margin:10px auto 26px;background:#fff1da;box-shadow:0 0 30px 10px rgba(226,171,106,.7)}
-.done-view .num{font-family:var(--display);font-size:52px;letter-spacing:.12em;margin:8px 0}
+.done-view{text-align:center;padding:16px 0 4px}
+.done-view .glow{width:12px;height:12px;border-radius:50%;margin:10px auto 22px;background:#fff1da;box-shadow:0 0 30px 10px rgba(226,171,106,.7)}
+.done-view .onum{font-family:var(--display);font-size:52px;letter-spacing:.12em;margin:6px 0}
 .done-view p{color:var(--muted);font-size:14px;line-height:1.8}
+.car-card{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px auto 0;padding:12px 16px;border:1px solid var(--line);max-width:340px;font-size:14px}
+.car-card svg{width:30px;height:30px;color:var(--amber);flex:0 0 auto}
+.steps{display:flex;justify-content:center;gap:6px;margin:18px 0 4px;font-size:12px;color:var(--muted)}
+.steps span{padding:5px 10px;border:1px solid var(--line);border-radius:999px}
+.steps span.on{border-color:var(--amber);color:var(--amber)}
 
-@media (max-width:420px){.info{grid-template-columns:1fr}.item{gap:10px}}
+@media (max-width:420px){.item{gap:10px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
 }
@@ -230,74 +284,98 @@ input:focus,textarea:focus{outline:none;border-color:var(--amber)}
   &lt;button id=&quot;skip&quot; type=&quot;button&quot;&gt;تخطي&lt;/button&gt;
 &lt;/div&gt;
 
-&lt;div class=&quot;demo-strip&quot;&gt;نموذج مقترح لـ NOTT CAFE · نسخة عرض غير رسمية&lt;/div&gt;
+&lt;div class=&quot;demo-strip&quot; data-t=&quot;demo&quot;&gt;&lt;/div&gt;
 
-&lt;header class=&quot;hero&quot;&gt;
+&lt;!-- HOME --&gt;
+&lt;main id=&quot;home&quot;&gt;
   &lt;canvas id=&quot;dust&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
-  &lt;div class=&quot;lamp&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
-  &lt;h1 class=&quot;wordmark&quot;&gt;NOTT&lt;sup&gt;®&lt;/sup&gt;&lt;/h1&gt;
-  &lt;div class=&quot;tag latin&quot; dir=&quot;ltr&quot;&gt;The light is on. Nott awaits&lt;/div&gt;
-  &lt;div class=&quot;status&quot; id=&quot;status&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span id=&quot;statusText&quot;&gt;نفتح من ٧ الصباح حتى ٢ بعد منتصف الليل&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;paused-note&quot;&gt;الطلب المسبق متوقف مؤقتًا، تقدر تطلب من الكاونتر.&lt;/div&gt;
-  &lt;div class=&quot;cta&quot;&gt;
-    &lt;a class=&quot;btn primary&quot; href=&quot;#menu&quot;&gt;اطلب مسبقًا&lt;/a&gt;
-    &lt;a class=&quot;btn&quot; href=&quot;https://maps.app.goo.gl/cDAbrxFf3FJuYGK89&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;الموقع&lt;/a&gt;
-  &lt;/div&gt;
-&lt;/header&gt;
-
-&lt;main&gt;
-  &lt;article class=&quot;sig&quot; aria-label=&quot;المشروب الخاص&quot;&gt;
-    &lt;small class=&quot;latin&quot;&gt;Signature drink&lt;/small&gt;
-    &lt;h2&gt;آيس دولتشي أمريكانو&lt;/h2&gt;
-    &lt;div class=&quot;en latin&quot;&gt;Iced Dolce Americano&lt;/div&gt;
-    &lt;p&gt;مشروب نوت الخاص، تجده في قسم المشروبات الباردة.&lt;/p&gt;
-    &lt;div class=&quot;row&quot;&gt;
-      &lt;div class=&quot;price&quot;&gt;20&lt;span&gt;ر.س&lt;/span&gt; &lt;span&gt;· 120 سعرة&lt;/span&gt;&lt;/div&gt;
-      &lt;button class=&quot;btn primary&quot; type=&quot;button&quot; data-add=&quot;c1&quot;&gt;أضف للطلب&lt;/button&gt;
+  &lt;div class=&quot;home-top&quot;&gt;&lt;button class=&quot;chipbtn&quot; type=&quot;button&quot; data-lang&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;wrap&quot; style=&quot;width:100%;display:flex;flex-direction:column;flex:1&quot;&gt;
+    &lt;div class=&quot;home-mark&quot;&gt;
+      &lt;div class=&quot;lamp&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+      &lt;h1 class=&quot;wordmark&quot;&gt;NOTT&lt;/h1&gt;
+      &lt;div class=&quot;tag latin&quot; dir=&quot;ltr&quot;&gt;The light is on. Nott awaits&lt;/div&gt;
     &lt;/div&gt;
-  &lt;/article&gt;
-
-  &lt;nav class=&quot;tabs&quot; id=&quot;menu&quot; aria-label=&quot;أقسام المنيو&quot;&gt;&lt;/nav&gt;
-  &lt;div id=&quot;cats&quot;&gt;&lt;/div&gt;
-
-  &lt;div class=&quot;notes&quot;&gt;
-    &lt;div&gt;تحتوي بعض الأصناف على مسببات الحساسية (الحليب، المكسرات، الجلوتين، الصويا). اسأل الباريستا قبل الطلب.&lt;/div&gt;
-    &lt;div&gt;ممنوع دخول الأطفال أقل من ١٠ سنوات.&lt;/div&gt;
+    &lt;div class=&quot;welcome&quot; data-t=&quot;welcome&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;choices&quot;&gt;
+      &lt;button class=&quot;choice primary&quot; type=&quot;button&quot; data-start=&quot;car&quot;&gt;
+        &lt;span class=&quot;ic&quot; data-icon=&quot;car&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;tx&quot;&gt;&lt;b data-t=&quot;carTitle&quot;&gt;&lt;/b&gt;&lt;small data-t=&quot;carSub&quot;&gt;&lt;/small&gt;&lt;/span&gt;
+        &lt;span class=&quot;go&quot; aria-hidden=&quot;true&quot;&gt;‹&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;choice&quot; type=&quot;button&quot; data-start=&quot;pickup&quot;&gt;
+        &lt;span class=&quot;ic&quot; data-icon=&quot;bag&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;tx&quot;&gt;&lt;b data-t=&quot;pickTitle&quot;&gt;&lt;/b&gt;&lt;small data-t=&quot;pickSub&quot;&gt;&lt;/small&gt;&lt;/span&gt;
+        &lt;span class=&quot;go&quot; aria-hidden=&quot;true&quot;&gt;‹&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;browse&quot; type=&quot;button&quot; data-start=&quot;browse&quot; data-t=&quot;browse&quot;&gt;&lt;/button&gt;
+    &lt;div class=&quot;home-foot status-row&quot;&gt;
+      &lt;span class=&quot;statusPill&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;&lt;b class=&quot;statusText&quot; style=&quot;font-weight:400&quot;&gt;&lt;/b&gt;&lt;/span&gt;
+      &lt;span&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;&gt;&lt;path d=&quot;M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;9.5&quot; r=&quot;2.5&quot;/&gt;&lt;/svg&gt;&lt;b style=&quot;font-weight:400&quot; data-t=&quot;branch&quot;&gt;&lt;/b&gt;&lt;/span&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
-
-  &lt;div class=&quot;info&quot;&gt;
-    &lt;div&gt;&lt;h4&gt;ساعات العمل&lt;/h4&gt;&lt;p&gt;يوميًا من ٧:٠٠ صباحًا&lt;br&gt;حتى ٢:٠٠ بعد منتصف الليل&lt;/p&gt;&lt;/div&gt;
-    &lt;div&gt;&lt;h4&gt;الموقع&lt;/h4&gt;&lt;p&gt;المدينة المنورة&lt;br&gt;&lt;a href=&quot;https://maps.app.goo.gl/cDAbrxFf3FJuYGK89&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;افتح في الخرائط&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;
-  &lt;/div&gt;
-
-  &lt;footer&gt;
-    &lt;div class=&quot;latin&quot; style=&quot;font-size:11px&quot;&gt;@nott.cafe&lt;/div&gt;
-    تصميم وتطوير: نرجس العمري · 0556211944
-  &lt;/footer&gt;
 &lt;/main&gt;
 
-&lt;div id=&quot;bar&quot; role=&quot;region&quot; aria-label=&quot;الطلب&quot;&gt;
+&lt;!-- MENU --&gt;
+&lt;div id=&quot;menuView&quot; hidden&gt;
+  &lt;header class=&quot;menu-hero&quot;&gt;
+    &lt;div class=&quot;bar-top&quot;&gt;
+      &lt;button class=&quot;chipbtn&quot; type=&quot;button&quot; id=&quot;backHome&quot;&gt;&lt;span class=&quot;arr&quot; aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;&lt;span data-t=&quot;home&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;div style=&quot;display:flex;gap:8px&quot;&gt;
+        &lt;button class=&quot;chipbtn&quot; type=&quot;button&quot; data-lang&gt;&lt;/button&gt;
+        &lt;button class=&quot;chipbtn solid&quot; type=&quot;button&quot; id=&quot;modeChip&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;wordmark&quot; style=&quot;font-size:54px;margin-top:22px&quot;&gt;NOTT&lt;/div&gt;
+    &lt;div class=&quot;mode-line&quot; id=&quot;modeLine&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;status-row&quot;&gt;
+      &lt;span class=&quot;statusPill&quot;&gt;&lt;i class=&quot;dot&quot;&gt;&lt;/i&gt;&lt;b class=&quot;statusText&quot; style=&quot;font-weight:400&quot;&gt;&lt;/b&gt;&lt;/span&gt;
+      &lt;span&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;&gt;&lt;path d=&quot;M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;9.5&quot; r=&quot;2.5&quot;/&gt;&lt;/svg&gt;&lt;b style=&quot;font-weight:400&quot; data-t=&quot;branch&quot;&gt;&lt;/b&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;nav class=&quot;cats&quot; aria-label=&quot;Menu&quot;&gt;&lt;div class=&quot;cats-in&quot; id=&quot;cats&quot;&gt;&lt;/div&gt;&lt;/nav&gt;
+  &lt;div class=&quot;wrap&quot;&gt;
+    &lt;button class=&quot;reorder&quot; type=&quot;button&quot; id=&quot;reorder&quot; hidden&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M3 12a9 9 0 1 0 3-6.7&quot;/&gt;&lt;path d=&quot;M3 4v5h5&quot;/&gt;&lt;/svg&gt;
+      &lt;span data-t=&quot;reorderQ&quot;&gt;&lt;/span&gt;&lt;b data-t=&quot;reorderGo&quot;&gt;&lt;/b&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;picks-head&quot;&gt;&lt;h2 data-t=&quot;picks&quot;&gt;&lt;/h2&gt;&lt;span data-icon=&quot;leaf&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;picks&quot; id=&quot;picks&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;sections&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;allergens&quot;&gt;
+      &lt;h4 data-t=&quot;allergenTitle&quot;&gt;&lt;/h4&gt;
+      &lt;ul id=&quot;allergenList&quot;&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;notes&quot;&gt;&lt;div data-t=&quot;note1&quot;&gt;&lt;/div&gt;&lt;div data-t=&quot;note2&quot;&gt;&lt;/div&gt;&lt;div data-t=&quot;note3&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;footer&gt;
+      &lt;div class=&quot;latin&quot; style=&quot;font-size:11px&quot; dir=&quot;ltr&quot;&gt;@nott.cafe&lt;/div&gt;
+      &lt;span data-t=&quot;credit&quot;&gt;&lt;/span&gt; · &lt;span dir=&quot;ltr&quot;&gt;0556211944&lt;/span&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;bar&quot; role=&quot;region&quot; aria-label=&quot;Order&quot;&gt;
   &lt;span class=&quot;count&quot; id=&quot;barCount&quot;&gt;&lt;/span&gt;
-  &lt;button type=&quot;button&quot; id=&quot;openCart&quot;&gt;&lt;b&gt;عرض الطلب ←&lt;/b&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; id=&quot;openCart&quot;&gt;&lt;b data-t=&quot;viewOrder&quot;&gt;&lt;/b&gt;&lt;/button&gt;
   &lt;b class=&quot;price&quot; id=&quot;barTotal&quot;&gt;&lt;/b&gt;
 &lt;/div&gt;
 
 &lt;div id=&quot;scrim&quot;&gt;&lt;/div&gt;
-&lt;div id=&quot;sheet&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;sheetTitle&quot;&gt;
-  &lt;div id=&quot;sheetBody&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
+&lt;div id=&quot;sheet&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;sheetTitle&quot;&gt;&lt;div id=&quot;sheetBody&quot;&gt;&lt;/div&gt;&lt;/div&gt;
 
 &lt;script&gt;
+/* ---------- data ---------- */
 const MENU = [
-  {id:&quot;specialty&quot;, ar:&quot;القهوة المختصة&quot;, en:&quot;Specialty Coffee&quot;, items:[
+  {id:&quot;specialty&quot;, ar:&quot;القهوة المختصة&quot;, en:&quot;Specialty Coffee&quot;, icon:&quot;dripper&quot;, items:[
     [&quot;s1&quot;,&quot;V60 حار&quot;,&quot;Hot V60&quot;,18,5],[&quot;s2&quot;,&quot;V60 بارد&quot;,&quot;Iced V60&quot;,20,5],
     [&quot;s3&quot;,&quot;V60 حار فاخر&quot;,&quot;Premium Hot V60&quot;,22,5],[&quot;s4&quot;,&quot;V60 بارد فاخر&quot;,&quot;Premium Iced V60&quot;,24,5],
     [&quot;s5&quot;,&quot;قهوة اليوم حار&quot;,&quot;Hot Coffee of the Day&quot;,12,5],[&quot;s6&quot;,&quot;قهوة اليوم بارد&quot;,&quot;Iced Coffee of the Day&quot;,13,10]]},
-  {id:&quot;espresso&quot;, ar:&quot;مشروبات الإسبريسو&quot;, en:&quot;Espresso Drinks&quot;, items:[
+  {id:&quot;espresso&quot;, ar:&quot;مشروبات الإسبريسو&quot;, en:&quot;Espresso Drinks&quot;, icon:&quot;cup&quot;, items:[
     [&quot;e1&quot;,&quot;إسبريسو&quot;,&quot;Espresso&quot;,12,5],[&quot;e2&quot;,&quot;أمريكانو&quot;,&quot;Americano&quot;,13,10],[&quot;e3&quot;,&quot;إسبريسو نوت&quot;,&quot;Nott Espresso&quot;,19,5],
     [&quot;e4&quot;,&quot;كورتادو&quot;,&quot;Cortado&quot;,14,70],[&quot;e5&quot;,&quot;فلات وايت&quot;,&quot;Flat White&quot;,15,120],[&quot;e6&quot;,&quot;كابتشينو&quot;,&quot;Cappuccino&quot;,15,100],
     [&quot;e7&quot;,&quot;لاتيه&quot;,&quot;Latte&quot;,16,150],[&quot;e8&quot;,&quot;سبانش لاتيه&quot;,&quot;Spanish Latte&quot;,18,350]]},
-  {id:&quot;cold&quot;, ar:&quot;المشروبات الباردة&quot;, en:&quot;Cold Drinks&quot;, items:[
+  {id:&quot;cold&quot;, ar:&quot;المشروبات الباردة&quot;, en:&quot;Cold Drinks&quot;, icon:&quot;glass&quot;, items:[
     [&quot;c1&quot;,&quot;آيس دولتشي أمريكانو&quot;,&quot;Iced Dolce Americano&quot;,20,120],[&quot;c2&quot;,&quot;آيس أمريكانو&quot;,&quot;Iced Americano&quot;,14,10],
     [&quot;c3&quot;,&quot;آيس لاتيه&quot;,&quot;Iced Latte&quot;,17,150],[&quot;c4&quot;,&quot;آيس سبانش لاتيه&quot;,&quot;Iced Spanish Latte&quot;,19,250],
     [&quot;c5&quot;,&quot;ألفريدو&quot;,&quot;Alfredo&quot;,16,220],[&quot;c6&quot;,&quot;كلاودي كركديه&quot;,&quot;Cloudy Hibiscus&quot;,20,160],
@@ -305,183 +383,274 @@ const MENU = [
     [&quot;c9&quot;,&quot;ماتشا كلاود&quot;,&quot;Matcha Cloud&quot;,23,220],[&quot;c10&quot;,&quot;ماتشا سولتد كراميل&quot;,&quot;Salted Caramel Matcha&quot;,17,280],
     [&quot;c11&quot;,&quot;ماتشا ستروبري&quot;,&quot;Strawberry Matcha&quot;,17,200],[&quot;c12&quot;,&quot;آيس تي خوخ و ليمون&quot;,&quot;Iced Peach &amp; Lemon&quot;,18,50],
     [&quot;c13&quot;,&quot;مياه&quot;,&quot;Water&quot;,1,0]]},
-  {id:&quot;desserts&quot;, ar:&quot;الحلويات&quot;, en:&quot;Desserts&quot;, items:[
+  {id:&quot;desserts&quot;, ar:&quot;الحلويات&quot;, en:&quot;Desserts&quot;, icon:&quot;cake&quot;, items:[
     [&quot;d1&quot;,&quot;بيكان تارت&quot;,&quot;Pecan Tart&quot;,22,430],[&quot;d2&quot;,&quot;سولتد كراميل شوكلت&quot;,&quot;Salted Caramel Chocolate&quot;,17,390],
     [&quot;d3&quot;,&quot;ماجيك بار&quot;,&quot;Magic Bar&quot;,16,420],[&quot;d4&quot;,&quot;سينابون تشيز كيك كراميل&quot;,&quot;Cinnamon Cheesecake Caramel&quot;,26,480],
     [&quot;d5&quot;,&quot;تربل دارك شوكلت&quot;,&quot;Triple Dark Chocolate&quot;,26,450],[&quot;d6&quot;,&quot;بابكا شوكلت&quot;,&quot;Chocolate Babka&quot;,18,400]]}
 ];
-const BY_ID = {};
-MENU.forEach(c=&gt;c.items.forEach(i=&gt;BY_ID[i[0]]={id:i[0],ar:i[1],en:i[2],price:i[3],cal:i[4]}));
-const cart = {};
-const store = {
-  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
-  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-};
-function applyAdmin(){
-  const out = store.get(&quot;nott_soldout&quot;,[]);
-  document.querySelectorAll(&quot;.item&quot;).forEach(r=&gt;{
-    const off = out.includes(r.dataset.row);
-    r.classList.toggle(&quot;soldout&quot;, off);
-    const b=r.querySelector(&quot;.add&quot;); if(b){ b.disabled=off; b.textContent= off?&quot;نفد&quot;:&quot;+&quot;; }
-    if(off &amp;&amp; cart[r.dataset.row]){ delete cart[r.dataset.row]; }
-  });
-  const sigBtn=document.querySelector(&#x27;.sig [data-add]&#x27;);
-  if(sigBtn){ const off=out.includes(&quot;c1&quot;); sigBtn.disabled=off; sigBtn.textContent= off?&quot;نفد اليوم&quot;:&quot;أضف للطلب&quot;; }
-  const paused = store.get(&quot;nott_paused&quot;,false);
-  document.body.classList.toggle(&quot;paused&quot;, paused);
-  if(typeof sync===&quot;function&quot;) sync();
-}
-addEventListener(&quot;storage&quot;, e=&gt;{ if(e.key===&quot;nott_soldout&quot;||e.key===&quot;nott_paused&quot;) applyAdmin(); });
-let pickup = &quot;أقرب وقت&quot;;
+/* picks: the café chooses these; badges are examples */
+const PICKS = [[&quot;c1&quot;,&quot;sig&quot;],[&quot;e3&quot;,&quot;house&quot;],[&quot;c9&quot;,&quot;pick&quot;],[&quot;d4&quot;,&quot;pick&quot;],[&quot;s4&quot;,&quot;house&quot;]];
+const BY_ID = {}; const CAT_OF = {};
+MENU.forEach(c=&gt;c.items.forEach(i=&gt;{BY_ID[i[0]]={id:i[0],ar:i[1],en:i[2],price:i[3],cal:i[4]}; CAT_OF[i[0]]=c.icon;}));
 
-/* ---- intro ---- */
-const intro = document.getElementById(&quot;intro&quot;);
+const ICONS = {
+  car:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 15.5V13l2-5h14l2 5v2.5&quot;/&gt;&lt;path d=&quot;M3 13h18&quot;/&gt;&lt;rect x=&quot;2.5&quot; y=&quot;13&quot; width=&quot;19&quot; height=&quot;4.5&quot; rx=&quot;1.5&quot;/&gt;&lt;circle cx=&quot;7&quot; cy=&quot;18&quot; r=&quot;1.8&quot;/&gt;&lt;circle cx=&quot;17&quot; cy=&quot;18&quot; r=&quot;1.8&quot;/&gt;&lt;/svg&gt;&#x27;,
+  bag:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 8h14l-1 12H6z&quot;/&gt;&lt;path d=&quot;M9 8V6a3 3 0 0 1 6 0v2&quot;/&gt;&lt;/svg&gt;&#x27;,
+  dripper:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M4 5h16l-5 8H9z&quot;/&gt;&lt;path d=&quot;M12 13v2&quot;/&gt;&lt;path d=&quot;M7 17h10l-1 3H8z&quot;/&gt;&lt;/svg&gt;&#x27;,
+  cup:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z&quot;/&gt;&lt;path d=&quot;M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16&quot;/&gt;&lt;path d=&quot;M9 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5&quot;/&gt;&lt;/svg&gt;&#x27;,
+  glass:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M6 6h12l-1.5 14h-9z&quot;/&gt;&lt;path d=&quot;M14 2.5l-1.5 9&quot;/&gt;&lt;rect x=&quot;9&quot; y=&quot;11&quot; width=&quot;3&quot; height=&quot;3&quot; rx=&quot;.6&quot;/&gt;&lt;rect x=&quot;12.5&quot; y=&quot;13.5&quot; width=&quot;2.6&quot; height=&quot;2.6&quot; rx=&quot;.6&quot;/&gt;&lt;/svg&gt;&#x27;,
+  cake:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 18h18v2H3z&quot;/&gt;&lt;path d=&quot;M4 18v-6l16-5v11&quot;/&gt;&lt;path d=&quot;M4 14.5l16-4.5&quot;/&gt;&lt;circle cx=&quot;17&quot; cy=&quot;5&quot; r=&quot;1.3&quot;/&gt;&lt;/svg&gt;&#x27;,
+  leaf:&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M12 20c-1-4-1-8 0-13 1 5 1 9 0 13z&quot;/&gt;&lt;path d=&quot;M11.4 20C8 18 5.5 15 4.5 10.5 8 12 10.5 15 11.4 20z&quot; opacity=&quot;.75&quot;/&gt;&lt;path d=&quot;M12.6 20c3.4-2 5.9-5 6.9-9.5-3.5 1.5-6 4.5-6.9 9.5z&quot; opacity=&quot;.75&quot;/&gt;&lt;/svg&gt;&#x27;
+};
+
+/* ---------- words ---------- */
+const T = {
+  ar:{demo:&quot;نموذج مقترح لـ NOTT CAFE · نسخة عرض غير رسمية&quot;, welcome:&quot;أهلًا بزوارنا&quot;, carTitle:&quot;الطلب من السيارة&quot;, carSub:&quot;اطلب الآن… ونوصله لين سيارتك&quot;,
+    pickTitle:&quot;الاستلام من الكاونتر&quot;, pickSub:&quot;اطلب مسبقًا واستلم بدون انتظار&quot;, browse:&quot;تصفّح المنيو فقط&quot;, branch:&quot;فرع المدينة المنورة&quot;,
+    openNow:&quot;مفتوح الآن · حتى 2:00 ص&quot;, closed:&quot;مغلق الآن · نفتح 7:00 ص&quot;, home:&quot;الرئيسية&quot;, modeCar:&quot;طلب من السيارة&quot;, modePickup:&quot;استلام من الكاونتر&quot;, modeBrowse:&quot;تصفّح المنيو&quot;,
+    reorderQ:&quot;طلبت من قبل؟ استرجع طلبك السابق&quot;, reorderGo:&quot;استرجاع ‹&quot;, picks:&quot;مختارات نوت&quot;,
+    b_sig:&quot;مشروب نوت الخاص&quot;, b_house:&quot;توصية نوت&quot;, b_pick:&quot;اختيار الباريستا&quot;,
+    allergenTitle:&quot;دليل مسببات الحساسية&quot;, allergens:[&quot;الحليب&quot;,&quot;الجلوتين&quot;,&quot;المكسرات&quot;,&quot;البيض&quot;,&quot;الصويا&quot;],
+    note1:&quot;السعرات تقريبية لكل حصة، والاحتياج اليومي 2000 سعرة.&quot;, note2:&quot;عندك حساسية من أي مكوّن؟ بلّغ الفريق قبل الطلب.&quot;, note3:&quot;ممنوع دخول الأطفال أقل من 10 سنوات.&quot;,
+    credit:&quot;تصميم وتطوير: نرجس العمري&quot;, viewOrder:&quot;عرض الطلب ←&quot;, items:n=&gt;n===1?&quot;صنف واحد&quot;:n===2?&quot;صنفان&quot;:n&lt;=10?n+&quot; أصناف&quot;:n+&quot; صنف&quot;,
+    sar:&quot;ر.س&quot;, cal:&quot;سعرة&quot;, soldout:&quot;نفد&quot;, yourOrder:&quot;طلبك&quot;, empty:&quot;لا توجد أصناف بعد.&quot;, carDetails:&quot;بيانات السيارة&quot;, carType:&quot;نوع السيارة&quot;, carTypePh:&quot;مثال: كامري&quot;,
+    carColor:&quot;لون السيارة&quot;, plate:&quot;رقم اللوحة (اختياري)&quot;, platePh:&quot;مثال: أ ب ج 1234&quot;, carHint:&quot;نطلع لك بطلبك أول ما توصل وتضغط «وصلت».&quot;,
+    pickupTime:&quot;وقت الاستلام&quot;, times:[&quot;أقرب وقت&quot;,&quot;بعد 15 دقيقة&quot;,&quot;بعد 30 دقيقة&quot;,&quot;بعد ساعة&quot;], name:&quot;الاسم على الطلب&quot;, namePh:&quot;مثال: سارة&quot;, phone:&quot;رقم الجوال&quot;, phonePh:&quot;05xxxxxxxx&quot;,
+    notes:&quot;ملاحظات&quot;, notesPh:&quot;مثال: حليب شوفان، سكر خفيف&quot;, total:&quot;الإجمالي&quot;, confirm:&quot;تأكيد الطلب&quot;, demoNote:&quot;نسخة عرض: الطلب لا يُرسل فعليًا للكوفي.&quot;,
+    errName:&quot;اكتب اسمك عشان نعرف طلبك.&quot;, errCar:&quot;اكتب نوع السيارة واختر لونها عشان نعرفك.&quot;, errPaused:&quot;الطلب المسبق متوقف مؤقتًا، اطلب من الكاونتر.&quot;,
+    received:&quot;استلمنا طلبك&quot;, arrivedBtn:&quot;وصلت عند نوت 🚗&quot;, arrivedDone:&quot;وصلنا تنبيهك، الباريستا طالع لك بالطلب&quot;, back:&quot;رجوع للمنيو&quot;,
+    stepRec:&quot;استُلم&quot;, stepPrep:&quot;يتحضّر&quot;, stepCar:&quot;للسيارة&quot;, pickupAt:&quot;الاستلام&quot;, lang:&quot;English&quot;, colors:[&quot;أبيض&quot;,&quot;أسود&quot;,&quot;فضي&quot;,&quot;رمادي&quot;,&quot;كحلي&quot;,&quot;أحمر&quot;,&quot;بيج&quot;]},
+  en:{demo:&quot;A concept for NOTT CAFE · unofficial demo&quot;, welcome:&quot;Welcome&quot;, carTitle:&quot;Order from your car&quot;, carSub:&quot;Order now… we bring it to your car&quot;,
+    pickTitle:&quot;Pick up at the counter&quot;, pickSub:&quot;Order ahead and skip the wait&quot;, browse:&quot;Just browse the menu&quot;, branch:&quot;Madinah branch&quot;,
+    openNow:&quot;Open now · until 2:00 AM&quot;, closed:&quot;Closed · opens 7:00 AM&quot;, home:&quot;Home&quot;, modeCar:&quot;Car order&quot;, modePickup:&quot;Counter pickup&quot;, modeBrowse:&quot;Browsing&quot;,
+    reorderQ:&quot;Ordered before? Bring back your last order&quot;, reorderGo:&quot;Reorder ›&quot;, picks:&quot;Nott picks&quot;,
+    b_sig:&quot;Signature&quot;, b_house:&quot;Nott’s pick&quot;, b_pick:&quot;Barista’s choice&quot;,
+    allergenTitle:&quot;Allergen guide&quot;, allergens:[&quot;Milk&quot;,&quot;Gluten&quot;,&quot;Nuts&quot;,&quot;Egg&quot;,&quot;Soy&quot;],
+    note1:&quot;Calories are approximate per serving, based on 2,000 kcal a day.&quot;, note2:&quot;Allergic to anything? Tell the team before you order.&quot;, note3:&quot;No children under 10.&quot;,
+    credit:&quot;Designed &amp; built by Narjes Alomari&quot;, viewOrder:&quot;View order →&quot;, items:n=&gt;n===1?&quot;1 item&quot;:n+&quot; items&quot;,
+    sar:&quot;SAR&quot;, cal:&quot;cal&quot;, soldout:&quot;Sold out&quot;, yourOrder:&quot;Your order&quot;, empty:&quot;Nothing here yet.&quot;, carDetails:&quot;Your car&quot;, carType:&quot;Car model&quot;, carTypePh:&quot;e.g. Camry&quot;,
+    carColor:&quot;Car colour&quot;, plate:&quot;Plate number (optional)&quot;, platePh:&quot;e.g. ABC 1234&quot;, carHint:&quot;We’ll bring your order out as soon as you tap “I’m here”.&quot;,
+    pickupTime:&quot;Pickup time&quot;, times:[&quot;ASAP&quot;,&quot;In 15 min&quot;,&quot;In 30 min&quot;,&quot;In 1 hour&quot;], name:&quot;Name for the order&quot;, namePh:&quot;e.g. Sara&quot;, phone:&quot;Mobile number&quot;, phonePh:&quot;05xxxxxxxx&quot;,
+    notes:&quot;Notes&quot;, notesPh:&quot;e.g. oat milk, less sugar&quot;, total:&quot;Total&quot;, confirm:&quot;Place order&quot;, demoNote:&quot;Demo: the order isn’t really sent to the café.&quot;,
+    errName:&quot;Add your name so we know your order.&quot;, errCar:&quot;Add your car model and colour so we can find you.&quot;, errPaused:&quot;Ordering ahead is paused right now, please order at the counter.&quot;,
+    received:&quot;Order received&quot;, arrivedBtn:&quot;I’m here 🚗&quot;, arrivedDone:&quot;Got it, the barista is on the way out to you&quot;, back:&quot;Back to menu&quot;,
+    stepRec:&quot;Received&quot;, stepPrep:&quot;Preparing&quot;, stepCar:&quot;To your car&quot;, pickupAt:&quot;Pickup&quot;, lang:&quot;العربية&quot;, colors:[&quot;White&quot;,&quot;Black&quot;,&quot;Silver&quot;,&quot;Grey&quot;,&quot;Navy&quot;,&quot;Red&quot;,&quot;Beige&quot;]}
+};
+const COLOR_HEX = [&quot;#efeee9&quot;,&quot;#151515&quot;,&quot;#b9bcc0&quot;,&quot;#6d7075&quot;,&quot;#1f2a44&quot;,&quot;#8e1f1f&quot;,&quot;#cbb894&quot;];
+
+/* ---------- state + storage ---------- */
+const mem = {};
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):(k in mem?mem[k]:d); }catch(e){ return k in mem?mem[k]:d; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+let lang = store.get(&quot;nott_lang&quot;,&quot;ar&quot;);
+let mode = &quot;car&quot;;            // car | pickup | browse
+let pickup = 0, carColor = -1;
+const cart = {};
+const t = k =&gt; T[lang][k];
+const nm = i =&gt; lang===&quot;ar&quot; ? i.ar : i.en;
+const esc = s =&gt; String(s).replace(/[&lt;&gt;&amp;&quot;]/g, c=&gt;({&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;,&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&#x27;&quot;&#x27;:&quot;&amp;quot;&quot;}[c]));
 const reduce = matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+const home=document.getElementById(&quot;home&quot;), menuView=document.getElementById(&quot;menuView&quot;);
+const sheet=document.getElementById(&quot;sheet&quot;), scrim=document.getElementById(&quot;scrim&quot;), body=document.getElementById(&quot;sheetBody&quot;);
+
+/* ---------- intro ---------- */
+const intro = document.getElementById(&quot;intro&quot;);
 function endIntro(){ intro.classList.add(&quot;done&quot;); }
 setTimeout(endIntro, reduce ? 300 : 5600);
 document.getElementById(&quot;skip&quot;).addEventListener(&quot;click&quot;, endIntro);
 
-/* ---- open status (Riyadh time) ---- */
-(function(){
-  const h = Number(new Intl.DateTimeFormat(&quot;en-US&quot;,{hour:&quot;numeric&quot;,hour12:false,timeZone:&quot;Asia/Riyadh&quot;}).format(new Date())) % 24;
-  const open = h &gt;= 7 || h &lt; 2;
-  const st = document.getElementById(&quot;status&quot;);
-  if(open){ st.classList.add(&quot;open&quot;); document.getElementById(&quot;statusText&quot;).innerHTML = &quot;&lt;b&gt;مفتوح الآن&lt;/b&gt; · حتى ٢:٠٠ بعد منتصف الليل&quot;; }
-  else { document.getElementById(&quot;statusText&quot;).textContent = &quot;مغلق الآن · نفتح ٧:٠٠ صباحًا&quot;; }
-})();
+function isOpen(){ const h = Number(new Intl.DateTimeFormat(&quot;en-US&quot;,{hour:&quot;numeric&quot;,hour12:false,timeZone:&quot;Asia/Riyadh&quot;}).format(new Date()))%24; return h&gt;=7 || h&lt;2; }
 
-/* ---- render menu ---- */
-const tabs = document.getElementById(&quot;menu&quot;), cats = document.getElementById(&quot;cats&quot;);
-MENU.forEach((c,ci)=&gt;{
-  const t = document.createElement(&quot;button&quot;);
-  t.type=&quot;button&quot;; t.className=&quot;tab&quot;+(ci===0?&quot; on&quot;:&quot;&quot;); t.textContent=c.ar; t.dataset.target=c.id;
-  t.onclick=()=&gt;document.getElementById(c.id).scrollIntoView({behavior: reduce?&quot;auto&quot;:&quot;smooth&quot;});
-  tabs.appendChild(t);
-  const s = document.createElement(&quot;section&quot;); s.className=&quot;cat&quot;; s.id=c.id;
-  s.innerHTML = `&lt;div class=&quot;cat-head&quot;&gt;&lt;h3&gt;${c.ar}&lt;/h3&gt;&lt;span class=&quot;latin&quot;&gt;${c.en}&lt;/span&gt;&lt;/div&gt;` +
-    c.items.map(i=&gt;`&lt;div class=&quot;item&quot; data-row=&quot;${i[0]}&quot;&gt;
-      &lt;div&gt;&lt;div class=&quot;ar&quot;&gt;${i[1]}&lt;/div&gt;&lt;div class=&quot;en&quot;&gt;${i[2]}&lt;/div&gt;&lt;/div&gt;
-      &lt;div&gt;&lt;div class=&quot;price&quot;&gt;${i[3]}&lt;span&gt;ر.س&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;cal&quot;&gt;${i[4]} سعرة&lt;/div&gt;&lt;/div&gt;
-      &lt;div&gt;&lt;button class=&quot;add&quot; type=&quot;button&quot; data-add=&quot;${i[0]}&quot; aria-label=&quot;أضف ${i[1]}&quot;&gt;+&lt;/button&gt;&lt;div class=&quot;qty-badge&quot; id=&quot;q-${i[0]}&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;/div&gt;`).join(&quot;&quot;);
-  cats.appendChild(s);
-});
-
-applyAdmin();
-/* active tab on scroll */
-const io = new IntersectionObserver(es=&gt;{
-  es.forEach(e=&gt;{ if(e.isIntersecting){
-    document.querySelectorAll(&quot;.tab&quot;).forEach(t=&gt;t.classList.toggle(&quot;on&quot;, t.dataset.target===e.target.id));
-  }});
-},{rootMargin:&quot;-45% 0px -50% 0px&quot;});
-document.querySelectorAll(&quot;section.cat&quot;).forEach(s=&gt;io.observe(s));
-
-/* gentle rise for rows entering view (rows are visible at rest) */
-if(!reduce){
-  const ro = new IntersectionObserver(es=&gt;es.forEach(e=&gt;{ if(e.isIntersecting){ e.target.classList.add(&quot;reveal&quot;); ro.unobserve(e.target);} }),{rootMargin:&quot;0px 0px -40px 0px&quot;});
-  document.querySelectorAll(&quot;.item&quot;).forEach(r=&gt;{ if(r.getBoundingClientRect().top &gt; innerHeight) ro.observe(r); });
+/* ---------- words ---------- */
+function paintWords(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang===&quot;ar&quot;?&quot;rtl&quot;:&quot;ltr&quot;;
+  document.querySelectorAll(&quot;[data-t]&quot;).forEach(el=&gt;{ const v=t(el.dataset.t); if(typeof v===&quot;string&quot;) el.textContent=v; });
+  document.querySelectorAll(&quot;[data-lang]&quot;).forEach(b=&gt;b.innerHTML=`&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-4 7-6 8&quot;/&gt;&lt;path d=&quot;M13 21l4-9 4 9M14.5 18h5&quot;/&gt;&lt;/svg&gt;${t(&quot;lang&quot;)}`);
+  document.querySelectorAll(&quot;[data-icon]&quot;).forEach(el=&gt;el.innerHTML=ICONS[el.dataset.icon]);
+  document.querySelectorAll(&quot;.statusPill&quot;).forEach(p=&gt;p.classList.toggle(&quot;open&quot;,isOpen()));
+  document.querySelectorAll(&quot;.statusText&quot;).forEach(s=&gt;s.textContent=isOpen()?t(&quot;openNow&quot;):t(&quot;closed&quot;));
+  document.querySelectorAll(&quot;.choice .go&quot;).forEach(g=&gt;g.textContent= lang===&quot;ar&quot;?&quot;‹&quot;:&quot;›&quot;);
+  document.querySelector(&quot;#backHome .arr&quot;).textContent = lang===&quot;ar&quot;?&quot;›&quot;:&quot;‹&quot;;
+  document.getElementById(&quot;allergenList&quot;).innerHTML = t(&quot;allergens&quot;).map(a=&gt;`&lt;li&gt;${a}&lt;/li&gt;`).join(&quot;&quot;);
+  paintMode();
 }
+function paintMode(){
+  document.getElementById(&quot;modeLine&quot;).textContent = mode===&quot;car&quot;?t(&quot;modeCar&quot;):mode===&quot;pickup&quot;?t(&quot;modePickup&quot;):t(&quot;modeBrowse&quot;);
+  const other = mode===&quot;car&quot;?&quot;pickup&quot;:&quot;car&quot;;
+  document.getElementById(&quot;modeChip&quot;).innerHTML = `${ICONS[other===&quot;car&quot;?&quot;car&quot;:&quot;bag&quot;]}${other===&quot;car&quot;?t(&quot;modeCar&quot;):t(&quot;modePickup&quot;)}`;
+}
+document.addEventListener(&quot;click&quot;,e=&gt;{ if(e.target.closest(&quot;[data-lang]&quot;)){ lang = lang===&quot;ar&quot;?&quot;en&quot;:&quot;ar&quot;; store.set(&quot;nott_lang&quot;,lang); paintWords(); renderMenu(); if(sheet.classList.contains(&quot;show&quot;) &amp;&amp; document.getElementById(&quot;send&quot;)) keepInputs(renderCart); }});
 
-/* ---- cart ---- */
-function add(id, el){
-  cart[id] = (cart[id]||0)+1;
-  if(el){ el.classList.remove(&quot;pop&quot;); void el.offsetWidth; el.classList.add(&quot;pop&quot;); }
+/* ---------- views ---------- */
+function go(view){ home.hidden = view!==&quot;home&quot;; menuView.hidden = view!==&quot;menu&quot;; scrollTo(0,0); sync(); }
+document.querySelectorAll(&quot;[data-start]&quot;).forEach(b=&gt;b.onclick=()=&gt;{ mode=b.dataset.start; paintMode(); go(&quot;menu&quot;); });
+document.getElementById(&quot;backHome&quot;).onclick=()=&gt;go(&quot;home&quot;);
+document.getElementById(&quot;modeChip&quot;).onclick=()=&gt;{ mode = mode===&quot;car&quot;?&quot;pickup&quot;:&quot;car&quot;; paintMode(); };
+
+/* ---------- menu ---------- */
+const soldOut = () =&gt; store.get(&quot;nott_soldout&quot;,[]);
+const io = new IntersectionObserver(es=&gt;es.forEach(e=&gt;{ if(e.isIntersecting)
+  document.querySelectorAll(&quot;.cat-btn&quot;).forEach(b=&gt;b.classList.toggle(&quot;on&quot;,b.dataset.target===e.target.id)); }),{rootMargin:&quot;-40% 0px -55% 0px&quot;});
+function renderMenu(){
+  const out = soldOut();
+  document.getElementById(&quot;cats&quot;).innerHTML = MENU.map((c,i)=&gt;`&lt;button class=&quot;cat-btn${i===0?&quot; on&quot;:&quot;&quot;}&quot; type=&quot;button&quot; data-target=&quot;${c.id}&quot;&gt;&lt;span class=&quot;circ&quot;&gt;${ICONS[c.icon]}&lt;/span&gt;${lang===&quot;ar&quot;?c.ar:c.en}&lt;/button&gt;`).join(&quot;&quot;);
+  document.getElementById(&quot;picks&quot;).innerHTML = PICKS.map(([id,b])=&gt;{ const i=BY_ID[id], off=out.includes(id);
+    return `&lt;article class=&quot;pick${off?&quot; soldout&quot;:&quot;&quot;}&quot;&gt;&lt;div class=&quot;art&quot;&gt;${ICONS[CAT_OF[id]]}&lt;span class=&quot;badge&quot;&gt;${t(&quot;b_&quot;+b)}&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;bd&quot;&gt;&lt;div class=&quot;ar&quot;&gt;${nm(i)}&lt;/div&gt;&lt;div class=&quot;en&quot;&gt;${lang===&quot;ar&quot;?i.en:i.ar}&lt;/div&gt;
+      &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;price&quot;&gt;${i.price}&lt;span&gt;${t(&quot;sar&quot;)}&lt;/span&gt;&lt;/span&gt;&lt;button class=&quot;add&quot; type=&quot;button&quot; data-add=&quot;${id}&quot; ${off?&quot;disabled&quot;:&quot;&quot;} aria-label=&quot;${nm(i)}&quot;&gt;${off?t(&quot;soldout&quot;):&quot;+&quot;}&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;`; }).join(&quot;&quot;);
+  document.getElementById(&quot;sections&quot;).innerHTML = MENU.map((c,ci)=&gt;`&lt;section class=&quot;cat&quot; id=&quot;${c.id}&quot;&gt;
+    &lt;div class=&quot;cat-head&quot;&gt;&lt;h3&gt;&lt;span class=&quot;idx&quot;&gt;0${ci+1}&lt;/span&gt;${lang===&quot;ar&quot;?c.ar:c.en}&lt;/h3&gt;&lt;span class=&quot;latin&quot;&gt;${lang===&quot;ar&quot;?c.en:&quot;&quot;}&lt;/span&gt;&lt;/div&gt;
+    ${c.items.map(r=&gt;{ const it=BY_ID[r[0]], off=out.includes(it.id); return `&lt;div class=&quot;item${off?&quot; soldout&quot;:&quot;&quot;}&quot;&gt;
+      &lt;div&gt;&lt;div class=&quot;ar&quot;&gt;${nm(it)}&lt;/div&gt;&lt;div class=&quot;en&quot;&gt;${lang===&quot;ar&quot;?it.en:&quot;&quot;}&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class=&quot;price&quot;&gt;${it.price}&lt;span&gt;${t(&quot;sar&quot;)}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;cal&quot;&gt;${it.cal} ${t(&quot;cal&quot;)}&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;button class=&quot;add&quot; type=&quot;button&quot; data-add=&quot;${it.id}&quot; ${off?&quot;disabled&quot;:&quot;&quot;} aria-label=&quot;${nm(it)}&quot;&gt;${off?t(&quot;soldout&quot;):&quot;+&quot;}&lt;/button&gt;&lt;div class=&quot;qty-badge&quot; id=&quot;q-${it.id}&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`; }).join(&quot;&quot;)}
+  &lt;/section&gt;`).join(&quot;&quot;);
+  document.querySelectorAll(&quot;.cat-btn&quot;).forEach(b=&gt;b.onclick=()=&gt;document.getElementById(b.dataset.target).scrollIntoView({behavior:reduce?&quot;auto&quot;:&quot;smooth&quot;}));
+  io.disconnect(); document.querySelectorAll(&quot;section.cat&quot;).forEach(s=&gt;io.observe(s));
+  const last = store.get(&quot;nott_last&quot;,null);
+  document.getElementById(&quot;reorder&quot;).hidden = !(last &amp;&amp; last.length);
   sync();
 }
-document.addEventListener(&quot;click&quot;, e=&gt;{
-  const b = e.target.closest(&quot;[data-add]&quot;); if(b) add(b.dataset.add, b.classList.contains(&quot;add&quot;)?b:null);
-});
-function totals(){ let n=0,t=0; for(const k in cart){ n+=cart[k]; t+=cart[k]*BY_ID[k].price; } return {n,t}; }
-function sync(){
-  const {n,t} = totals();
-  document.getElementById(&quot;bar&quot;).classList.toggle(&quot;show&quot;, n&gt;0);
-  document.getElementById(&quot;barCount&quot;).textContent = n + (n===1?&quot; صنف&quot;:n===2?&quot; صنفان&quot;:n&lt;=10?&quot; أصناف&quot;:&quot; صنف&quot;);
-  document.getElementById(&quot;barTotal&quot;).innerHTML = t + &quot;&lt;span&gt;ر.س&lt;/span&gt;&quot;;
-  for(const id in BY_ID){ const q=document.getElementById(&quot;q-&quot;+id); if(q) q.textContent = cart[id] ? &quot;×&quot;+cart[id] : &quot;&quot;; }
-}
+addEventListener(&quot;storage&quot;,e=&gt;{ if(e.key===&quot;nott_soldout&quot;){ soldOut().forEach(k=&gt;delete cart[k]); renderMenu(); } });
 
-const sheet=document.getElementById(&quot;sheet&quot;), scrim=document.getElementById(&quot;scrim&quot;), body=document.getElementById(&quot;sheetBody&quot;);
+document.getElementById(&quot;reorder&quot;).onclick=()=&gt;{
+  const out=soldOut();
+  (store.get(&quot;nott_last&quot;,[])||[]).forEach(([k,q])=&gt;{ if(!out.includes(k) &amp;&amp; BY_ID[k]) cart[k]=(cart[k]||0)+q; });
+  sync(); openSheet();
+};
+
+/* ---------- cart ---------- */
+document.addEventListener(&quot;click&quot;,e=&gt;{
+  const b=e.target.closest(&quot;[data-add]&quot;); if(!b||b.disabled) return;
+  const id=b.dataset.add; cart[id]=(cart[id]||0)+1;
+  b.classList.remove(&quot;pop&quot;); void b.offsetWidth; b.classList.add(&quot;pop&quot;); sync();
+});
+function totals(){ let n=0,s=0; for(const k in cart){ n+=cart[k]; s+=cart[k]*BY_ID[k].price; } return {n,s}; }
+function sync(){
+  const {n,s}=totals();
+  document.getElementById(&quot;bar&quot;).classList.toggle(&quot;show&quot;, n&gt;0 &amp;&amp; !menuView.hidden);
+  document.getElementById(&quot;barCount&quot;).textContent = t(&quot;items&quot;)(n);
+  document.getElementById(&quot;barTotal&quot;).innerHTML = s+`&lt;span&gt;${t(&quot;sar&quot;)}&lt;/span&gt;`;
+  for(const id in BY_ID){ const q=document.getElementById(&quot;q-&quot;+id); if(q) q.textContent = cart[id]?&quot;×&quot;+cart[id]:&quot;&quot;; }
+}
 function openSheet(){ renderCart(); sheet.classList.add(&quot;show&quot;); scrim.classList.add(&quot;show&quot;); }
 function closeSheet(){ sheet.classList.remove(&quot;show&quot;); scrim.classList.remove(&quot;show&quot;); }
 document.getElementById(&quot;openCart&quot;).onclick=openSheet;
 scrim.onclick=closeSheet;
-document.addEventListener(&quot;keydown&quot;,e=&gt;{ if(e.key===&quot;Escape&quot;) closeSheet(); });
+addEventListener(&quot;keydown&quot;,e=&gt;{ if(e.key===&quot;Escape&quot;) closeSheet(); });
 
 function renderCart(){
-  const {t} = totals();
-  const lines = Object.keys(cart).filter(k=&gt;cart[k]&gt;0).map(k=&gt;{
-    const i=BY_ID[k];
-    return `&lt;div class=&quot;line&quot;&gt;&lt;div&gt;${i.ar}&lt;div class=&quot;latin&quot; style=&quot;font-size:11px;color:var(--muted);margin-top:2px&quot;&gt;${i.en}&lt;/div&gt;&lt;/div&gt;
-      &lt;div class=&quot;stepper&quot;&gt;&lt;button type=&quot;button&quot; data-dec=&quot;${k}&quot; aria-label=&quot;إنقاص&quot;&gt;−&lt;/button&gt;&lt;span&gt;${cart[k]}&lt;/span&gt;&lt;button type=&quot;button&quot; data-inc=&quot;${k}&quot; aria-label=&quot;زيادة&quot;&gt;+&lt;/button&gt;
-      &lt;b class=&quot;price&quot; style=&quot;min-width:48px;text-align:left&quot;&gt;${cart[k]*i.price}&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;`;
-  }).join(&quot;&quot;);
-  const times=[&quot;أقرب وقت&quot;,&quot;بعد ١٥ دقيقة&quot;,&quot;بعد ٣٠ دقيقة&quot;,&quot;بعد ساعة&quot;];
+  if(mode===&quot;browse&quot;){ mode=&quot;car&quot;; paintMode(); }
+  const {s}=totals();
+  const lines=Object.keys(cart).map(k=&gt;{ const i=BY_ID[k]; return `&lt;div class=&quot;cline&quot;&gt;&lt;div&gt;${nm(i)}&lt;/div&gt;
+    &lt;div class=&quot;stepper&quot;&gt;&lt;button type=&quot;button&quot; data-dec=&quot;${k}&quot; aria-label=&quot;-&quot;&gt;−&lt;/button&gt;&lt;span&gt;${cart[k]}&lt;/span&gt;&lt;button type=&quot;button&quot; data-inc=&quot;${k}&quot; aria-label=&quot;+&quot;&gt;+&lt;/button&gt;
+    &lt;b class=&quot;price&quot; style=&quot;min-width:44px;text-align:end&quot;&gt;${cart[k]*i.price}&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;`; }).join(&quot;&quot;);
+  const carBlock = `&lt;span class=&quot;label&quot;&gt;${t(&quot;carDetails&quot;)}&lt;/span&gt;
+    &lt;div class=&quot;grid2&quot;&gt;&lt;div&gt;&lt;label class=&quot;sublabel&quot; for=&quot;ctype&quot;&gt;${t(&quot;carType&quot;)}&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;ctype&quot; placeholder=&quot;${t(&quot;carTypePh&quot;)}&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;label class=&quot;sublabel&quot; for=&quot;cplate&quot;&gt;${t(&quot;plate&quot;)}&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;cplate&quot; placeholder=&quot;${t(&quot;platePh&quot;)}&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;span class=&quot;sublabel&quot; style=&quot;margin-top:14px&quot;&gt;${t(&quot;carColor&quot;)}&lt;/span&gt;
+    &lt;div class=&quot;swatches&quot;&gt;${COLOR_HEX.map((h,i)=&gt;`&lt;button type=&quot;button&quot; class=&quot;sw${i===carColor?&quot; on&quot;:&quot;&quot;}&quot; style=&quot;background:${h}&quot; data-color=&quot;${i}&quot; aria-label=&quot;${t(&quot;colors&quot;)[i]}&quot; title=&quot;${t(&quot;colors&quot;)[i]}&quot;&gt;&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;
+    &lt;div class=&quot;hint&quot;&gt;${t(&quot;carHint&quot;)}&lt;/div&gt;`;
+  const pickBlock = `&lt;span class=&quot;label&quot;&gt;${t(&quot;pickupTime&quot;)}&lt;/span&gt;&lt;div class=&quot;chips&quot;&gt;${t(&quot;times&quot;).map((x,i)=&gt;`&lt;button type=&quot;button&quot; class=&quot;chip${i===pickup?&quot; on&quot;:&quot;&quot;}&quot; data-time=&quot;${i}&quot;&gt;${x}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;`;
   body.innerHTML = `
-    &lt;div class=&quot;sheet-head&quot;&gt;&lt;h3 id=&quot;sheetTitle&quot;&gt;طلبك&lt;/h3&gt;&lt;button class=&quot;x&quot; type=&quot;button&quot; id=&quot;closeX&quot; aria-label=&quot;إغلاق&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;
-    ${lines || &#x27;&lt;p style=&quot;color:var(--muted);padding:20px 0&quot;&gt;لا توجد أصناف بعد.&lt;/p&gt;&#x27;}
-    &lt;div class=&quot;label&quot;&gt;وقت الاستلام من الكاونتر&lt;/div&gt;
-    &lt;div class=&quot;chips&quot;&gt;${times.map(x=&gt;`&lt;button type=&quot;button&quot; class=&quot;chip${x===pickup?&quot; on&quot;:&quot;&quot;}&quot; data-time=&quot;${x}&quot;&gt;${x}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;
-    &lt;div class=&quot;label&quot;&gt;&lt;label for=&quot;cname&quot;&gt;الاسم على الطلب&lt;/label&gt;&lt;/div&gt;
-    &lt;input type=&quot;text&quot; id=&quot;cname&quot; placeholder=&quot;مثال: سارة&quot; autocomplete=&quot;given-name&quot;&gt;
-    &lt;div class=&quot;label&quot;&gt;&lt;label for=&quot;cnote&quot;&gt;ملاحظات&lt;/label&gt;&lt;/div&gt;
-    &lt;textarea id=&quot;cnote&quot; placeholder=&quot;مثال: حليب شوفان، سكر خفيف&quot;&gt;&lt;/textarea&gt;
-    &lt;div class=&quot;total&quot;&gt;&lt;span&gt;الإجمالي&lt;/span&gt;&lt;b class=&quot;price&quot;&gt;${t}&lt;span&gt;ر.س&lt;/span&gt;&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;sheet-head&quot;&gt;&lt;h3 id=&quot;sheetTitle&quot;&gt;${t(&quot;yourOrder&quot;)}&lt;/h3&gt;&lt;button class=&quot;x&quot; type=&quot;button&quot; id=&quot;closeX&quot; aria-label=&quot;close&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;mode-switch&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;${mode===&quot;car&quot;?&quot;on&quot;:&quot;&quot;}&quot; data-mode=&quot;car&quot;&gt;${ICONS.car}${t(&quot;modeCar&quot;)}&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;${mode===&quot;pickup&quot;?&quot;on&quot;:&quot;&quot;}&quot; data-mode=&quot;pickup&quot;&gt;${ICONS.bag}${t(&quot;modePickup&quot;)}&lt;/button&gt;&lt;/div&gt;
+    ${lines || `&lt;p style=&quot;color:var(--muted);padding:20px 0&quot;&gt;${t(&quot;empty&quot;)}&lt;/p&gt;`}
+    ${mode===&quot;car&quot;?carBlock:pickBlock}
+    &lt;div class=&quot;grid2&quot; style=&quot;margin-top:6px&quot;&gt;&lt;div&gt;&lt;label class=&quot;label&quot; for=&quot;cname&quot;&gt;${t(&quot;name&quot;)}&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;cname&quot; placeholder=&quot;${t(&quot;namePh&quot;)}&quot; autocomplete=&quot;given-name&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;label class=&quot;label&quot; for=&quot;cphone&quot;&gt;${t(&quot;phone&quot;)}&lt;/label&gt;&lt;input type=&quot;tel&quot; id=&quot;cphone&quot; placeholder=&quot;${t(&quot;phonePh&quot;)}&quot; dir=&quot;ltr&quot; autocomplete=&quot;tel&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;label class=&quot;label&quot; for=&quot;cnote&quot;&gt;${t(&quot;notes&quot;)}&lt;/label&gt;&lt;textarea id=&quot;cnote&quot; placeholder=&quot;${t(&quot;notesPh&quot;)}&quot;&gt;&lt;/textarea&gt;
+    &lt;div class=&quot;total&quot;&gt;&lt;span&gt;${t(&quot;total&quot;)}&lt;/span&gt;&lt;b class=&quot;price&quot;&gt;${s}&lt;span&gt;${t(&quot;sar&quot;)}&lt;/span&gt;&lt;/b&gt;&lt;/div&gt;
     &lt;div class=&quot;err&quot; id=&quot;err&quot;&gt;&lt;/div&gt;
-    &lt;button class=&quot;submit&quot; type=&quot;button&quot; id=&quot;send&quot;&gt;تأكيد الطلب&lt;/button&gt;
-    &lt;div class=&quot;demo-note&quot;&gt;نسخة عرض: الطلب لا يُرسل فعليًا للكوفي.&lt;/div&gt;`;
+    &lt;button class=&quot;submit&quot; type=&quot;button&quot; id=&quot;send&quot;&gt;${t(&quot;confirm&quot;)}&lt;/button&gt;
+    &lt;div class=&quot;demo-note&quot;&gt;${t(&quot;demoNote&quot;)}&lt;/div&gt;`;
   document.getElementById(&quot;closeX&quot;).onclick=closeSheet;
   document.getElementById(&quot;send&quot;).onclick=confirmOrder;
 }
-body.addEventListener(&quot;click&quot;,e=&gt;{
-  const inc=e.target.closest(&quot;[data-inc]&quot;), dec=e.target.closest(&quot;[data-dec]&quot;), tm=e.target.closest(&quot;[data-time]&quot;);
-  if(inc){ cart[inc.dataset.inc]++; keepInputs(renderCart); sync(); }
-  if(dec){ const k=dec.dataset.dec; cart[k]--; if(cart[k]&lt;=0) delete cart[k]; keepInputs(renderCart); sync(); if(!totals().n) closeSheet(); }
-  if(tm){ pickup=tm.dataset.time; keepInputs(renderCart); }
-});
+const FIELDS=[&quot;cname&quot;,&quot;cphone&quot;,&quot;cnote&quot;,&quot;ctype&quot;,&quot;cplate&quot;];
 function keepInputs(fn){
-  const n=document.getElementById(&quot;cname&quot;)?.value||&quot;&quot;, m=document.getElementById(&quot;cnote&quot;)?.value||&quot;&quot;;
-  fn(); document.getElementById(&quot;cname&quot;).value=n; document.getElementById(&quot;cnote&quot;).value=m;
+  const v={}; FIELDS.forEach(f=&gt;{ const el=document.getElementById(f); if(el) v[f]=el.value; });
+  fn(); FIELDS.forEach(f=&gt;{ const el=document.getElementById(f); if(el &amp;&amp; v[f]!=null) el.value=v[f]; });
 }
+body.addEventListener(&quot;click&quot;,e=&gt;{
+  const inc=e.target.closest(&quot;[data-inc]&quot;), dec=e.target.closest(&quot;[data-dec]&quot;), tm=e.target.closest(&quot;[data-time]&quot;), md=e.target.closest(&quot;[data-mode]&quot;), cl=e.target.closest(&quot;[data-color]&quot;);
+  if(inc){ cart[inc.dataset.inc]++; keepInputs(renderCart); sync(); }
+  if(dec){ const k=dec.dataset.dec; if(--cart[k]&lt;=0) delete cart[k]; keepInputs(renderCart); sync(); if(!totals().n) closeSheet(); }
+  if(tm){ pickup=+tm.dataset.time; keepInputs(renderCart); }
+  if(md){ mode=md.dataset.mode; paintMode(); keepInputs(renderCart); }
+  if(cl){ carColor=+cl.dataset.color; keepInputs(renderCart); }
+});
+
 function confirmOrder(){
+  const err=document.getElementById(&quot;err&quot;);
+  if(!totals().n) return;
+  if(store.get(&quot;nott_paused&quot;,false)){ err.textContent=t(&quot;errPaused&quot;); return; }
   const name=document.getElementById(&quot;cname&quot;).value.trim();
-  if(!name){ document.getElementById(&quot;err&quot;).textContent=&quot;اكتب اسمك عشان ينادونك عند الاستلام.&quot;; document.getElementById(&quot;cname&quot;).focus(); return; }
-  const num = 100 + Math.floor(Math.random()*900);
-  const {t}=totals();
-  if(store.get(&quot;nott_paused&quot;,false)){ document.getElementById(&quot;err&quot;).textContent=&quot;الطلب المسبق متوقف مؤقتًا، اطلب من الكاونتر.&quot;; return; }
-  const orders = store.get(&quot;nott_orders&quot;,[]);
-  orders.push({num, name, pickup, note:document.getElementById(&quot;cnote&quot;).value.trim(), total:t, status:&quot;new&quot;, t:Date.now(),
-    items:Object.keys(cart).map(k=&gt;[k,cart[k]])});
-  store.set(&quot;nott_orders&quot;, orders);
+  let car=null;
+  if(mode===&quot;car&quot;){
+    const type=document.getElementById(&quot;ctype&quot;).value.trim();
+    if(!type || carColor&lt;0){ err.textContent=t(&quot;errCar&quot;); document.getElementById(&quot;ctype&quot;).focus(); return; }
+    car={type, color:T.ar.colors[carColor], hex:COLOR_HEX[carColor], plate:document.getElementById(&quot;cplate&quot;).value.trim()};
+  }
+  if(!name){ err.textContent=t(&quot;errName&quot;); document.getElementById(&quot;cname&quot;).focus(); return; }
+  const num=100+Math.floor(Math.random()*900), {s}=totals();
+  const items=Object.keys(cart).map(k=&gt;[k,cart[k]]);
+  const orders=store.get(&quot;nott_orders&quot;,[]);
+  orders.push({num, name, phone:document.getElementById(&quot;cphone&quot;).value.trim(), mode, car, arrived:false,
+    pickup: mode===&quot;car&quot; ? &quot;عند السيارة&quot; : T.ar.times[pickup], note:document.getElementById(&quot;cnote&quot;).value.trim(), total:s, status:&quot;new&quot;, t:Date.now(), items});
+  store.set(&quot;nott_orders&quot;,orders);
+  store.set(&quot;nott_last&quot;,items);
+  for(const k in cart) delete cart[k]; sync();
+  showDone(num, name, s, car);
+}
+function showDone(num, name, s, car){
+  const colorName = car ? (lang===&quot;ar&quot;?car.color:T.en.colors[T.ar.colors.indexOf(car.color)]) : &quot;&quot;;
   body.innerHTML = `&lt;div class=&quot;done-view&quot;&gt;
     &lt;div class=&quot;glow&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;latin&quot; style=&quot;font-size:12px;color:var(--amber)&quot;&gt;The light is on&lt;/div&gt;
-    &lt;div class=&quot;num&quot;&gt;#${num}&lt;/div&gt;
-    &lt;p&gt;طلبك جاهز للتحضير يا ${name.replace(/[&lt;&gt;&amp;&quot;]/g,&quot;&quot;)}.&lt;br&gt;الاستلام: ${pickup} · الإجمالي ${t} ر.س&lt;/p&gt;
-    &lt;button class=&quot;submit&quot; type=&quot;button&quot; id=&quot;again&quot;&gt;رجوع للمنيو&lt;/button&gt;
-    &lt;div class=&quot;demo-note&quot;&gt;نسخة عرض: الطلب لا يُرسل فعليًا للكوفي.&lt;/div&gt;&lt;/div&gt;`;
-  for(const k in cart) delete cart[k]; sync();
-  document.getElementById(&quot;again&quot;).onclick=closeSheet;
+    &lt;div class=&quot;latin&quot; style=&quot;font-size:12px;color:var(--amber)&quot; dir=&quot;ltr&quot;&gt;The light is on&lt;/div&gt;
+    &lt;div class=&quot;onum num&quot; dir=&quot;ltr&quot;&gt;#${num}&lt;/div&gt;
+    &lt;p&gt;${t(&quot;received&quot;)} · ${esc(name)}&lt;br&gt;${t(&quot;total&quot;)} ${s} ${t(&quot;sar&quot;)}&lt;/p&gt;
+    &lt;div class=&quot;steps&quot;&gt;&lt;span class=&quot;on&quot;&gt;${t(&quot;stepRec&quot;)}&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;${t(&quot;stepPrep&quot;)}&lt;/span&gt;&lt;span&gt;${car?t(&quot;stepCar&quot;):t(&quot;pickupAt&quot;)}&lt;/span&gt;&lt;/div&gt;
+    ${car?`&lt;div class=&quot;car-card&quot;&gt;${ICONS.car}&lt;div style=&quot;text-align:start&quot;&gt;${esc(car.type)} · &lt;span style=&quot;display:inline-block;width:11px;height:11px;border-radius:50%;background:${car.hex};vertical-align:middle;border:1px solid #555&quot;&gt;&lt;/span&gt; ${colorName}${car.plate?`&lt;br&gt;&lt;span style=&quot;color:var(--muted)&quot; dir=&quot;ltr&quot;&gt;${esc(car.plate)}&lt;/span&gt;`:&quot;&quot;}&lt;/div&gt;&lt;/div&gt;
+      &lt;button class=&quot;submit amber&quot; type=&quot;button&quot; id=&quot;arrived&quot;&gt;${t(&quot;arrivedBtn&quot;)}&lt;/button&gt;`:``}
+    &lt;button class=&quot;submit${car?&quot; ghost&quot;:&quot;&quot;}&quot; type=&quot;button&quot; id=&quot;again&quot;&gt;${t(&quot;back&quot;)}&lt;/button&gt;
+    &lt;div class=&quot;demo-note&quot;&gt;${t(&quot;demoNote&quot;)}&lt;/div&gt;&lt;/div&gt;`;
+  document.getElementById(&quot;again&quot;).onclick=()=&gt;{ closeSheet(); renderMenu(); };
+  const ar=document.getElementById(&quot;arrived&quot;);
+  if(ar) ar.onclick=()=&gt;{
+    const orders=store.get(&quot;nott_orders&quot;,[]); const o=orders.find(x=&gt;x.num===num);
+    if(o){ o.arrived=true; o.arrivedAt=Date.now(); store.set(&quot;nott_orders&quot;,orders); }
+    ar.textContent=t(&quot;arrivedDone&quot;); ar.disabled=true; ar.style.opacity=&quot;.85&quot;;
+    body.querySelectorAll(&quot;.steps span&quot;)[2].classList.add(&quot;on&quot;);
+  };
 }
 
-/* ---- dust motes in the lamp light ---- */
+/* ---------- dust on home ---------- */
 (function(){
-  const c=document.getElementById(&quot;dust&quot;), x=c.getContext(&quot;2d&quot;); let W,H,P=[];
+  const c=document.getElementById(&quot;dust&quot;), x=c.getContext(&quot;2d&quot;); let W=0,H=0,P=[];
   function size(){ const r=c.getBoundingClientRect(), d=devicePixelRatio||1; W=r.width;H=r.height; c.width=W*d;c.height=H*d; x.setTransform(d,0,0,d,0,0); }
   size(); addEventListener(&quot;resize&quot;,size);
   for(let i=0;i&lt;46;i++) P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,v:Math.random()*.00025+.00008,p:Math.random()*6.28});
-  function draw(t){
-    x.clearRect(0,0,W,H);
-    for(const p of P){
-      p.y-=p.v*16; if(p.y&lt;-.02){p.y=1.02;p.x=Math.random();}
-      const px=(p.x-.5)*W*.7+W/2 + Math.sin(t/2400+p.p)*10, py=p.y*H;
-      const near=1-Math.min(1,Math.abs(px-W/2)/(W*.35));
-      x.globalAlpha=(.15+.6*near)*(0.6+0.4*Math.sin(t/900+p.p));
-      x.fillStyle=&quot;#f2c48a&quot;; x.beginPath(); x.arc(px,py,p.r,0,6.28); x.fill();
+  function draw(tm){
+    if(!home.hidden){
+      if(!W) size();
+      x.clearRect(0,0,W,H);
+      for(const p of P){
+        p.y-=p.v*16; if(p.y&lt;-.02){p.y=1.02;p.x=Math.random();}
+        const px=(p.x-.5)*W*.7+W/2+Math.sin(tm/2400+p.p)*10, py=p.y*H*.6;
+        const near=1-Math.min(1,Math.abs(px-W/2)/(W*.35));
+        x.globalAlpha=(.15+.6*near)*(0.6+0.4*Math.sin(tm/900+p.p));
+        x.fillStyle=&quot;#f2c48a&quot;; x.beginPath(); x.arc(px,py,p.r,0,6.28); x.fill();
+      }
     }
     if(!reduce) requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
 })();
+
+paintWords(); renderMenu();
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
@@ -582,6 +751,12 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 .card-top span{font-size:12px;color:var(--muted)}
 .who{font-size:14px;margin-top:2px}
 .pick{font-size:12px;color:var(--amber);margin-top:2px}
+.carline{font-size:12.5px;margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ivory)}
+.tagc{font-size:11px;padding:2px 8px;border-radius:999px;background:#2a1d10;color:var(--amber);border:1px solid #5a4228}
+.cdot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #555}
+.arrived{margin-top:6px;font-size:12.5px;color:#0b0907;background:var(--amber);padding:5px 9px;border-radius:2px;font-weight:500}
+.card.is-arrived{animation:arrive 1.8s ease-in-out infinite}
+@keyframes arrive{50%{box-shadow:0 0 0 1px var(--amber),0 0 24px rgba(226,171,106,.35)}}
 .card ul{list-style:none;margin:10px 0;padding:10px 0;border-block:1px dashed var(--line);display:grid;gap:5px;font-size:13.5px}
 .card li{display:flex;justify-content:space-between;gap:8px}
 .card li span{color:var(--muted)}
@@ -708,16 +883,17 @@ const esc = s =&gt; String(s).replace(/[&lt;&gt;&amp;&quot;]/g, c=&gt;({&quot;&l
 
 /* sample orders so the board opens in a working state */
 function seed(){
-  if(store.get(&quot;nott_seeded&quot;,false)) return;
+  if(store.get(&quot;nott_seeded2&quot;,false)) return;
   const now=Date.now(), m=60000;
   const mk=(num,name,items,mins,status,pickup,note)=&gt;({num,name,items,status,pickup:pickup||&quot;أقرب وقت&quot;,note:note||&quot;&quot;,t:now-mins*m,
     total:items.reduce((a,[k,q])=&gt;a+ITEM[k].price*q,0)});
+  const car=(o,type,color,hex,plate,arrived)=&gt;Object.assign(o,{mode:&quot;car&quot;,pickup:&quot;عند السيارة&quot;,car:{type,color,hex,plate},arrived:!!arrived});
   const sample=[
-    mk(214,&quot;عبدالله&quot;,[[&quot;e8&quot;,2],[&quot;d6&quot;,1]],2,&quot;new&quot;,&quot;بعد ١٥ دقيقة&quot;),
+    car(mk(214,&quot;عبدالله&quot;,[[&quot;e8&quot;,2],[&quot;d6&quot;,1]],2,&quot;new&quot;),&quot;كامري&quot;,&quot;أبيض&quot;,&quot;#efeee9&quot;,&quot;أ ب ج 4821&quot;),
     mk(213,&quot;ريم&quot;,[[&quot;c1&quot;,1],[&quot;d4&quot;,1]],5,&quot;new&quot;,&quot;أقرب وقت&quot;,&quot;حليب شوفان&quot;),
-    mk(211,&quot;فهد&quot;,[[&quot;s1&quot;,1],[&quot;e3&quot;,1]],9,&quot;prep&quot;),
+    car(mk(211,&quot;فهد&quot;,[[&quot;s1&quot;,1],[&quot;e3&quot;,1]],9,&quot;prep&quot;),&quot;أكورد&quot;,&quot;فضي&quot;,&quot;#b9bcc0&quot;,&quot;ر س ع 1190&quot;),
     mk(209,&quot;نوف&quot;,[[&quot;c9&quot;,2],[&quot;c11&quot;,1]],14,&quot;prep&quot;,&quot;بعد ٣٠ دقيقة&quot;,&quot;سكر خفيف&quot;),
-    mk(206,&quot;سلطان&quot;,[[&quot;c4&quot;,1],[&quot;d1&quot;,1]],22,&quot;ready&quot;),
+    car(mk(206,&quot;سلطان&quot;,[[&quot;c4&quot;,1],[&quot;d1&quot;,1]],22,&quot;ready&quot;),&quot;تاهو&quot;,&quot;أسود&quot;,&quot;#151515&quot;,&quot;&quot;,true),
     mk(201,&quot;لمى&quot;,[[&quot;e7&quot;,1],[&quot;d2&quot;,2]],48,&quot;done&quot;),
     mk(198,&quot;خالد&quot;,[[&quot;e1&quot;,2],[&quot;c2&quot;,1]],70,&quot;done&quot;),
     mk(192,&quot;هيا&quot;,[[&quot;c1&quot;,2],[&quot;d5&quot;,1]],115,&quot;done&quot;),
@@ -725,7 +901,7 @@ function seed(){
     mk(181,&quot;جود&quot;,[[&quot;c7&quot;,1],[&quot;c1&quot;,1],[&quot;d3&quot;,1]],190,&quot;done&quot;)
   ];
   store.set(&quot;nott_orders&quot;,[...store.get(&quot;nott_orders&quot;,[]),...sample]);
-  store.set(&quot;nott_seeded&quot;,true);
+  store.set(&quot;nott_seeded2&quot;,true);
 }
 
 /* ---------- lock ---------- */
@@ -760,7 +936,7 @@ document.querySelectorAll(&quot;.views button&quot;).forEach(b=&gt;b.onclick=()=
 /* ---------- orders ---------- */
 const NEXT={new:[&quot;prep&quot;,&quot;ابدأ التحضير&quot;],prep:[&quot;ready&quot;,&quot;جاهز&quot;],ready:[&quot;done&quot;,&quot;تم الاستلام&quot;]};
 function ago(t){ const m=Math.max(0,Math.round((Date.now()-t)/60000)); return m&lt;1?&quot;الآن&quot;:m===1?&quot;قبل دقيقة&quot;:m===2?&quot;قبل دقيقتين&quot;:m&lt;=10?`قبل ${m} دقائق`:m&lt;60?`قبل ${m} دقيقة`:`قبل ${Math.floor(m/60)} س`; }
-let known=new Set();
+let known=new Set(); const arrivedSeen=new Set();
 function render(fresh){
   const orders=store.get(&quot;nott_orders&quot;,[]);
   const start=new Date(); start.setHours(0,0,0,0);
@@ -770,14 +946,14 @@ function render(fresh){
     document.getElementById(&quot;c-&quot;+st).textContent=list.length;
     const lane=document.getElementById(&quot;l-&quot;+st);
     lane.innerHTML = list.length ? list.map(o=&gt;`
-      &lt;article class=&quot;card${fresh&amp;&amp;fresh.has(o.num)?&quot; fresh&quot;:&quot;&quot;}&quot; style=&quot;--c:var(--${st})&quot;&gt;
+      &lt;article class=&quot;card${fresh&amp;&amp;fresh.has(o.num)?&quot; fresh&quot;:&quot;&quot;}${o.arrived&amp;&amp;o.status!==&quot;done&quot;?&quot; is-arrived&quot;:&quot;&quot;}&quot; style=&quot;--c:var(--${st})&quot;&gt;
         &lt;div class=&quot;card-top&quot;&gt;&lt;b class=&quot;num&quot;&gt;#${o.num}&lt;/b&gt;&lt;span&gt;${ago(o.t)}&lt;/span&gt;&lt;/div&gt;
         &lt;div class=&quot;who&quot;&gt;${esc(o.name)}&lt;/div&gt;
-        &lt;div class=&quot;pick&quot;&gt;الاستلام: ${esc(o.pickup)}&lt;/div&gt;
+        ${o.mode===&quot;car&quot;&amp;&amp;o.car?`&lt;div class=&quot;carline&quot;&gt;&lt;span class=&quot;tagc&quot;&gt;🚗 من السيارة&lt;/span&gt;${esc(o.car.type)} · &lt;i class=&quot;cdot&quot; style=&quot;background:${o.car.hex}&quot;&gt;&lt;/i&gt;${esc(o.car.color)}${o.car.plate?` · &lt;span dir=&quot;ltr&quot;&gt;${esc(o.car.plate)}&lt;/span&gt;`:&quot;&quot;}&lt;/div&gt;${o.arrived?`&lt;div class=&quot;arrived&quot;&gt;وصل عند الكوفي، طلّعوا له الطلب&lt;/div&gt;`:`&lt;div class=&quot;pick&quot;&gt;بانتظار وصوله&lt;/div&gt;`}`:`&lt;div class=&quot;pick&quot;&gt;الاستلام من الكاونتر: ${esc(o.pickup)}&lt;/div&gt;`}
         &lt;ul&gt;${o.items.map(([k,q])=&gt;`&lt;li&gt;${ITEM[k]?ITEM[k].ar:k}&lt;span class=&quot;num&quot;&gt;×${q}&lt;/span&gt;&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;
         ${o.note?`&lt;div class=&quot;note&quot;&gt;ملاحظة: ${esc(o.note)}&lt;/div&gt;`:&quot;&quot;}
         &lt;div class=&quot;card-foot&quot;&gt;&lt;span class=&quot;num&quot; style=&quot;font-size:13px&quot;&gt;${o.total} ر.س&lt;/span&gt;
-          &lt;div&gt;${st===&quot;new&quot;?`&lt;button class=&quot;ghost&quot; type=&quot;button&quot; data-cancel=&quot;${o.num}&quot;&gt;إلغاء&lt;/button&gt;`:&quot;&quot;}&lt;button class=&quot;go&quot; type=&quot;button&quot; data-move=&quot;${o.num}&quot;&gt;${NEXT[st][1]}&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div&gt;${st===&quot;new&quot;?`&lt;button class=&quot;ghost&quot; type=&quot;button&quot; data-cancel=&quot;${o.num}&quot;&gt;إلغاء&lt;/button&gt;`:&quot;&quot;}&lt;button class=&quot;go&quot; type=&quot;button&quot; data-move=&quot;${o.num}&quot;&gt;${st===&quot;ready&quot;&amp;&amp;o.mode===&quot;car&quot;?&quot;سُلّم للسيارة&quot;:NEXT[st][1]}&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
       &lt;/article&gt;`).join(&quot;&quot;) : `&lt;div class=&quot;empty&quot;&gt;لا توجد طلبات&lt;/div&gt;`;
   });
   const valid=today.filter(o=&gt;o.status!==&quot;cancel&quot;);
@@ -789,7 +965,7 @@ function render(fresh){
   const n=today.filter(o=&gt;o.status===&quot;new&quot;).length;
   const bdg=document.getElementById(&quot;newBadge&quot;); bdg.textContent=n; bdg.style.display=n?&quot;&quot;:&quot;none&quot;;
   document.title = n ? `(${n}) إدارة نوت` : &quot;إدارة نوت&quot;;
-  known=new Set(orders.map(o=&gt;o.num));
+  known=new Set(orders.map(o=&gt;o.num)); orders.forEach(o=&gt;{ if(o.arrived) arrivedSeen.add(o.num); });
 }
 document.addEventListener(&quot;click&quot;,e=&gt;{
   const mv=e.target.closest(&quot;[data-move]&quot;), cn=e.target.closest(&quot;[data-cancel]&quot;);
@@ -806,7 +982,9 @@ addEventListener(&quot;storage&quot;,e=&gt;{
   if(e.key!==&quot;nott_orders&quot;) return;
   const orders=store.get(&quot;nott_orders&quot;,[]);
   const fresh=new Set(orders.filter(o=&gt;!known.has(o.num)).map(o=&gt;o.num));
+  const newly=orders.filter(o=&gt;o.arrived &amp;&amp; !arrivedSeen.has(o.num));
   render(fresh);
+  newly.forEach(o=&gt;{ arrivedSeen.add(o.num); toast(`🚗 ${o.name} وصل (#${o.num})، ${o.car?o.car.type+&quot; &quot;+o.car.color:&quot;&quot;}`); });
   if(fresh.size){ const o=orders.find(x=&gt;fresh.has(x.num)); toast(`طلب جديد #${o.num} من ${o.name}`); }
 });
 setInterval(()=&gt;render(),60000);
