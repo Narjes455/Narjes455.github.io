@@ -33,16 +33,13 @@ button{cursor:pointer;border:0;background:none}
 /* intro */
 #intro{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;background:var(--pink);transition:opacity .9s,visibility .9s}
 #intro.gone{opacity:0;visibility:hidden}
-#intro .stage{position:relative;width:min(78vw,360px);aspect-ratio:1}
-#intro .hrt{position:absolute;inset:0;width:100%;height:100%}
-#intro .hrt path{fill:none;stroke:#fff;stroke-width:9;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.5s .2s ease forwards}
-#intro .hrt path.in{stroke:var(--pink2);stroke-width:4;animation-delay:.5s}
-#intro .logo{position:absolute;inset:10%;width:80%;border-radius:50%;opacity:0;transform:scale(.3) rotate(-12deg);animation:pop .9s 1.4s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro .stage{position:relative;width:min(80vw,380px);aspect-ratio:560/493}
+#intro .logo{position:absolute;inset:0;width:100%;opacity:0;transform:scale(.3) rotate(-12deg);filter:drop-shadow(0 16px 26px #4a247030);animation:pop .9s .3s cubic-bezier(.3,1.6,.5,1) forwards,beat 1.8s 1.4s ease-in-out infinite}
 #intro .sp{position:absolute;color:var(--ye);font-size:30px;opacity:0;animation:twinkle 1.6s infinite}
-#intro .sp:nth-of-type(1){top:6%;right:12%;animation-delay:2s}#intro .sp:nth-of-type(2){top:16%;left:6%;animation-delay:2.4s;font-size:22px}#intro .sp:nth-of-type(3){bottom:10%;right:2%;animation-delay:2.8s;color:var(--hot);font-size:24px}
-#intro .mood{font-size:clamp(22px,6vw,32px);font-weight:800;margin-top:14px;opacity:0;animation:rise .8s 2.2s forwards;direction:ltr}
+#intro .sp:nth-of-type(1){top:6%;right:12%;animation-delay:1s}#intro .sp:nth-of-type(2){top:16%;left:6%;animation-delay:1.4s;font-size:22px}#intro .sp:nth-of-type(3){bottom:10%;right:2%;animation-delay:1.8s;color:var(--hot);font-size:24px}
+#intro .mood{font-size:clamp(22px,6vw,32px);font-weight:800;margin-top:14px;opacity:0;animation:rise .8s 1.2s forwards;direction:ltr}
 #intro .mood b{color:var(--gr)}#intro .mood i{font-style:normal;color:var(--or)}
-#intro .ar{color:var(--mute);opacity:0;animation:rise .8s 2.6s forwards}
+#intro .ar{color:var(--mute);opacity:0;animation:rise .8s 1.6s forwards}
 #intro .skip{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--mute);padding:12px 22px}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1;transform:none}}
@@ -244,7 +241,7 @@ footer a{color:var(--ink);font-weight:600}
  .scard img{height:150px}.scard h3{font-size:16px}
  .cols{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro .hrt path{stroke-dashoffset:0}#intro .logo,#intro .mood,#intro .ar{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro .logo,#intro .mood,#intro .ar{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -259,8 +256,7 @@ footer a{color:var(--ink);font-weight:600}
 <div id="intro" role="button" aria-label="دخول">
  <div>
   <div class="stage">
-   <svg class="hrt" viewBox="0 0 300 300" aria-hidden="true"><path d="M150 268C64 210 18 160 18 104 18 64 50 34 88 34c28 0 50 16 62 38 12-22 34-38 62-38 38 0 70 30 70 70 0 56-46 106-132 164z"/><path class="in" d="M150 250C76 198 36 154 36 106 36 74 62 52 90 52c26 0 46 18 60 44 14-26 34-44 60-44 28 0 54 22 54 54 0 48-40 92-114 144z"/></svg>
-   <img class="logo" src="logo.webp" alt="Shosho Matcha">
+   <img class="logo" src="heart.webp" alt="Shosho Matcha">
    <span class="sp">✦</span><span class="sp">✦</span><span class="sp">♥</span>
   </div>
   <div class="mood"><b>Good Matcha</b> · <i>Good Mood</i></div>
