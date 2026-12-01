@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff4f38">
+<title>دورك — تتبع طلبك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100dvh;display:flex;flex-direction:column;transition:background .4s,color .4s}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;gap:12px}
+.biz{font-size:14px;color:var(--mute);font-weight:500}
+main{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 22px 20px;gap:14px;max-width:440px;width:100%;margin:0 auto}
+.lbl{font-size:14px;color:var(--mute);margin:6px 0 -6px}
+.disc{width:min(58vw,210px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 30%,#3b3d45,#141519 72%);box-shadow:0 22px 36px -14px #0008,inset 0 -8px 0 #0006,inset 0 2px 0 #ffffff1a}
+.disc::before{content:"";position:absolute;inset:7%;border-radius:50%;border:5px solid var(--led,#34363d);transition:border-color .4s,box-shadow .4s}
+.disc b{color:#fff;font-size:clamp(44px,15vw,60px);line-height:1;letter-spacing:-1px}
+.s0 .disc{--led:#6b6e78}
+.s1 .disc{--led:var(--amber)}.s1 .disc::before{animation:breathe 2.2s ease-in-out infinite}
+h1{font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
+.lead{margin:-4px 0 0;color:var(--mute)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;background:var(--sand);border-radius:18px;padding:12px 6px}
+.info div{display:flex;flex-direction:column;gap:2px}
+.info div+div{border-inline-start:1px solid var(--line)}
+.info span{font-size:13px;color:var(--mute)}
+.info b{font-size:20px;white-space:nowrap}
+.steps{list-style:none;margin:4px 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px}
+.steps li{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute)}
+.steps li::before{content:"";height:6px;width:100%;border-radius:9px;background:var(--line)}
+.steps li.on{color:var(--ink);font-weight:500}.steps li.on::before{background:var(--ink)}
+.steps li.now::before{background:var(--hot)}
+.hint{font-size:14px;color:var(--mute);margin:auto 0 0}
+.wide{width:100%}
+/* ready */
+body.ring,body.ready{background:var(--hot);color:#fff;--mute:#ffffffcc}
+body.ring .disc,body.ready .disc{--led:#fff}
+body.ring .disc{animation:shake .45s infinite}
+body.ring .disc::before{animation:glow .9s infinite}
+body.ring .biz,body.ready .biz{color:#fff}
+body.ring .logo .led,body.ready .logo .led{fill:#fff}
+.ready-btn{background:#fff;color:var(--hot);font-weight:700;width:100%;min-height:56px;font-size:18px}
+.got{background:#ffffff26;border-radius:14px;padding:12px;width:100%}
+/* unlock sheet */
+.sheet{position:fixed;inset:auto 0 0 0;background:var(--card);border-radius:24px 24px 0 0;padding:20px 22px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px #0003;display:grid;gap:12px;text-align:center;animation:up .35s ease-out;max-width:520px;margin:0 auto}
+.sheet[hidden]{display:none}
+.sheet b{font-size:18px}.sheet p{margin:0;color:var(--mute);font-size:15px}
+.stars{display:flex;gap:6px;direction:ltr;justify-content:center}
+.stars button{width:50px;padding:0;font-size:26px;color:var(--line);background:var(--sand)}
+.stars button.on{color:var(--amber)}
+.scan{width:160px;height:160px;border-radius:28px;background:var(--sand);display:grid;place-items:center;margin-top:16px;position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;inset-inline:14px;height:3px;background:var(--hot);border-radius:3px;top:14px;animation:scan 2s ease-in-out infinite alternate;box-shadow:0 0 12px var(--hot)}
+@keyframes breathe{50%{box-shadow:0 0 22px 3px #f5a62388}}
+@keyframes glow{50%{box-shadow:0 0 40px 10px #fff}}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes scan{to{top:calc(100% - 17px)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle class="led" cx="16" cy="16" r="5.5"/></svg>دورك</span>
+  <span class="biz" id="biz"></span>
+</div>
+<main id="app" aria-live="polite"></main>
+<div class="sheet" id="unlock" hidden>
+  <b>فعّل التنبيه عشان ما يفوتك طلبك</b>
+  <p>بيرن جوالك ويهتز أول ما يجهز. خلّ الصفحة مفتوحة.</p>
+  <button class="btn-hot" id="unlockBtn">فعّل التنبيه</button>
+</div>
+<div class="credit" id="credit">تطوير <a href="https://narjes455.github.io/" target="_blank" rel="noopener">نرجس العمري</a></div>
+
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script>
+{
+const C = window.DORAK_CONFIG, D = window.Dorak, $ = id => document.getElementById(id), esc = D.esc;
+$('biz').textContent = C.businessName;
+const ST = ['استلمنا طلبك', 'طلبك يتحضّر', 'طلبك جاهز!', 'تم الاستلام'];
+const LEAD = ['وصل طلبك وبيبدأ تحضيره قريب', 'نجهّز طلبك الحين بكل حب', '', ''];
+let id = decodeURIComponent(location.hash.slice(1));
+let ctx = null, loop = null, flash = null, unlocked = false, lastKey = '';
+
+function tone(fs, gap) {
+  if (!ctx) return; const t = ctx.currentTime;
+  fs.forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), s = t + i * gap;
+    o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, s);
+    g.gain.exponentialRampToValueAtTime(.35, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + gap * .9);
+    o.connect(g).connect(ctx.destination); o.start(s); o.stop(s + gap); });
+}
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+function unlock() {
+  try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch (e) {}
+  unlocked = true; $('unlock').hidden = true; tone([660, 990], .12); vib(60);
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+  try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {}); } catch (e) {}
+}
+$('unlockBtn').onclick = unlock;
+
+function ringOnce() { tone([988, 1319, 988, 1319], .15); vib([400, 150, 400]); }
+function startRing(o) {
+  if (loop) return; ringOnce(); loop = setInterval(ringOnce, 1600);
+  let on = false; flash = setInterval(() => { document.title = document.hidden && (on = !on) ? '● طلبك جاهز!' : 'دورك — طلب ' + o.n; }, 900);
+  try { if (document.hidden && window.Notification && Notification.permission === 'granted') new Notification('طلبك جاهز!', { body: C.businessName + ' — طلب رقم ' + o.n, tag: 'dorak-' + o.n }); } catch (e) {}
+}
+function stopRing() { clearInterval(loop); clearInterval(flash); loop = flash = null; document.title = 'دورك — تتبع طلبك'; }
+
+function scanView() {
+  return `<div class="scan" aria-hidden="true"><svg width="104" height="104" viewBox="0 0 21 21" shape-rendering="crispEdges">${qrArt()}</svg></div>
+  <h1>امسح الكود<br>اللي في فاتورتك</h1>
+  <p class="lead">وتابع طلبك من مكانك، ونرن لك أول ما يجهز.</p>
+  <button class="btn-hot wide" id="demo" style="margin-top:auto">جرّب بطلب تجريبي</button>`;
+}
+function qrArt() {
+  let r = '', seed = 7; const f = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    let on;
+    if (f(x, y)) { const cx = x > 13 ? x - 14 : x, cy = y > 13 ? y - 14 : y; on = cx == 0 || cx == 6 || cy == 0 || cy == 6 || (cx > 1 && cx < 5 && cy > 1 && cy < 5); }
+    else { seed = (seed * 9301 + 49297) % 233280; on = seed / 233280 > .52; }
+    if (on) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`;
+  }
+  return r;
+}
+
+function render() {
+  const app = $('app');
+  if (!id) { document.body.className = ''; stopRing(); app.innerHTML = scanView();
+    $('demo').onclick = () => { unlock(); const o = D.create({ name: 'طلب تجريبي' }); id = o.id; history.replaceState(null, '', '#' + o.id); render(); }; return; }
+  const o = D.get(id);
+  if (!o) { document.body.className = ''; stopRing();
+    app.innerHTML = D.ready ? `<h1 style="margin-top:40px">ما لقينا الطلب</h1><p class="lead">يمكن انتهى اليوم أو الرابط غلط. اسأل الكاشير عن رقم طلبك.</p><button class="btn-line wide" id="reset" style="margin-top:auto">رجوع</button>` : `<p class="lead" style="margin-top:60px">جاري التحميل…</p>`;
+    const r = $('reset'); if (r) r.onclick = () => { id = ''; history.replaceState(null, '', location.pathname); render(); };
+    return; }
+
+  const key = o.s + '|' + (o.ack ? 1 : 0) + '|' + (o.rating || 0) + '|' + D.ahead(id) + '|' + D.etaMin(id);
+  if (key === lastKey) return; lastKey = key;
+
+  if (o.s === 2) {
+    $('unlock').hidden = true;
+    document.body.className = o.ack ? 'ready' : 'ring';
+    if (o.ack) stopRing(); else startRing(o);
+    app.innerHTML = `<p class="lbl">طلب رقم</p><div class="disc"><b>${o.n}</b></div>
+      <h1>طلبك جاهز!</h1><p class="lead">تفضّل استلمه من الكاونتر${o.name && o.name !== 'طلب تجريبي' ? '، ' + esc(o.name) : ''}</p>
+      ${o.ack ? `<div class="got">وصّلنا إنك جاي، ننتظرك عند الكاونتر</div>` : `<button class="ready-btn" id="ack" style="margin-top:auto">تمام، جايك</button>`}`;
+    const a = $('ack'); if (a) a.onclick = () => { unlock(); stopRing(); D.update(id, { ack: Date.now() }); };
+    return;
+  }
+  stopRing();
+  if (o.s === 3) {
+    document.body.className = '';
+    app.innerHTML = `<p class="lbl">طلب رقم ${o.n}</p><h1 style="margin-top:30px">بالعافية</h1>
+      <p class="lead">شكراً لاختيارك ${esc(C.businessName)}. كيف كانت تجربتك؟</p>
+      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-r="${i}" class="${i <= (o.rating || 0) ? 'on' : ''}" aria-label="${i} من 5">★</button>`).join('')}</div>
+      <p class="lead">${o.rating ? 'وصلنا تقييمك، شكراً لك' : ''}</p>`;
+    $('stars').onclick = e => { const b = e.target.closest('button'); if (b) D.update(id, { rating: +b.dataset.r }); };
+    return;
+  }
+  document.body.className = 's' + o.s;
+  const ah = D.ahead(id);
+  app.innerHTML = `<p class="lbl">رقم طلبك</p><div class="disc"><b>${o.n}</b></div>
+    <h1>${ST[o.s]}</h1><p class="lead">${LEAD[o.s]}</p>
+    <div class="info"><div><span>قبلك</span><b>${ah}</b></div><div><span>المتوقع</span><b>~${D.etaMin(id)} د</b></div><div><span>من الطلب</span><b id="el">${D.mmss(Date.now() - o.t0)}</b></div></div>
+    <ol class="steps">${ST.slice(0, 3).map((t, i) => `<li class="${i <= o.s ? 'on' : ''} ${i === o.s ? 'now' : ''}">${i === 2 ? 'جاهز' : i === 1 ? 'تحضير' : 'استلام'}</li>`).join('')}</ol>
+    <p class="hint">خلّ الصفحة مفتوحة، بيرن جوالك أول ما يجهز طلبك.</p>`;
+  if (!unlocked) $('unlock').hidden = false;
+}
+
+D.on(() => render());
+window.addEventListener('hashchange', () => { id = decodeURIComponent(location.hash.slice(1)); lastKey = ''; render(); });
+setInterval(() => { const o = id && D.get(id), el = $('el'); if (o && el) el.textContent = D.mmss(Date.now() - o.t0); if (o && o.s < 2 && D.ready) { lastKey = ''; render(); } }, 15000);
+setInterval(() => { const o = id && D.get(id), el = $('el'); if (o && el) el.textContent = D.mmss(Date.now() - o.t0); }, 1000);
+render();
+}
+</script>
+</body>
+</html>

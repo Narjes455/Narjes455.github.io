@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دورك — لوحة الكاشير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--sand)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(3vw,14px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar .biz{font-weight:500;color:var(--mute)}
+.bar .sp{flex:1}
+.pill{font-size:13px;border-radius:99px;padding:4px 12px;background:var(--sand);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.pill.live::before{background:var(--ok)}
+.clock{font-weight:700;font-variant-numeric:tabular-nums}
+.bar a.btn-line{display:inline-flex;align-items:center;text-decoration:none;border-radius:14px;min-height:40px;padding:0 14px;font-size:14px}
+.bar button{min-height:40px;font-size:14px}
+.wrap{padding:18px max(3vw,14px) 30px;display:grid;gap:16px;max-width:1400px;margin:0 auto}
+.new{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;background:var(--card);border-radius:20px;padding:14px}
+.new button{min-height:46px;font-size:16px;padding:0 22px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:16px;padding:12px 14px}
+.stat span{font-size:13px;color:var(--mute);display:block}
+.stat b{font-size:26px;line-height:1.2;white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.col{background:var(--card);border-radius:20px;padding:12px;display:grid;gap:10px;border-top:5px solid var(--c)}
+.col h2{font-size:17px;margin:2px 4px;display:flex;justify-content:space-between}
+.col h2 span{background:var(--sand);border-radius:99px;padding:0 10px;font-size:14px;line-height:26px}
+.c0{--c:#8b8e97}.c1{--c:var(--amber)}.c2{--c:var(--hot)}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px;animation:in .3s ease-out}
+.card .num{font-size:30px;font-weight:700;line-height:1;grid-row:span 2;text-align:center;align-self:center;font-variant-numeric:tabular-nums}
+.card .who{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card small{display:block;color:var(--mute);font-size:13px}
+.card .tm{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.card .tm.late{color:var(--hot);font-weight:700}
+.ack{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--sand);display:inline-block;margin-top:4px}
+.ack.on{background:#16a06822;color:var(--ok);font-weight:500}
+.acts{grid-column:1/-1;display:flex;gap:6px;margin-top:8px}
+.acts .go{flex:1;background:var(--ink);color:var(--card);font-weight:700}
+.c2 .acts .go{background:var(--hot);color:#fff}
+.acts .mini{min-width:44px;padding:0 10px;font-size:14px}
+.acts .mini.sure{background:var(--hot);color:#fff}
+.empty{color:var(--mute);text-align:center;font-size:14px;padding:16px 0;margin:0}
+details{background:var(--card);border-radius:20px;padding:4px 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:500;min-height:44px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+th,td{text-align:start;padding:8px 6px;border-top:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+td.r{white-space:nowrap}
+.qr{padding:26px;display:grid;gap:12px;text-align:center;justify-items:center}
+.qr .n{font-size:56px;font-weight:700;line-height:1}
+.qr #qrBox{background:#fff;padding:12px;border-radius:16px;width:224px;height:224px;display:grid;place-items:center}
+.qr #qrBox img,.qr #qrBox canvas{display:block}
+.qr p{margin:0;color:var(--mute);font-size:14px}
+.qr .row{display:flex;gap:8px;width:100%}.qr .row>*{flex:1}
+.qr a.btn-line{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:14px;min-height:44px}
+.dlg{padding:24px;display:grid;gap:12px}
+.dlg h3{margin:0;font-size:20px}.dlg p{margin:0;color:var(--mute)}
+.dlg .row{display:flex;gap:8px}.dlg .row>*{flex:1}
+.err{color:var(--hot);font-size:14px;min-height:1em}
+body.embed .bar .hide-e,body.embed .stats .stat:nth-child(n+4){display:none}
+body.embed .wrap{padding:12px}
+body.embed .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.board{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats .stat:nth-child(n+4){display:none}}
+@media(max-width:600px){.new{grid-template-columns:minmax(0,1fr)}.bar .biz{display:none}}
+body.embed .board{grid-template-columns:minmax(0,1fr)}
+body.embed .new{grid-template-columns:minmax(0,1fr) auto}body.embed #nt{display:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle class="led" cx="16" cy="16" r="5.5"/></svg>دورك</span>
+  <span class="biz hide-e" id="biz"></span>
+  <span class="pill" id="mode">جاري الاتصال…</span>
+  <span class="sp"></span>
+  <span class="clock hide-e" id="clock"></span>
+  <a class="btn-line hide-e" href="screen.html" target="_blank" rel="noopener">شاشة الكاونتر</a>
+  <button class="btn-line hide-e" id="endDay">إنهاء اليوم</button>
+  <button class="btn-line hide-e" id="out" hidden>خروج</button>
+</header>
+
+<div class="wrap">
+  <form class="new" id="newForm" autocomplete="off">
+    <input id="nm" placeholder="اسم العميل (اختياري)" maxlength="40" aria-label="اسم العميل">
+    <input id="nt" placeholder="ملاحظة على الطلب (اختياري)" maxlength="80" aria-label="ملاحظة">
+    <button class="btn-hot" type="submit">+ طلب جديد</button>
+  </form>
+  <div class="stats" id="stats"></div>
+  <div class="board" id="board"></div>
+  <details id="doneBox"><summary id="doneSum">المسلّمة اليوم</summary><div id="done"></div></details>
+</div>
+<div class="credit hide-e">تطوير <a href="https://narjes455.github.io/" target="_blank" rel="noopener">نرجس العمري</a></div>
+
+<dialog id="qrDlg"><div class="qr">
+  <p>رقم الطلب</p><div class="n" id="qrNum"></div>
+  <div id="qrBox"></div>
+  <p>خلّ العميل يمسح الكود، أو اطبعه على الفاتورة</p>
+  <div class="row"><button class="btn-line" id="copy">نسخ الرابط</button><a class="btn-line" id="qrLink" target="_blank" rel="noopener">صفحة العميل</a></div>
+  <button class="btn-ink" style="width:100%" id="qrClose">تم</button>
+</div></dialog>
+
+<dialog id="endDlg"><div class="dlg">
+  <h3>إنهاء اليوم؟</h3><p>بتنحذف كل طلبات اليوم وترجع الأرقام من البداية.</p>
+  <div class="row"><button class="btn-line" id="endNo">إلغاء</button><button class="btn-hot" id="endYes">إنهاء اليوم</button></div>
+</div></dialog>
+
+<dialog id="loginDlg"><form class="dlg" id="loginForm">
+  <h3>دخول الكاشير</h3><p>سجّل دخولك عشان تدير الطلبات.</p>
+  <input id="em" type="email" placeholder="البريد" required autocomplete="username">
+  <input id="pw" type="password" placeholder="كلمة المرور" required autocomplete="current-password">
+  <div class="err" id="err"></div>
+  <button class="btn-hot" type="submit">دخول</button>
+</form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script>
+{
+const C = window.DORAK_CONFIG, D = window.Dorak, $ = id => document.getElementById(id), esc = D.esc;
+if (location.hash === '#embed') document.body.classList.add('embed');
+$('biz').textContent = C.businessName;
+const COL = [{ t: 'جديد', next: 'ابدأ التحضير' }, { t: 'قيد التحضير', next: 'جاهز' }, { t: 'جاهز للاستلام', next: 'تم التسليم' }];
+const trackUrl = o => new URL('track.html#' + o.id, location.href).href;
+const open = d => { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } };
+
+function setMode() {
+  const m = $('mode');
+  if (D.mode === 'live') { m.textContent = 'متصل مباشر'; m.className = 'pill live'; }
+  else if (D.mode === 'local') { m.textContent = 'وضع تجريبي'; m.className = 'pill'; m.title = 'يشتغل على هذا الجهاز فقط. اربطي Firebase من config.js للتشغيل بين الأجهزة'; }
+}
+D.onAuth(u => {
+  setMode();
+  if (D.mode !== 'live') return;
+  $('out').hidden = !u;
+  if (!u) open($('loginDlg')); else $('loginDlg').close();
+});
+$('loginForm').onsubmit = e => { e.preventDefault(); $('err').textContent = '';
+  D.signIn($('em').value, $('pw').value).catch(() => { $('err').textContent = 'البريد أو كلمة المرور غير صحيحة'; }); };
+$('out').onclick = () => D.signOut && D.signOut();
+
+$('newForm').onsubmit = e => { e.preventDefault();
+  const o = D.create({ name: $('nm').value.trim(), note: $('nt').value.trim() });
+  $('nm').value = ''; $('nt').value = ''; showQR(o); };
+
+function showQR(o) {
+  $('qrNum').textContent = o.n; $('qrBox').innerHTML = ''; $('qrLink').href = trackUrl(o);
+  try { new QRCode($('qrBox'), { text: trackUrl(o), width: 200, height: 200, colorDark: '#141519', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); }
+  catch (e) { $('qrBox').textContent = 'تعذّر إنشاء الكود'; }
+  $('copy').textContent = 'نسخ الرابط'; $('copy').dataset.u = trackUrl(o); open($('qrDlg'));
+}
+$('qrClose').onclick = () => $('qrDlg').close();
+$('copy').onclick = () => { const b = $('copy');
+  navigator.clipboard.writeText(b.dataset.u).then(() => b.textContent = 'تم النسخ ✓').catch(() => b.textContent = 'انسخه من صفحة العميل'); };
+$('endDay').onclick = () => open($('endDlg'));
+$('endNo').onclick = () => $('endDlg').close();
+$('endYes').onclick = () => { D.clear(); $('endDlg').close(); };
+
+function card(o) {
+  const ref = o.s === 2 ? o.t2 : o.t0;
+  return `<article class="card" data-id="${esc(o.id)}">
+    <div class="num">${o.n}</div>
+    <div><div class="who">${esc(o.name || 'عميل')}</div>${o.note ? `<small>${esc(o.note)}</small>` : ''}</div>
+    <div><span class="tm" data-t="${ref}" data-s="${o.s}"></span>
+    ${o.s === 2 ? `<br><span class="ack ${o.ack ? 'on' : ''}">${o.ack ? 'العميل شاف التنبيه ✓' : 'يرن عند العميل…'}</span>` : ''}</div>
+    <div class="acts"><button class="go" data-a="next">${COL[o.s].next}</button>
+      <button class="mini" data-a="qr" aria-label="عرض كود العميل">QR</button>
+      ${o.s > 0 ? `<button class="mini" data-a="back" aria-label="رجوع خطوة">رجوع</button>` : ''}
+      <button class="mini" data-a="del" aria-label="حذف الطلب">✕</button></div>
+  </article>`;
+}
+
+function render() {
+  const list = D.list(), live = list.filter(o => o.s < 3), done = list.filter(o => o.s === 3);
+  $('board').innerHTML = COL.map((c, s) => { const os = live.filter(o => o.s === s);
+    if (s === 2) os.sort((a, b) => b.t2 - a.t2);
+    return `<section class="col c${s}"><h2>${c.t} <span>${os.length}</span></h2>${os.map(card).join('') || '<p class="empty">ما فيه طلبات</p>'}</section>`; }).join('');
+  const rated = done.filter(o => o.rating), avg = D.avgPrepMs();
+  const st = [['نشطة', live.filter(o => o.s < 2).length], ['جاهزة تنتظر', live.filter(o => o.s === 2).length], ['سُلّمت اليوم', done.length],
+    ['متوسط التحضير', D.mmss(avg)], ['تقييم العملاء', rated.length ? (rated.reduce((a, o) => a + o.rating, 0) / rated.length).toFixed(1) + ' ★' : '—']];
+  $('stats').innerHTML = st.map(([l, v]) => `<div class="stat"><span>${l}</span><b>${v}</b></div>`).join('');
+  $('doneSum').textContent = `المسلّمة اليوم (${done.length})`;
+  $('done').innerHTML = done.length ? `<table><thead><tr><th>رقم</th><th>العميل</th><th>التحضير</th><th>التقييم</th></tr></thead><tbody>${done.slice().reverse().map(o =>
+    `<tr><td>${o.n}</td><td>${esc(o.name || 'عميل')}</td><td class="r">${o.t2 ? D.mmss(o.t2 - o.t0) : '—'}</td><td class="r">${o.rating ? '★'.repeat(o.rating) : '—'}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">لسه ما فيه</p>';
+  tick();
+}
+function tick() {
+  const now = Date.now(), lim = D.avgPrepMs() * 2;
+  document.querySelectorAll('.tm').forEach(el => { const t = +el.dataset.t, s = +el.dataset.s; if (!t) return;
+    const ms = now - t; el.textContent = (s === 2 ? 'جاهز من ' : 'من ') + D.mmss(ms); el.classList.toggle('late', s < 2 && ms > lim); });
+  $('clock').textContent = new Date().toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' });
+}
+let sureT = null;
+$('board').onclick = e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const id = b.closest('.card').dataset.id, a = b.dataset.a;
+  if (a === 'next') D.advance(id);
+  else if (a === 'back') D.back(id);
+  else if (a === 'qr') showQR(D.get(id));
+  else if (a === 'del') {
+    if (b.classList.contains('sure')) { clearTimeout(sureT); D.remove(id); }
+    else { b.classList.add('sure'); b.textContent = 'متأكد؟'; sureT = setTimeout(render, 2500); }
+  }
+};
+D.on(() => { setMode(); render(); });
+setInterval(tick, 1000);
+setMode(); render();
+}
+</script>
+</body>
+</html>

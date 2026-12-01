@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="دورك: بيجر رقمي للكوفيهات والمطاعم. العميل يمسح الكود ويتابع طلبه، ويرن جواله أول ما يجهز. بدون تطبيق ولا أجهزة.">
+<meta name="theme-color" content="#ff4f38">
+<title>دورك — البيجر الرقمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* VOICE: confident, warm Saudi café service
+   IDEA: the restaurant coaster pager, reborn inside the customer's phone
+   PICTURE: a phone whose pager disc lights and rings, beside the receipt QR that starts it
+   COLOUR and TYPE: pager coral field, ink, white; amber for "preparing"; Readex Pro
+   LAYOUT: coral hero poster, white explainer bands, dark screens band, live try-it, coral close */
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+.band{padding:clamp(44px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+.lede{font-size:17px;color:var(--mute);max-width:60ch;margin:0}
+nav{position:sticky;top:0;z-index:10;background:var(--hot);color:#fff}
+nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav .links{display:flex;gap:18px;flex:1;overflow-x:auto;font-size:15px}
+nav .links a{text-decoration:none;white-space:nowrap;opacity:.9}
+nav .logo .led{fill:#fff}
+nav .cta{background:#fff;color:var(--hot);text-decoration:none;font-weight:700;border-radius:12px;padding:8px 14px;white-space:nowrap;font-size:15px}
+.hero{background:var(--hot);color:#fff;padding-top:clamp(24px,4vw,56px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:0 0 18px;text-wrap:balance}
+.hero p{font-size:clamp(17px,1.6vw,19px);margin:0 0 26px;max-width:46ch;opacity:.95}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero .ctas a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:16px;text-decoration:none;font-weight:700}
+.a-white{background:#fff;color:var(--hot)}.a-ghost{box-shadow:inset 0 0 0 2px #ffffff99;color:#fff}
+.hero small{display:block;margin-top:18px;opacity:.85;font-size:14px}
+.scene{position:relative;height:clamp(460px,52vw,600px)}
+.receipt{position:absolute;inset-inline-start:2%;top:16%;width:min(46%,210px);background:#fff;color:#141519;border-radius:6px 6px 0 0;padding:18px 16px 26px;transform:rotate(7deg);box-shadow:0 24px 40px -18px #0007;font-size:13px;
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) bottom/16px 10px repeat-x}
+.receipt b{display:block;font-size:15px;margin-bottom:6px}
+.receipt .ln{display:flex;justify-content:space-between;border-bottom:1px dashed #ccc;padding:4px 0}
+.receipt svg{display:block;width:76%;margin:12px auto 6px;color:#141519}
+.receipt .c{text-align:center;color:#686a72;font-size:12px}
+.phone{position:absolute;inset-inline-end:4%;top:0;width:min(62%,290px);aspect-ratio:9/19;background:#141519;border-radius:44px;padding:11px;box-shadow:0 40px 70px -24px #000a,inset 0 0 0 2px #2d2f36}
+.scr{height:100%;border-radius:34px;background:#fff;color:#141519;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14% 9% 9%;gap:6%;overflow:hidden;transition:background .5s,color .5s;position:relative}
+.scr::before{content:"";position:absolute;top:2.4%;width:30%;height:3.2%;background:#141519;border-radius:99px}
+.scr .k{font-size:12px;color:#686a72}
+.pd{width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 30%,#3b3d45,#141519 72%);box-shadow:0 14px 24px -10px #0008}
+.pd::before{content:"";position:absolute;inset:7%;border-radius:50%;border:4px solid var(--led,#6b6e78);transition:.5s}
+.pd b{color:#fff;font-size:clamp(30px,4vw,42px)}
+.scr h3{margin:0;font-size:clamp(17px,2vw,22px);line-height:1.15}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%}
+.bars i{height:5px;border-radius:9px;background:#e6e2da;transition:.4s}
+.bars i.on{background:#141519}
+.scr .eta{background:#f4f1ec;border-radius:12px;padding:8px;width:100%;font-size:12px}
+.scr.p1 .pd{--led:var(--amber)}.scr.p1 .pd::before{animation:breathe 2s infinite}
+.scr.p2{background:var(--hot);color:#fff}.scr.p2 .k{color:#ffffffcc}.scr.p2 .pd{--led:#fff;animation:shake .45s infinite}.scr.p2 .pd::before{animation:glow .9s infinite}
+.scr.p2 .eta{background:#fff;color:var(--hot);font-weight:700}.scr.p2 .bars i{background:#fff}
+.waves{position:absolute;inset-inline-end:calc(4% + min(31%,145px));top:22%;width:1px;height:1px;pointer-events:none}
+.waves i{position:absolute;inset:-60px;border-radius:50%;border:2px solid #fff;opacity:0}
+.ringing .waves i{animation:wave 1.6s infinite}.ringing .waves i:nth-child(2){animation-delay:.5s}.ringing .waves i:nth-child(3){animation-delay:1s}
+.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:36px}
+.pain div{border-top:3px solid var(--ink);padding-top:14px}
+.pain b{font-size:19px;display:block;margin-bottom:4px}.pain p{margin:0;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;counter-reset:s}
+.step{background:var(--sand);border-radius:24px;padding:22px;position:relative}
+.step .no{width:44px;height:44px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;margin-bottom:14px}
+.step b{font-size:19px;display:block;margin-bottom:4px}.step p{margin:0;color:var(--mute)}
+.dark{background:#141519;color:#f3f2ef}
+.dark .lede{color:#a2a4ac}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.sc{background:#1f2025;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.sc .mock{height:150px;border-radius:16px;background:#2a2c32;display:grid;place-items:center;overflow:hidden}
+.sc b{font-size:19px}.sc p{margin:0;color:#a2a4ac;flex:1}
+.sc a{align-self:flex-start;color:#fff;text-decoration:none;font-weight:700;border-bottom:2px solid var(--hot);padding:6px 0}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:36px}
+.feat b{display:block;font-size:17px;margin-bottom:4px}.feat p{margin:0;color:var(--mute);font-size:15px}
+.feat svg{width:28px;height:28px;color:var(--hot);margin-bottom:10px}
+.try{background:var(--sand)}
+.tryg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+.tphone{background:#141519;border-radius:44px;padding:11px;box-shadow:0 30px 60px -24px #0007;width:100%;max-width:340px;margin-inline:auto}
+.tphone iframe{width:100%;height:640px;border:0;border-radius:34px;background:#fff;display:block}
+.tpanel{border-radius:20px;overflow:hidden;box-shadow:0 20px 50px -24px #0005;background:var(--card)}
+.tpanel .chrome{display:flex;gap:6px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);align-items:center}
+.tpanel .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.tpanel iframe{width:100%;height:600px;border:0;display:block}
+.tip{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--mute)}
+.tip span{background:var(--card);border-radius:99px;padding:6px 14px}
+.close{background:var(--hot);color:#fff;text-align:center}
+.close h2{font-size:clamp(32px,5vw,52px)}
+.close p{opacity:.95;margin:0 auto 26px;max-width:50ch;font-size:18px}
+.close .phoneNum{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--hot);border-radius:18px;padding:14px 26px;font-size:clamp(22px,3vw,30px);font-weight:700;text-decoration:none;direction:ltr}
+.close small{display:block;margin-top:14px;opacity:.85}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer a{text-decoration:none;font-weight:500;color:var(--ink)}
+@keyframes breathe{50%{box-shadow:0 0 18px 2px #f5a62388}}
+@keyframes glow{50%{box-shadow:0 0 30px 8px #fff}}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes wave{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.tryg{grid-template-columns:minmax(0,1fr)}nav .links{display:none}nav .in{justify-content:space-between}}
+@media(max-width:700px){.pain,.steps,.screens{grid-template-columns:minmax(0,1fr)}.scene{height:500px}}
+@media(max-width:420px){.feat{grid-template-columns:minmax(0,1fr)}.scene{height:440px}.receipt{width:44%}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle class="led" cx="16" cy="16" r="5.5"/></svg>دورك</a>
+  <div class="links"><a href="#how">كيف يشتغل</a><a href="#screens">الشاشات</a><a href="#features">المميزات</a><a href="#try">جرّبه</a></div>
+  <a class="cta" href="#contact">اطلبه لمحلك</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+  <div>
+    <h1>خلّ عميلك يرتاح… وجواله يناديه</h1>
+    <p>دورك بيجر رقمي للكوفيهات والمطاعم والمطابخ السحابية. العميل يمسح الكود من فاتورته ويتابع طلبه لحظة بلحظة، وأول ما يجهز يرن جواله ويهتز. بدون تطبيق، وبدون أجهزة بيجر.</p>
+    <div class="ctas"><a class="a-white" href="#try">جرّب الديمو الحين</a><a class="a-ghost" href="#contact">اطلبه لمحلك</a></div>
+    <small>يشتغل على أي جوال: آيفون وأندرويد</small>
+  </div>
+  <div class="scene" id="scene" aria-label="جوال العميل يتابع الطلب ويرن لما يجهز">
+    <div class="receipt" aria-hidden="true">
+      <b>كوفي الحي</b>
+      <div class="ln"><span>سبانش لاتيه</span><span>18</span></div>
+      <div class="ln"><span>كوكيز</span><span>12</span></div>
+      <svg viewBox="0 0 21 21" shape-rendering="crispEdges" id="rq"></svg>
+      <div class="c">امسح وتابع طلبك</div>
+    </div>
+    <div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="phone"><div class="scr" id="hs">
+      <span class="k">رقم طلبك</span>
+      <div class="pd"><b>127</b></div>
+      <h3 id="hst">استلمنا طلبك</h3>
+      <div class="bars"><i class="on"></i><i></i><i></i></div>
+      <div class="eta" id="heta">قبلك ٢ · المتوقع ~٦ د</div>
+    </div></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2>الانتظار عند الكاونتر يتعب الكل</h2>
+  <p class="lede">العميل واقف يسأل، والباريستا ينادي، والطلب يبرد. دورك يحل هذا كله بكود واحد على الفاتورة.</p>
+  <div class="pain">
+    <div><b>زحمة عند الكاونتر</b><p>العملاء واقفين ينتظرون ويسألون كل شوي: طلبي جهز؟</p></div>
+    <div><b>نداء بالأسماء والأرقام</b><p>صوت عالي، وأسماء تنسمع غلط، وطلبات تنتظر أصحابها.</p></div>
+    <div><b>أجهزة بيجر تضيع وتخرب</b><p>تكلفة شراء وشحن وصيانة، وكل جهاز ممكن يطلع مع العميل.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="in">
+  <h2>ثلاث خطوات وبس</h2>
+  <p class="lede">ما يحتاج العميل يحمّل شي، ولا يحتاج المحل أجهزة جديدة.</p>
+  <div class="steps">
+    <div class="step"><div class="no">١</div><b>الكاشير يسجّل الطلب</b><p>ضغطة وحدة تطلع رقم الطلب وكود QR للعميل.</p></div>
+    <div class="step"><div class="no">٢</div><b>العميل يمسح الكود</b><p>تفتح له صفحة فيها رقمه، وكم طلب قبله، والوقت المتوقع.</p></div>
+    <div class="step"><div class="no">٣</div><b>يرن جواله لما يجهز</b><p>صوت واهتزاز وشاشة ما تنفات، وتعرف إنه شاف التنبيه قبل ما تنادي.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="screens"><div class="in">
+  <h2>ثلاث شاشات مربوطة ببعض</h2>
+  <p class="lede">أي تغيير من الكاشير يوصل للعميل وشاشة الكاونتر في نفس اللحظة.</p>
+  <div class="screens">
+    <div class="sc"><div class="mock"><svg width="90" height="130" viewBox="0 0 90 130" aria-hidden="true"><rect x="1" y="1" width="88" height="128" rx="16" fill="#141519" stroke="#3a3c44"/><circle cx="45" cy="52" r="24" fill="#2a2c32" stroke="#f5a623" stroke-width="4"/><text x="45" y="59" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="Readex Pro">127</text><rect x="16" y="92" width="58" height="6" rx="3" fill="#3a3c44"/><rect x="16" y="104" width="38" height="6" rx="3" fill="#3a3c44"/></svg></div>
+      <b>صفحة العميل</b><p>رقم الطلب وحالته والوقت المتوقع، وترن وتهتز لما يجهز. وبعد الاستلام يقيّم تجربته.</p><a href="track.html" target="_blank" rel="noopener">افتح صفحة العميل</a></div>
+    <div class="sc"><div class="mock"><svg width="200" height="120" viewBox="0 0 200 120" aria-hidden="true"><rect x="1" y="1" width="198" height="118" rx="12" fill="#141519" stroke="#3a3c44"/><g font-family="Readex Pro" font-weight="700" font-size="12" fill="#fff"><rect x="12" y="14" width="54" height="94" rx="8" fill="#22242a"/><rect x="73" y="14" width="54" height="94" rx="8" fill="#22242a"/><rect x="134" y="14" width="54" height="94" rx="8" fill="#22242a"/><rect x="12" y="14" width="54" height="4" fill="#8b8e97"/><rect x="73" y="14" width="54" height="4" fill="#f5a623"/><rect x="134" y="14" width="54" height="4" fill="#ff4f38"/><rect x="18" y="26" width="42" height="26" rx="6" fill="#2f3138"/><text x="39" y="44" text-anchor="middle">131</text><rect x="79" y="26" width="42" height="26" rx="6" fill="#2f3138"/><text x="100" y="44" text-anchor="middle">128</text><rect x="79" y="58" width="42" height="26" rx="6" fill="#2f3138"/><text x="100" y="76" text-anchor="middle">129</text><rect x="140" y="26" width="42" height="26" rx="6" fill="#ff4f38"/><text x="161" y="44" text-anchor="middle">127</text></g></svg></div>
+      <b>لوحة الكاشير</b><p>تسجيل الطلبات، تحريكها بضغطة، كود QR لكل طلب، مؤقت يحمرّ لو تأخر، وإحصائيات اليوم.</p><a href="admin.html" target="_blank" rel="noopener">افتح لوحة الكاشير</a></div>
+    <div class="sc"><div class="mock"><svg width="200" height="120" viewBox="0 0 200 120" aria-hidden="true"><rect x="1" y="1" width="198" height="118" rx="10" fill="#111214" stroke="#3a3c44"/><rect x="10" y="12" width="76" height="96" rx="10" fill="#1c1d21"/><rect x="92" y="12" width="98" height="96" rx="10" fill="#ff4f38"/><g font-family="Readex Pro" font-weight="700" fill="#fff"><text x="48" y="44" text-anchor="middle" font-size="16">128</text><text x="48" y="70" text-anchor="middle" font-size="16">129</text><text x="141" y="58" text-anchor="middle" font-size="30">127</text><text x="141" y="92" text-anchor="middle" font-size="20" opacity=".8">125</text></g></svg></div>
+      <b>شاشة الكاونتر</b><p>شاشة تلفزيون أو آيباد تعرض الطلبات اللي تتحضر واللي جهزت، مع نغمة لكل طلب جاهز.</p><a href="screen.html" target="_blank" rel="noopener">افتح شاشة الكاونتر</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="features"><div class="in">
+  <h2>كل اللي يحتاجه محلك</h2>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band try" id="try"><div class="in">
+  <h2>جرّبه بنفسك الحين</h2>
+  <p class="lede">اضغط «جرّب بطلب تجريبي» في الجوال، وبعدها حرّك الطلب من لوحة الكاشير وشوف الجوال يرن.</p>
+  <div class="tip"><span>شغّل الصوت</span><span>اضغط «ابدأ التحضير» ثم «جاهز»</span><span>جرّب «تمام، جايك» في الجوال</span></div>
+  <div class="tryg">
+    <div class="tphone"><iframe src="track.html" title="جوال العميل" loading="lazy" allow="autoplay"></iframe></div>
+    <div class="tpanel"><div class="chrome"><i></i><i></i><i></i><span style="margin-inline-start:8px">لوحة الكاشير</span></div><iframe src="admin.html#embed" title="لوحة الكاشير" loading="lazy"></iframe></div>
+  </div>
+  <p class="lede" style="margin-top:16px;font-size:14px">في التشغيل الحقيقي يكون الجوال مع العميل واللوحة عند الكاشير، ويتحدثون مباشرة عبر الإنترنت.</p>
+</div></section>
+
+<section class="band close" id="contact"><div class="in">
+  <h2>تبي دورك في محلك؟</h2>
+  <p>نجهّزه باسم محلك وألوانك، ونربطه مع موقع طلباتك أو نشغّله لحاله مع الكاشير.</p>
+  <a class="phoneNum" href="tel:0556211944">0556211944</a>
+  <small>تواصل معنا ونرتب لك عرض تجريبي في محلك</small>
+</div></section>
+
+<footer>
+  <span class="logo" style="font-size:18px"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle class="led" cx="16" cy="16" r="5.5"/></svg>دورك</span>
+  <span>تطوير <a href="https://narjes455.github.io/" target="_blank" rel="noopener">نرجس العمري</a></span>
+</footer>
+
+<script>
+{
+const ic = {
+  phone: '<rect x="7" y="2" width="14" height="24" rx="3"/><path d="M12 22h4"/>',
+  bell: '<path d="M8 19V12a6 6 0 0112 0v7l2 2H6z"/><path d="M12 24a2 2 0 004 0"/>',
+  clock: '<circle cx="14" cy="14" r="10"/><path d="M14 8v6l4 3"/>',
+  check: '<circle cx="14" cy="14" r="10"/><path d="M9 14l3.5 3.5L19 11"/>',
+  tv: '<rect x="3" y="5" width="22" height="15" rx="2"/><path d="M10 24h8"/>',
+  star: '<path d="M14 3l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L14 19.5l-6.5 3.4 1.3-7.2L3.5 10.6l7.3-1z"/>',
+  chart: '<path d="M4 24h20"/><path d="M8 20v-6M14 20V8M20 20v-9"/>',
+  brush: '<circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="4" fill="currentColor"/>'
+};
+const F = [
+  ['phone', 'بدون تطبيق', 'صفحة ويب تفتح من كاميرا الجوال مباشرة.'],
+  ['bell', 'رنين واهتزاز', 'تنبيه واضح أول ما يصير الطلب جاهز.'],
+  ['clock', 'وقت انتظار ذكي', 'يحسب الوقت المتوقع من سرعة تحضيركم الفعلية اليوم.'],
+  ['check', 'تأكيد وصول التنبيه', 'تعرف إن العميل شاف التنبيه وجاي في الطريق.'],
+  ['tv', 'شاشة الكاونتر', 'أرقام الطلبات الجاهزة قدّام الكل بدل النداء.'],
+  ['star', 'تقييم بعد الاستلام', 'العميل يقيّم تجربته وتشوف التقييم في اللوحة.'],
+  ['chart', 'إحصائيات اليوم', 'عدد الطلبات، ومتوسط وقت التحضير، ورضا العملاء.'],
+  ['brush', 'بهوية محلك', 'اسم محلك وألوانك، ويندمج مع موقع طلباتك.']
+];
+document.getElementById('feat').innerHTML = F.map(([i, t, d]) => `<div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><b>${t}</b><p>${d}</p></div>`).join('');
+
+// receipt QR art
+let r = '', seed = 11; const fz = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { let on;
+  if (fz(x, y)) { const cx = x > 13 ? x - 14 : x, cy = y > 13 ? y - 14 : y; on = cx == 0 || cx == 6 || cy == 0 || cy == 6 || (cx > 1 && cx < 5 && cy > 1 && cy < 5); }
+  else { seed = (seed * 9301 + 49297) % 233280; on = seed / 233280 > .5; }
+  if (on) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`; }
+document.getElementById('rq').innerHTML = r;
+
+// hero loop
+const hs = document.getElementById('hs'), sc = document.getElementById('scene');
+const frames = [
+  { p: 0, t: 'استلمنا طلبك', e: 'قبلك ٢ · المتوقع ~٦ د', b: 1 },
+  { p: 1, t: 'طلبك يتحضّر', e: 'قبلك ١ · المتوقع ~٣ د', b: 2 },
+  { p: 1, t: 'طلبك يتحضّر', e: 'دورك الحين · ~١ د', b: 2 },
+  { p: 2, t: 'طلبك جاهز!', e: 'تمام، جايك', b: 3 },
+  { p: 2, t: 'طلبك جاهز!', e: 'تمام، جايك', b: 3 }
+];
+let f = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step() {
+  const x = frames[f]; hs.className = 'scr p' + x.p;
+  document.getElementById('hst').textContent = x.t; document.getElementById('heta').textContent = x.e;
+  hs.querySelectorAll('.bars i').forEach((el, i) => el.classList.toggle('on', i < x.b));
+  sc.classList.toggle('ringing', x.p === 2);
+  f = (f + 1) % frames.length;
+}
+step(); if (!reduce) setInterval(step, 2200);
+}
+</script>
+</body>
+</html>
