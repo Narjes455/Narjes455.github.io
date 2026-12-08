@@ -25,7 +25,7 @@
   const SET = {
     name: "مودي", tagline: "كوفي رمضاني · من ٨ م لين ٢ ص", open: true, closedMsg: "الطلبات مقفلة حالياً، نفتح الساعة ٨ م",
     doneMsg: "طلبك وصل وبدأ يتجهز.", cash: true, transfer: true, applepay: true, bank: "بنك تجريبي", holder: "كوفي مودي (حساب وهمي)",
-    account: "", iban: "SA00 0000 0000 0000 0000 0000", whatsapp: "", contact: "966556211944", tiktok: "moody.cafe0",
+    account: "", iban: "SA00 0000 0000 0000 0000 0000", whatsapp: "", contact: "966556211944", tiktok: "devnarjes",
     pickup: true, dinein: false, delivery: true,
     deliveryFee: 10, deliveryMin: 25,
     zones: [{ name: "البدراني", fee: 8 }, { name: "العزيزية", fee: 12 }, { name: "قباء", fee: 12 }, { name: "العوالي", fee: 15 }],
