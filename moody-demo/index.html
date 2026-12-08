@@ -37,9 +37,16 @@ section h2{font-family:var(--display);font-weight:800;font-size:2rem;color:var(-
 .item .thumb{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--paper);box-shadow:0 4px 0 var(--brand-deep),0 6px 14px rgba(0,0,0,.18);transition:transform .25s}
 .item:hover .thumb{transform:rotate(-6deg) scale(1.05)}
 .lgw{position:relative;display:inline-block}
+.mascot .mf{display:none}
+.mascot[data-m=happy] .mf-happy,.mascot[data-m=wink] .mf-wink,.mascot[data-m=love] .mf-love,.mascot[data-m=sleep] .mf-sleep{display:inline}
+.mascot .eyes,.mascot .tuft,.mascot .cup{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){.mascot .eyes{animation:blink 4s infinite}.mascot .tuft{animation:tuft 2.4s ease-in-out infinite}
+ .mascot[data-m=love] .cup{animation:beat .6s ease-in-out 3}
+ @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+ @keyframes tuft{50%{transform:rotate(-14deg) translateY(-2px)}}
+ @keyframes beat{50%{transform:scale(1.07)}}}
+
 #logo{cursor:pointer;transform-origin:50% 90%}
-.steam{position:absolute;left:50%;top:-26px;width:60px;margin-left:-30px;fill:none;stroke:var(--paper);stroke-width:3.5;stroke-linecap:round;opacity:.85}
-.steam path{stroke-dasharray:60;stroke-dashoffset:60}
 .bub{position:absolute;top:8px;inset-inline-start:calc(100% + 6px);background:var(--paper);color:var(--brand);font:800 .9rem var(--display);padding:8px 12px;border-radius:16px 16px 16px 4px;white-space:nowrap;box-shadow:0 4px 0 var(--brand-deep);opacity:0;transform:scale(.6) translateY(6px);transform-origin:0 100%;transition:.3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 .bub.on{opacity:1;transform:none}
 @media(max-width:420px){.bub{top:auto;bottom:-14px;inset-inline-start:58%}}
@@ -47,12 +54,11 @@ section h2{font-family:var(--display);font-weight:800;font-size:2rem;color:var(-
  #logo{animation:lgIn .9s cubic-bezier(.3,1.6,.5,1) both,lgFloat 4.5s 1s ease-in-out infinite}
  #logo.wig{animation:lgWig .7s ease both}
  #logo.hop{animation:lgHop .55s cubic-bezier(.3,1.6,.5,1) both}
- .steam path{animation:stm 2.8s 1s ease-in-out infinite}.steam path:nth-child(2){animation-delay:1.5s}.steam path:nth-child(3){animation-delay:2s}
+
  @keyframes lgIn{from{transform:scale(0) rotate(-140deg)}}
  @keyframes lgFloat{50%{transform:translateY(-6px) rotate(-3deg)}}
  @keyframes lgWig{15%{transform:rotate(-14deg) scale(1.08)}35%{transform:rotate(11deg) scale(1.08)}55%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}}
  @keyframes lgHop{40%{transform:translateY(-16px) scale(1.06,.94)}70%{transform:translateY(0) scale(.96,1.04)}}
- @keyframes stm{0%{stroke-dashoffset:60;opacity:0}40%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0}}
 }
 
 .item.out{opacity:.55}
@@ -181,7 +187,21 @@ footer b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1
 <body>
 <div class="demo-bar">🧪 نموذج تجريبي: جرّب تطلب، الطلب ما ينرسل لأي محل · <a href="admin.html">شوف لوحة الإدارة ←</a></div>
 <header><div class="wrap">
-  <div class="lgw"><svg class="steam" viewBox="0 0 60 40" aria-hidden="true"><path d="M18 38c-6-8 6-12 0-20s4-12 0-16"/><path d="M30 38c-6-8 6-12 0-20s4-12 0-16"/><path d="M42 38c-6-8 6-12 0-20s4-12 0-16"/></svg><img class="logo" id="logo" src="logo.png" alt="الشعار"><span class="bub" id="bub" aria-live="polite"></span></div>
+  <div class="lgw"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="logo mascot" id="logo" role="img" aria-label="شعار مودي" data-m="happy">
+<defs><path id="lgt" d="M42 100a58 58 0 0 1 116 0"/><path id="lgb" d="M36 100a64 64 0 0 0 128 0"/></defs>
+<circle cx="100" cy="100" r="100" fill="#fff3de"/>
+<circle cx="182.0" cy="100.0" r="9" fill="#b62f26"/><circle cx="179.2" cy="121.2" r="9" fill="#b62f26"/><circle cx="171.0" cy="141.0" r="9" fill="#b62f26"/><circle cx="158.0" cy="158.0" r="9" fill="#b62f26"/><circle cx="141.0" cy="171.0" r="9" fill="#b62f26"/><circle cx="121.2" cy="179.2" r="9" fill="#b62f26"/><circle cx="100.0" cy="182.0" r="9" fill="#b62f26"/><circle cx="78.8" cy="179.2" r="9" fill="#b62f26"/><circle cx="59.0" cy="171.0" r="9" fill="#b62f26"/><circle cx="42.0" cy="158.0" r="9" fill="#b62f26"/><circle cx="29.0" cy="141.0" r="9" fill="#b62f26"/><circle cx="20.8" cy="121.2" r="9" fill="#b62f26"/><circle cx="18.0" cy="100.0" r="9" fill="#b62f26"/><circle cx="20.8" cy="78.8" r="9" fill="#b62f26"/><circle cx="29.0" cy="59.0" r="9" fill="#b62f26"/><circle cx="42.0" cy="42.0" r="9" fill="#b62f26"/><circle cx="59.0" cy="29.0" r="9" fill="#b62f26"/><circle cx="78.8" cy="20.8" r="9" fill="#b62f26"/><circle cx="100.0" cy="18.0" r="9" fill="#b62f26"/><circle cx="121.2" cy="20.8" r="9" fill="#b62f26"/><circle cx="141.0" cy="29.0" r="9" fill="#b62f26"/><circle cx="158.0" cy="42.0" r="9" fill="#b62f26"/><circle cx="171.0" cy="59.0" r="9" fill="#b62f26"/><circle cx="179.2" cy="78.8" r="9" fill="#b62f26"/><circle cx="100" cy="100" r="82" fill="#b62f26"/><circle cx="100" cy="100" r="74" fill="#e59fc3"/><circle cx="100" cy="100" r="70" fill="none" stroke="#b62f26" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text font-family="Baloo Bhaijaan 2,Arial Black,sans-serif" font-weight="800" font-size="27" fill="#b62f26" letter-spacing="2"><textPath href="#lgt" startOffset="50%" text-anchor="middle">MOODY</textPath></text>
+<text font-family="Baloo Bhaijaan 2,Arial,sans-serif" font-weight="800" font-size="10.5" fill="#b62f26" letter-spacing="1.2"><textPath href="#lgb" startOffset="50%" text-anchor="middle">GOOD SWEET • GOOD MOOD</textPath></text>
+<g transform="translate(100 108) scale(.8) translate(-100 -112)"><g class="cup">
+ <path class="tuft" d="M101 74c-8-6 2-12-3-18 9 2 11 10 6 15" fill="#b62f26"/>
+ <path d="M70 92h60l-7 62a6 6 0 0 1-6 5H83a6 6 0 0 1-6-5z" fill="#fff3de" stroke="#b62f26" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M73 140h54l-1.4 12H74.4z" fill="#b62f26" opacity=".9"/>
+ <rect x="64" y="80" width="72" height="13" rx="6.5" fill="#b62f26"/><rect x="80" y="73" width="40" height="9" rx="4.5" fill="#8f2019"/>
+ <path d="M130 104c14 0 14 22 0 22" fill="none" stroke="#b62f26" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="80" cy="127" rx="5.5" ry="3.5" fill="#e59fc3"/><ellipse cx="120" cy="127" rx="5.5" ry="3.5" fill="#e59fc3"/>
+ <g class="mf mf-happy"><g class="eyes"><ellipse cx="89" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><ellipse cx="111" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><circle cx="90.3" cy="116.4" r="1.3" fill="#fff"/><circle cx="112.3" cy="116.4" r="1.3" fill="#fff"/></g><path d="M92 128q8 8 16 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/></g><g class="mf mf-wink"><ellipse cx="89" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><path d="M106 119q5-6 10 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/><path d="M91 126q9 11 18 0z" fill="#b62f26" stroke="#5a1610" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 131q4 3 8 0" fill="#e59fc3"/></g><g class="mf mf-love"><path d="M89 123c-6-4-8-7-8-9.5a3.6 3.6 0 0 1 8-1.5 3.6 3.6 0 0 1 8 1.5c0 2.5-2 5.5-8 9.5z" fill="#b62f26"/><path d="M111 123c-6-4-8-7-8-9.5a3.6 3.6 0 0 1 8-1.5 3.6 3.6 0 0 1 8 1.5c0 2.5-2 5.5-8 9.5z" fill="#b62f26"/><path d="M91 127q9 11 18 0z" fill="#b62f26" stroke="#5a1610" stroke-width="2.5" stroke-linejoin="round"/></g><g class="mf mf-sleep"><path d="M84 119q5 4 10 0M106 119q5 4 10 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/><ellipse cx="100" cy="130" rx="3" ry="3.6" fill="#5a1610"/><text x="124" y="96" font-size="13" font-weight="800" fill="#b62f26" font-family="Baloo Bhaijaan 2,sans-serif">z</text><text x="132" y="86" font-size="10" font-weight="800" fill="#b62f26" font-family="Baloo Bhaijaan 2,sans-serif">z</text></g>
+</g></g></svg><span class="bub" id="bub" aria-live="polite"></span></div>
   <h1 id="shopName"></h1>
   <p id="tagline" hidden></p>
   <p class="promo" id="promo" hidden></p>
@@ -233,7 +253,7 @@ function applySettings(){
   promo.hidden=!(SET.loyalty&&SET.gift);
   promo.textContent=`${CONFIG.orderIcon} كل ${SET.every} طلبات، طلبك ${ORD[SET.every+1]||"رقم "+(SET.every+1)} معه ${SET.gift} مجاناً`;
   closedMsg.hidden=SET.open; closedMsg.textContent=SET.closedMsg||"الطلبات مقفلة حالياً";
-  document.body.classList.toggle("is-closed",!SET.open);
+  document.body.classList.toggle("is-closed",!SET.open); logo.dataset.m=SET.open?"happy":"sleep";
   footTitle.textContent=CONFIG.footerTitle; footTitle.hidden=!CONFIG.footerTitle;
   footLine.textContent=CONFIG.footerLine; footLine.hidden=!CONFIG.footerLine;
   drawContact();
@@ -286,13 +306,14 @@ function renderMenu(){
 }
 function change(k,d){cart[k]=Math.max(0,(cart[k]||0)+d); if(!cart[k])delete cart[k]; renderQty();}
 {const L=document.getElementById("logo"),B=document.getElementById("bub");let bt;
- const say=(t,c)=>{B.textContent=t;B.classList.add("on");clearTimeout(bt);bt=setTimeout(()=>B.classList.remove("on"),2200);L.classList.remove("wig","hop");void L.offsetWidth;L.classList.add(c||"wig");};
+ let mt;const mood=m=>{L.dataset.m=m;clearTimeout(mt);if(m!=="happy"&&m!=="sleep")mt=setTimeout(()=>{L.dataset.m=SET.open?"happy":"sleep"},2400)};
+ const say=(t,c,m)=>{if(m)mood(m);B.textContent=t;B.classList.add("on");clearTimeout(bt);bt=setTimeout(()=>B.classList.remove("on"),2200);L.classList.remove("wig","hop");void L.offsetWidth;L.classList.add(c||"wig");};
  L.addEventListener("animationend",e=>{if(e.animationName==="lgWig"||e.animationName==="lgHop")L.classList.remove("wig","hop")});
  const P=["Good sweet, good mood","مزاجك اليوم كندر؟","القهوة جاهزة ☕","لا تنسى البوكسات!","هلا والله 👋"];let pi=0;
- L.onclick=()=>say(P[pi++%P.length]);
+ L.onclick=()=>say(P[pi%P.length],"wig",["wink","love"][pi++%2]);
  setTimeout(()=>say("هلا! وش مزاجك اليوم؟"),1300);
  const Y=["اختيار موفّق 😋","زين ذوقك!","مودك صار أحلى","يا سلام!"];let yi=0;
- const _c=change;change=function(k,d){_c(k,d);if(d>0)say(Y[yi++%Y.length],"hop")};}
+ const _c=change;change=function(k,d){_c(k,d);if(d>0)say(Y[yi++%Y.length],"hop","love")};}
 
 function renderQty(){
   document.querySelectorAll(".qty").forEach(el=>{const it=find(el.dataset.id); if(it.status===OUT){el.innerHTML="";return;} const q=cart[keyOf(it)]||0;
@@ -445,7 +466,7 @@ openCart.onclick=()=>{
         return fail(j.left?`باقي من ${esc(j.item)} ${j.left} بس. عدّل الكمية من المنيو وأرسل مرة ثانية.`:`للأسف ${esc(j.item||"أحد الأصناف")} خلص. شلناه من سلتك، راجع طلبك وأرسل مرة ثانية.`);
       }
       if(!j.ok) throw new Error(j.error||"failed");
-      openSheet(`<div class="done"><img class="logo" src="${document.querySelector('.logo').src}" alt=""><h3 id="sheetTitle">وصلنا طلبك</h3><div class="num">${j.no}</div>
+      openSheet(`<div class="done"><img class="logo" src="logo-love.svg" alt=""><h3 id="sheetTitle">وصلنا طلبك</h3><div class="num">${j.no}</div>
         ${sched?`<p class="loyal"><b>🗓 موعد الاستلام: ${fmtWhen(sched)}</b></p>`:""}
         <p>${esc(SET.doneMsg)}${kind==="طاولة"?" بنجيبه لطاولتك.":kind==="توصيل"?" بنتواصل معك وقت التوصيل.":""}</p>
         ${j.gift?`<p class="loyal"><b>🎁 معك ${esc(j.gift)} مجاناً</b></p>`:j.every?`<p class="loyal"><span>${CONFIG.orderIcon} صار عندك ${j.stamps} من ${j.every}${j.stamps>=j.every?`، طلبك الجاي معه ${esc(SET.gift)} مجاناً 🎉`:""}</span></p>`:""}
