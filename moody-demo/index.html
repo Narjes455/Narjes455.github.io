@@ -34,7 +34,27 @@ section + section{border-top:2px dashed color-mix(in srgb,var(--brand) 35%,trans
 section h2{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--brand);margin:0 0 6px;line-height:1.2}
 .item{display:flex;align-items:center;gap:12px;padding-block:10px}
 .item .txt{min-width:0;flex:1}
-.item .thumb{width:68px;height:68px;border-radius:16px;object-fit:cover;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.item .thumb{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--paper);box-shadow:0 4px 0 var(--brand-deep),0 6px 14px rgba(0,0,0,.18);transition:transform .25s}
+.item:hover .thumb{transform:rotate(-6deg) scale(1.05)}
+.lgw{position:relative;display:inline-block}
+#logo{cursor:pointer;transform-origin:50% 90%}
+.steam{position:absolute;left:50%;top:-26px;width:60px;margin-left:-30px;fill:none;stroke:var(--paper);stroke-width:3.5;stroke-linecap:round;opacity:.85}
+.steam path{stroke-dasharray:60;stroke-dashoffset:60}
+.bub{position:absolute;top:8px;inset-inline-start:calc(100% + 6px);background:var(--paper);color:var(--brand);font:800 .9rem var(--display);padding:8px 12px;border-radius:16px 16px 16px 4px;white-space:nowrap;box-shadow:0 4px 0 var(--brand-deep);opacity:0;transform:scale(.6) translateY(6px);transform-origin:0 100%;transition:.3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.bub.on{opacity:1;transform:none}
+@media(max-width:420px){.bub{top:auto;bottom:-14px;inset-inline-start:58%}}
+@media (prefers-reduced-motion:no-preference){
+ #logo{animation:lgIn .9s cubic-bezier(.3,1.6,.5,1) both,lgFloat 4.5s 1s ease-in-out infinite}
+ #logo.wig{animation:lgWig .7s ease both}
+ #logo.hop{animation:lgHop .55s cubic-bezier(.3,1.6,.5,1) both}
+ .steam path{animation:stm 2.8s 1s ease-in-out infinite}.steam path:nth-child(2){animation-delay:1.5s}.steam path:nth-child(3){animation-delay:2s}
+ @keyframes lgIn{from{transform:scale(0) rotate(-140deg)}}
+ @keyframes lgFloat{50%{transform:translateY(-6px) rotate(-3deg)}}
+ @keyframes lgWig{15%{transform:rotate(-14deg) scale(1.08)}35%{transform:rotate(11deg) scale(1.08)}55%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}}
+ @keyframes lgHop{40%{transform:translateY(-16px) scale(1.06,.94)}70%{transform:translateY(0) scale(.96,1.04)}}
+ @keyframes stm{0%{stroke-dashoffset:60;opacity:0}40%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0}}
+}
+
 .item.out{opacity:.55}
 .item.out .price{text-decoration:line-through}
 .tag{display:inline-block;font-style:normal;font:700 .75rem var(--body);background:var(--brand);color:var(--paper);border-radius:999px;padding:1px 10px;margin-top:2px}
@@ -161,7 +181,7 @@ footer b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1
 <body>
 <div class="demo-bar">🧪 نموذج تجريبي: جرّب تطلب، الطلب ما ينرسل لأي محل · <a href="admin.html">شوف لوحة الإدارة ←</a></div>
 <header><div class="wrap">
-  <img class="logo" id="logo" src="logo.png" alt="الشعار">
+  <div class="lgw"><svg class="steam" viewBox="0 0 60 40" aria-hidden="true"><path d="M18 38c-6-8 6-12 0-20s4-12 0-16"/><path d="M30 38c-6-8 6-12 0-20s4-12 0-16"/><path d="M42 38c-6-8 6-12 0-20s4-12 0-16"/></svg><img class="logo" id="logo" src="logo.png" alt="الشعار"><span class="bub" id="bub" aria-live="polite"></span></div>
   <h1 id="shopName"></h1>
   <p id="tagline" hidden></p>
   <p class="promo" id="promo" hidden></p>
@@ -198,7 +218,7 @@ function drawContact(){
   const c=[], ph=SET.contact||"";
   const local=ph.replace(/^966/,"0");
   if(ph) c.push(`<div class="ct ct-ph"><span class="ci">💬</span><div><small>للتواصل والاستفسار</small><b class="ltr">${esc(local)}</b></div>
-      <div class="cbtns"><a href="https://wa.me/${esc(ph)}" target="_blank" rel="noopener">واتساب</a><a href="tel:+${esc(ph)}">اتصال</a></div></div>`);
+      <div class="cbtns"><a href="https://wa.me/${esc(ph)}" target="_blank" rel="noopener">واتساب</a></div></div>`);
   if(SET.maps||SET.address) c.push(`<${SET.maps?`a href="${esc(SET.maps)}" target="_blank" rel="noopener"`:"div"} class="ct"><span class="ci">📍</span><div><small>موقعنا</small><b>${esc(SET.address||"افتح الموقع على قوقل ماب")}</b></div>${SET.maps?'<span class="go2">الخريطة ←</span>':""}</${SET.maps?"a":"div"}>`);
   if(SET.tiktok) c.push(`<a class="ct" href="https://www.tiktok.com/@${esc(SET.tiktok)}" target="_blank" rel="noopener"><span class="ci">🎵</span><div><small>تيك توك</small><b class="ltr">@${esc(SET.tiktok)}</b></div><span class="go2">تابعنا ←</span></a>`);
   if(SET.snapchat) c.push(`<a class="ct" href="${esc(SET.snapchat)}" target="_blank" rel="noopener"><span class="ci">👻</span><div><small>سناب شات</small><b>حسابنا على سناب</b></div><span class="go2">أضفنا ←</span></a>`);
@@ -265,6 +285,15 @@ function renderMenu(){
   renderQty();
 }
 function change(k,d){cart[k]=Math.max(0,(cart[k]||0)+d); if(!cart[k])delete cart[k]; renderQty();}
+{const L=document.getElementById("logo"),B=document.getElementById("bub");let bt;
+ const say=(t,c)=>{B.textContent=t;B.classList.add("on");clearTimeout(bt);bt=setTimeout(()=>B.classList.remove("on"),2200);L.classList.remove("wig","hop");void L.offsetWidth;L.classList.add(c||"wig");};
+ L.addEventListener("animationend",e=>{if(e.animationName==="lgWig"||e.animationName==="lgHop")L.classList.remove("wig","hop")});
+ const P=["Good sweet, good mood","مزاجك اليوم كندر؟","القهوة جاهزة ☕","لا تنسى البوكسات!","هلا والله 👋"];let pi=0;
+ L.onclick=()=>say(P[pi++%P.length]);
+ setTimeout(()=>say("هلا! وش مزاجك اليوم؟"),1300);
+ const Y=["اختيار موفّق 😋","زين ذوقك!","مودك صار أحلى","يا سلام!"];let yi=0;
+ const _c=change;change=function(k,d){_c(k,d);if(d>0)say(Y[yi++%Y.length],"hop")};}
+
 function renderQty(){
   document.querySelectorAll(".qty").forEach(el=>{const it=find(el.dataset.id); if(it.status===OUT){el.innerHTML="";return;} const q=cart[keyOf(it)]||0;
     el.innerHTML = q ? `<button type="button" data-d="-1" aria-label="إنقاص">−</button><output>${q}</output><button type="button" class="add" data-d="1" aria-label="زيادة">+</button>`
