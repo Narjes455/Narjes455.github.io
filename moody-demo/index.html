@@ -34,6 +34,7 @@ section + section{border-top:2px dashed color-mix(in srgb,var(--brand) 35%,trans
 section h2{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--brand);margin:0 0 6px;line-height:1.2}
 .item{display:flex;align-items:center;gap:12px;padding-block:10px}
 .item .txt{min-width:0;flex:1}
+.item .thumb{width:68px;height:68px;border-radius:16px;object-fit:cover;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .item.out{opacity:.55}
 .item.out .price{text-decoration:line-through}
 .tag{display:inline-block;font-style:normal;font:700 .75rem var(--body);background:var(--brand);color:var(--paper);border-radius:999px;padding:1px 10px;margin-top:2px}
@@ -246,7 +247,7 @@ function renderMenu(){
   if(!MENU.length){tabs.innerHTML=""; menu.innerHTML=`<p class="empty">${menuLoaded?"المنيو فاضي حالياً.":"جاري تحميل المنيو…"}</p>`; renderQty(); return;}
   tabs.innerHTML = MENU.map((c,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${esc(c.cat)}</button>`).join("");
   menu.innerHTML = MENU.map((c,i)=>`<section id="sec${i}"><h2>${esc(c.cat)}</h2>${
-    c.items.map(it=>`<div class="item${it.status===OUT?" out":""}"><div class="txt"><b>${esc(it.name)}</b>${it.desc?`<span>${esc(it.desc)}</span>`:""}${
+    c.items.map(it=>`<div class="item${it.status===OUT?" out":""}">${it.img?`<img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">`:""}<div class="txt"><b>${esc(it.name)}</b>${it.desc?`<span>${esc(it.desc)}</span>`:""}${
       it.pre&&it.status!==OUT?`<em class="tag pre">🗓 طلب مسبق ${preTxt(it.pre)}</em>`:""}${
       it.status===LOW?`<em class="tag low">${it.left?"باقي "+it.left:"ينتهي قريباً"}</em>`:it.status===OUT?`<em class="tag">نفد</em>`:""}${
       it.opts&&it.status!==OUT?`<div class="opts" data-id="${esc(it.id)}">${it.opts.map((o,j)=>`<button type="button" data-o="${esc(o)}" class="${(choice[it.id]||it.opts[0])===o?'on':''}">${esc(o)}</button>`).join("")}</div>`:""
