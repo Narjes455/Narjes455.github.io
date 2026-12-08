@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزر الألغاز الرياضية</title>
+<meta name="claude:search" content="لعبة تدريب تفاعلية على مسائل مسابقات الرياضيات لطلاب الصف السادس والأول متوسط. يبحر اللاعب بقارب بين خمس جزر، كل جزيرة موضوع: الأعداد والأنماط، العد، الهندسة، المسائل اللفظية، والمنطق. لكل سؤال مؤقت وتلميح وشرح للحل ونقاط ونجوم، مع اختبار تجريبي مختلط.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرح وتشجيعي لطفل، واضح وبدون فوضى
+   IDEA: خريطة بحرية لرحلة بين جزر، كل جزيرة كنز من المسائل
+   PICTURE: بحر بموجات وخمس جزر وقارب يتنقّل بينها
+   COLOUR and TYPE: أزرق البحر العميق، رمل ذهبي، مرجاني للتمييز؛ Baloo Bhaijaan 2 للعناوين وTajawal للنص
+   LAYOUT: الخريطة أولاً تحت عنوان صغير، ثم لوحة السؤال بعمود واحد هادئ */
+:root{color-scheme:light dark;--bg:light-dark(#e9f6fb,#06202d);--sea:light-dark(#2f8fb5,#0d4f6b);--deep:light-dark(#0b4f6c,#9fd8ee);--sand:#f4d58d;--coral:#ff6f59;--ink:light-dark(#0b2a38,#e8f4f8);--card:light-dark(#ffffff,#0c3346);--mute:light-dark(#4b6876,#9db8c4);--ok:#1f9d63;--bad:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,.isl:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:980px;margin:auto;padding:16px max(4vw,14px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.top h1{font-size:clamp(28px,6vw,42px);color:var(--deep)}
+.top p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.08);white-space:nowrap}
+.pill b{color:var(--coral)}
+.name{display:flex;gap:8px;align-items:center;margin:4px 0 12px;flex-wrap:wrap}
+.name input{font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--sea);background:var(--card);color:var(--ink);min-height:44px;width:200px}
+</style>
+<header class="top">
+  <div>
+    <h1>جزر الألغاز الرياضية</h1>
+    <p>تدريب على مسائل مسابقات الرياضيات، مستوى السادس والأول متوسط</p>
+  </div>
+  <div class="stats">
+    <span class="pill">⭐ النجوم: <b id="stStars">0</b></span>
+    <span class="pill">النقاط: <b id="stPts">0</b></span>
+    <span class="pill">باقي على الاختبار: <b id="stDays">–</b></span>
+  </div>
+</header>
+<label class="name">اسم البطل:
+  <input id="nm" maxlength="20" placeholder="اكتب اسمك">
+</label>
+
+<style>
+.map{position:relative;border-radius:24px;overflow:hidden;background:var(--sea);box-shadow:0 10px 30px rgba(11,79,108,.25)}
+.map svg{display:block;width:100%;height:auto}
+.isl{cursor:pointer}
+.isl:hover .land{filter:brightness(1.08)}
+.wave{animation:drift 6s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-30px)}}
+#boat{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+.modes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:10px 18px;min-height:44px;font-weight:700;background:var(--deep);color:var(--bg)}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sea)}
+.btn.hot{background:var(--coral);color:#fff}
+.hint-line{color:var(--mute);font-size:14px;margin:8px 0 0}
+</style>
+<section aria-label="خريطة الجزر">
+  <div class="map"><svg id="mapSvg" viewBox="0 0 900 420" role="group" aria-label="اختر جزيرة"></svg></div>
+  <div class="modes">
+    <button class="btn hot" id="mock">اختبار تجريبي مختلط (10 أسئلة)</button>
+    <button class="btn alt" id="reset">ابدأ من جديد</button>
+  </div>
+  <p class="hint-line">اضغط على أي جزيرة لتبدأ. كل جزيرة فيها 7 مسائل، ولكل مسألة دقيقتان.</p>
+</section>
+
+<style>
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,30px);margin-top:18px;box-shadow:0 6px 0 rgba(11,79,108,.12)}
+.panel[hidden]{display:none}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mute);font-weight:700}
+.timer{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.timer.low{color:var(--bad)}
+.bar{height:8px;background:var(--bg);border-radius:9px;margin:10px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sand);width:0;transition:width .4s}
+.q{font-size:clamp(20px,3.6vw,26px);font-weight:700;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:2px solid var(--sea);background:transparent;color:var(--ink);border-radius:16px;padding:14px;min-height:56px;font-size:20px;font-weight:700;transition:transform .15s}
+.opt:hover:not(:disabled){transform:translateY(-2px);background:var(--bg)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.box{border-radius:16px;padding:12px 16px;margin-top:14px}
+.box.hint{background:color-mix(in srgb,var(--sand) 35%,transparent)}
+.box.exp{background:color-mix(in srgb,var(--sea) 18%,transparent)}
+.box b{display:block;margin-bottom:2px}
+.end{text-align:center}
+.end h2{font-size:clamp(28px,5vw,40px);color:var(--deep)}
+.big{font-size:56px;letter-spacing:6px;margin:10px 0}
+@media(max-width:600px){.opts{grid-template-columns:1fr 1fr}.opt{font-size:18px}}
+</style>
+<section class="panel" id="play" hidden aria-live="polite"></section>
+
+<style>
+.tips{margin-top:22px;color:var(--mute);font-size:15px}
+.tips summary{cursor:pointer;font-weight:700;color:var(--ink)}
+</style>
+<details class="tips">
+  <summary>نصائح للمدرّب</summary>
+  <p>خلّي الطالب يحاول بنفسه قبل التلميح. بعد كل جزيرة، ارجعوا للأسئلة الخاطئة واطلبوا منه يشرح الحل بصوت عالٍ. في الأسبوعين الأخيرين استخدموا الاختبار التجريبي بوقت مضبوط.</p>
+</details>
+
+</div>
+
+<script>
+{
+const ISL=[
+ {id:'num',name:'جزيرة الأعداد',sub:'أنماط وقسمة',x:150,y:300,c:'#f4d58d'},
+ {id:'cnt',name:'جزيرة العدّ',sub:'كم طريقة؟',x:330,y:140,c:'#ffd3a8'},
+ {id:'geo',name:'جزيرة الهندسة',sub:'أشكال ومساحات',x:500,y:300,c:'#f4d58d'},
+ {id:'wrd',name:'جزيرة القصص',sub:'مسائل لفظية',x:650,y:130,c:'#ffd3a8'},
+ {id:'lgc',name:'جزيرة المنطق',sub:'ألغاز وتفكير',x:790,y:300,c:'#f4d58d'}
+];
+const Q={
+num:[
+ ['ما رقم الآحاد في العدد 3 مرفوعًا للقوة 2026؟',['1','3','7','9'],3,'اكتب آحاد 3، 9، 27، 81... هل تتكرر؟','آحاد قوى 3 تتكرر كل 4: (3، 9، 7، 1). باقي قسمة 2026 على 4 هو 2، فالرقم الثاني في الدورة: 9.'],
+ ['ما العدد التالي: 2، 6، 12، 20، 30، ...؟',['36','40','42','44'],2,'انظر للفرق بين كل عددين متتاليين.','الفروق: 4، 6، 8، 10، فالفرق التالي 12، و 30 + 12 = 42.'],
+ ['ما أصغر عدد يقبل القسمة على 2 و3 و4 و5 و6 بدون باقٍ؟',['30','60','90','120'],1,'هذا هو المضاعف المشترك الأصغر.','30 لا تقبل القسمة على 4. أصغر عدد يقبل القسمة على الجميع هو 60.'],
+ ['كم عددًا من 1 إلى 100 يقبل القسمة على 3 أو على 5؟',['45','47','48','53'],1,'احسب مضاعفات 3، ومضاعفات 5، ثم انتبه للمكرر.','مضاعفات 3: 33، مضاعفات 5: 20، والمكرر (مضاعفات 15): 6. إذن 33 + 20 − 6 = 47.'],
+ ['ما أصغر عدد إذا قسمناه على 3 يبقى 2، وعلى 4 يبقى 3، وعلى 5 يبقى 4؟',['29','49','59','119'],2,'ماذا لو أضفنا 1 للعدد؟','العدد + 1 يقبل القسمة على 3 و4 و5، وأصغرها 60، فالعدد 59.'],
+ ['ما مجموع الأعداد من 1 إلى 50؟',['1250','1275','1300','2550'],1,'اجمع 1 + 50، ثم 2 + 49... كم زوجًا؟','كل زوج مجموعه 51، وعندنا 25 زوجًا: 51 × 25 = 1275.'],
+ ['ما باقي قسمة 2026 على 9؟',['0','1','2','8'],1,'باقي القسمة على 9 يساوي باقي مجموع الأرقام.','مجموع الأرقام 2 + 0 + 2 + 6 = 10، وباقي 10 على 9 هو 1.']
+],
+cnt:[
+ ['في حفلة 8 أشخاص، صافح كل شخص كل شخص آخر مرة واحدة. كم مصافحة؟',['28','32','56','64'],0,'كل شخص يصافح 7، لكن المصافحة تُحسب لشخصين.','8 × 7 = 56، ثم نقسم على 2: 28 مصافحة.'],
+ ['كم طريقة لترتيب حروف كلمة «قلم» (حروفها مختلفة)؟',['3','6','8','9'],1,'كم خيارًا للحرف الأول؟ ثم للثاني؟','3 × 2 × 1 = 6 ترتيبات.'],
+ ['كم عددًا من خانتين مجموع رقميه 9؟',['8','9','10','11'],1,'اكتبها بالترتيب ولا تنسَ العدد الذي آحاده صفر.','18، 27، 36، 45، 54، 63، 72، 81، 90: تسعة أعداد.'],
+ ['عندك 3 قمصان و4 بناطيل. كم طقمًا مختلفًا تقدر تلبس؟',['7','12','9','16'],1,'كل قميص يمكن أن يُلبس مع كل بنطال.','3 × 4 = 12 طقمًا.'],
+ ['كم مرة نكتب الرقم 7 عند كتابة الأعداد من 1 إلى 100؟',['11','19','20','21'],2,'عُدّ الآحاد وحدها، ثم العشرات وحدها.','في الآحاد: 7، 17، ...، 97 (10 مرات). في العشرات: 70 إلى 79 (10 مرات). المجموع 20.'],
+ ['كتاب استُخدم 33 رقمًا لترقيم صفحاته بدءًا من 1. كم عدد صفحاته؟',['17','21','24','33'],1,'الصفحات من 1 إلى 9 تستهلك 9 أرقام فقط.','بقي 33 − 9 = 24 رقمًا، وكل صفحة بعد 9 تأخذ رقمين: 12 صفحة. المجموع 9 + 12 = 21.'],
+ ['فريق من 5 لاعبين. كم طريقة لاختيار قائد ونائب له؟',['9','10','20','25'],2,'اختر القائد أولاً، ثم النائب من الباقين.','5 خيارات للقائد × 4 للنائب = 20.']
+],
+geo:[
+ ['مستطيل محيطه 30 سم وطوله ضعف عرضه. ما مساحته؟',['50','45','60','72'],0,'الطول + العرض = نصف المحيط.','الطول + العرض = 15، والعرض 5 والطول 10، فالمساحة 50 سم².'],
+ ['مثلث فيه زاويتان 50° و60°. كم الزاوية الثالثة؟',['60°','70°','80°','90°'],1,'مجموع زوايا المثلث 180°.','180 − 50 − 60 = 70°.'],
+ ['مربع مساحته 49 سم². كم محيطه؟',['14','28','49','196'],1,'أوجد طول الضلع أولاً.','الضلع 7 لأن 7 × 7 = 49، والمحيط 4 × 7 = 28 سم.'],
+ ['كم قطرًا في الشكل السداسي؟',['6','9','12','15'],1,'من كل رأس تخرج أقطار لكل الرؤوس غير المجاورة.','من كل رأس 3 أقطار: 6 × 3 = 18، وكل قطر انحسب مرتين: 9.'],
+ ['مكعب ضلعه 3 سم دُهن من الخارج ثم قُطّع إلى مكعبات ضلعها 1 سم. كم مكعبًا لم يُدهن أي وجه منه؟',['0','1','8','27'],1,'المكعبات غير المدهونة في الداخل تمامًا.','27 مكعبًا صغيرًا، والوحيد الذي لا يلمس السطح هو المكعب الذي في المركز: 1.'],
+ ['كم مجموع الزوايا الداخلية للشكل الخماسي؟',['360°','450°','540°','720°'],2,'قسّم الخماسي إلى مثلثات من رأس واحد.','الخماسي ينقسم إلى 3 مثلثات: 3 × 180 = 540°.'],
+ ['إذا ضاعفنا طول ضلع مربع، فمساحته تصبح:',['ضعفها','3 أضعافها','4 أضعافها','نفسها'],2,'جرّب مربعًا ضلعه 1 ثم ضلعه 2.','المساحة 1 × 1 = 1 تصبح 2 × 2 = 4، يعني 4 أضعاف.']
+],
+wrd:[
+ ['أحمد عمره 3 أضعاف عمر أخته، وبعد 6 سنوات يصبح ضعف عمرها. كم عمر أحمد الآن؟',['12','15','18','24'],2,'جرّب الخيارات واحدًا واحدًا.','الأخت 6 وأحمد 18. بعد 6 سنوات: 12 و 24، و24 ضعف 12.'],
+ ['سيارة سرعتها 60 كم في الساعة. كم كيلومترًا تقطع في ساعتين ونصف؟',['120','130','150','160'],2,'نصف ساعة = نصف المسافة في ساعة.','60 × 2 = 120، ونصف ساعة 30، المجموع 150 كم.'],
+ ['اشترت سارة 3 أقلام ودفترين بـ 19 ريالًا. القلم بـ 3 ريالات. كم سعر الدفتر؟',['4','5','6','7'],1,'احسب ثمن الأقلام أولاً.','الأقلام 3 × 3 = 9، يبقى 19 − 9 = 10 للدفترين، فالدفتر 5 ريالات.'],
+ ['نسبة الأولاد إلى البنات في صف 3 : 2، وعدد الطلاب 25. كم بنتًا؟',['5','10','15','12'],1,'النسبة 3 : 2 تعني 5 أجزاء.','25 ÷ 5 = 5 لكل جزء، والبنات جزآن: 10.'],
+ ['سعر حقيبة 150 ريالًا وعليها خصم 20%. كم سعرها بعد الخصم؟',['110','120','130','135'],1,'10% من 150 تساوي 15.','20% = 30 ريالًا، و150 − 30 = 120.'],
+ ['في مزرعة دجاج وخراف: عدد الرؤوس 10 وعدد الأرجل 28. كم خروفًا؟',['3','4','5','6'],1,'تخيّل أن الكل دجاج: كم رجلًا تكون؟','لو كلها دجاج: 20 رجلًا. الزيادة 8، وكل خروف يزيد رجلين: 4 خراف.'],
+ ['3 عمال يبنون جدارًا في 6 أيام. كم يومًا يحتاج 6 عمال بنفس السرعة؟',['2','3','9','12'],1,'عمال أكثر يعني وقتًا أقل.','العمال تضاعفوا، فالوقت يصير النصف: 3 أيام.']
+],
+lgc:[
+ ['إذا كان اليوم الثلاثاء، فما اليوم بعد 100 يوم؟',['الأربعاء','الخميس','الجمعة','السبت'],1,'الأيام تتكرر كل 7.','باقي 100 على 7 هو 2، ويومان بعد الثلاثاء: الخميس.'],
+ ['في كيس 5 كرات حمراء و5 زرقاء. كم كرة على الأقل تسحب مغمض العينين لتضمن كرتين بنفس اللون؟',['2','3','5','6'],1,'فكّر في أسوأ حظ ممكن.','أول كرتين قد تكونان مختلفتين، والثالثة لا بد أن تطابق إحداهما: 3.'],
+ ['علي أطول من سعد، وسعد أطول من خالد. من الأقصر؟',['علي','سعد','خالد','لا نعرف'],2,'رتّبهم من الأطول للأقصر.','علي > سعد > خالد، فالأقصر خالد.'],
+ ['ما العدد الموجب الذي إذا ضربناه في نفسه ثم أضفنا 5 أصبح 54؟',['6','7','8','9'],1,'اطرح 5 أولاً.','54 − 5 = 49، و7 × 7 = 49.'],
+ ['أنا عدد من خانتين، رقم عشراتي ضعف رقم آحادي، ومجموع رقميّ 9. من أنا؟',['36','63','42','81'],1,'الآحاد + ضعفها = 9.','الآحاد 3 والعشرات 6: العدد 63.'],
+ ['الساعة الآن 3:00 تمامًا. كم درجة الزاوية بين العقربين؟',['45°','60°','90°','120°'],2,'الدائرة 360° مقسومة على 12 ساعة.','كل ساعة 30°، وبين 12 و3 ثلاث ساعات: 90°.'],
+ ['5 آلات تصنع 5 قطع في 5 دقائق. كم دقيقة تحتاج 100 آلة لصنع 100 قطعة؟',['1','5','20','100'],1,'كم تحتاج الآلة الواحدة لصنع قطعة واحدة؟','كل آلة تصنع قطعة في 5 دقائق، فـ100 آلة تصنع 100 قطعة في 5 دقائق أيضًا.']
+]};
+const KEY='math-islands-v1';
+let S={pts:0,best:{},name:''};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=$('nm');nm.value=S.name||'';
+nm.addEventListener('input',()=>{S.name=nm.value.trim();save()});
+const starsOf=c=>c>=6?3:c>=4?2:c>=2?1:0;
+let cur=0;
+
+function drawMap(){
+  const waves=Array.from({length:7},(_,i)=>`<path class="wave" d="M${-40+(i%2)*60} ${40+i*58} q30 -12 60 0 t60 0 t60 0" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-linecap="round" transform="translate(${(i*137)%700} 0)"/>`).join('');
+  const route=`<path d="M${ISL.map(i=>i.x+' '+(i.y-6)).join(' L')}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+  const isl=ISL.map((s,k)=>{
+    const st=S.best[s.id]||0;
+    const stars=[0,1,2].map(j=>`<text x="${s.x-26+j*26}" y="${s.y+66}" font-size="22" text-anchor="middle" fill="${j<starsOf(st)?'#ffd23f':'rgba(255,255,255,.35)'}">★</text>`).join('');
+    return `<g class="isl" tabindex="0" role="button" data-k="${k}" aria-label="${s.name}، ${s.sub}">
+      <ellipse cx="${s.x}" cy="${s.y+22}" rx="86" ry="22" fill="rgba(0,40,60,.28)"/>
+      <ellipse cx="${s.x}" cy="${s.y+8}" rx="80" ry="30" fill="#e8f7ff" opacity=".55"/>
+      <path class="land" d="M${s.x-72} ${s.y+8} q20 -46 72 -48 q54 2 72 48 q-72 22 -144 0z" fill="${s.c}"/>
+      <path d="M${s.x-40} ${s.y-8} q40 -20 80 0" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
+      <path d="M${s.x+10} ${s.y-30} q-4 -30 4 -52" stroke="#8a5a2b" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M${s.x+14} ${s.y-82} q-34 -4 -46 16 M${s.x+14} ${s.y-82} q34 -6 44 16 M${s.x+14} ${s.y-82} q-14 -24 -36 -24 M${s.x+14} ${s.y-82} q16 -24 38 -20" stroke="#2f9e5b" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <text x="${s.x}" y="${s.y+44}" text-anchor="middle" font-family="Baloo Bhaijaan 2, Tajawal" font-weight="800" font-size="22" fill="#fff" stroke="#0b4f6c" stroke-width="4" paint-order="stroke">${s.name}</text>
+      ${stars}</g>`}).join('');
+  const b=ISL[cur];
+  const boat=`<g id="boat" transform="translate(${b.x-80} ${b.y-40})"><path d="M-26 0 h52 l-10 16 h-32z" fill="#ff6f59"/><path d="M0 -2 v-38 l24 30z" fill="#fff"/><path d="M-2 -2 v-30 l-18 26z" fill="#ffe6a0"/></g>`;
+  $('mapSvg').innerHTML=`<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa7cf"/><stop offset="1" stop-color="#0b4f6c"/></linearGradient></defs><rect width="900" height="420" fill="url(#sg)"/>${waves}${route}${isl}${boat}`;
+}
+function refresh(){
+  const tot=Object.values(S.best).reduce((a,c)=>a+starsOf(c),0);
+  $('stStars').textContent=tot+' / 15';$('stPts').textContent=S.pts;drawMap();
+}
+
+let G=null,tick=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(kind,k){
+  let list,title;
+  if(kind==='mock'){list=shuffle(Object.values(Q).flat()).slice(0,10);title='الاختبار التجريبي'}
+  else{cur=k;list=shuffle(Q[ISL[k].id]);title=ISL[k].name;drawMap()}
+  G={kind,k,title,list,i:0,right:0,pts:0,hint:false,done:false,wrong:[]};
+  $('play').hidden=false;ask();
+  $('play').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function ask(){
+  clearInterval(tick);
+  const q=G.list[G.i];G.hint=false;G.done=false;G.t=120;
+  const order=shuffle([0,1,2,3]);
+  $('play').innerHTML=`<div class="qhead"><span>${esc(G.title)} · سؤال ${G.i+1} من ${G.list.length}</span><span class="timer" id="tm">2:00</span></div>
+  <div class="bar"><i style="width:${G.i/G.list.length*100}%"></i></div>
+  <p class="q">${esc(q[0])}</p>
+  <div class="opts">${order.map(o=>`<button class="opt" data-o="${o}">${esc(q[1][o])}</button>`).join('')}</div>
+  <div class="tools"><button class="btn alt" id="hb">تلميح (−3 نقاط)</button></div><div id="fb"></div>`;
+  $('play').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.o)));
+  $('hb').addEventListener('click',()=>{if(G.hint||G.done)return;G.hint=true;$('hb').disabled=true;$('fb').insertAdjacentHTML('afterbegin',`<div class="box hint"><b>تلميح</b>${esc(q[3])}</div>`)});
+  tick=setInterval(()=>{G.t--;const m=Math.floor(G.t/60),s=G.t%60;const el=$('tm');if(!el)return;el.textContent=m+':'+String(s).padStart(2,'0');el.classList.toggle('low',G.t<=20);if(G.t<=0)answer(-1)},1000);
+}
+function answer(o){
+  if(G.done)return;G.done=true;clearInterval(tick);
+  const q=G.list[G.i],ok=o===q[2];
+  $('play').querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===q[2])b.classList.add('ok');else if(v===o)b.classList.add('no')});
+  let gain=0;
+  if(ok){G.right++;gain=10+Math.floor(G.t/20)-(G.hint?3:0);G.pts+=gain}else G.wrong.push(q);
+  const head=ok?`أحسنت! +${gain} نقطة`:(o===-1?'انتهى الوقت!':'ليست هذه، لكن لا بأس');
+  $('hb').remove();
+  $('fb').insertAdjacentHTML('beforeend',`<div class="box exp"><b>${head}</b>${esc(q[4])}</div><div class="tools"><button class="btn" id="nx">${G.i+1<G.list.length?'السؤال التالي ←':'شاهد النتيجة'}</button></div>`);
+  $('nx').addEventListener('click',()=>{G.i++;G.i<G.list.length?ask():finish()});$('nx').focus();
+}
+function finish(){
+  S.pts+=G.pts;
+  if(G.kind==='isl'){const id=ISL[G.k].id;S.best[id]=Math.max(S.best[id]||0,G.right)}
+  save();
+  const n=G.list.length,st=G.kind==='isl'?starsOf(G.right):(G.right>=8?3:G.right>=6?2:G.right>=4?1:0);
+  const who=S.name?esc(S.name):'يا بطل';
+  const msg=st===3?`ممتاز ${who}! أنت جاهز للمسابقة`:st===2?`عمل رائع ${who}، قربت كثير`:st===1?`بداية حلوة ${who}، راجع الأخطاء وجرّب مرة ثانية`:`لا تستسلم ${who}، كل بطل بدأ من هنا`;
+  $('play').innerHTML=`<div class="end"><h2>${esc(G.title)}</h2><div class="big" aria-label="${st} نجوم">${'★'.repeat(st)}<span style="opacity:.25">${'★'.repeat(3-st)}</span></div>
+  <p class="q">${G.right} من ${n} إجابات صحيحة · +${G.pts} نقطة</p><p>${msg}</p>
+  ${G.wrong.length?`<div class="box exp" style="text-align:start"><b>راجع هذه المسائل:</b>${G.wrong.map(w=>`<p style="margin:6px 0">• ${esc(w[0])}<br><span style="color:var(--mute)">${esc(w[4])}</span></p>`).join('')}</div>`:''}
+  <div class="tools" style="justify-content:center"><button class="btn hot" id="again">أعد المحاولة</button><button class="btn alt" id="back">الرجوع للخريطة</button></div></div>`;
+  $('again').addEventListener('click',()=>G.kind==='mock'?start('mock'):start('isl',G.k));
+  $('back').addEventListener('click',()=>{$('play').hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
+  refresh();
+}
+$('mapSvg').addEventListener('click',e=>{const g=e.target.closest('.isl');if(g)start('isl',+g.dataset.k)});
+$('mapSvg').addEventListener('keydown',e=>{const g=e.target.closest('.isl');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();start('isl',+g.dataset.k)}});
+$('mock').addEventListener('click',()=>start('mock'));
+const rs=$('reset');
+rs.addEventListener('click',()=>{if(rs.dataset.c){S={pts:0,best:{},name:S.name};save();cur=0;rs.textContent='ابدأ من جديد';delete rs.dataset.c;$('play').hidden=true;refresh()}else{rs.dataset.c=1;rs.textContent='متأكد؟ اضغط مرة ثانية'}});
+{const n=new Date(),t=new Date(2027,0,22),d=Math.ceil((t-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);$('stDays').textContent=d>0?d+' يوم':d===0?'اليوم!':'انتهى';}
+refresh();
+}
+</script>
+</body>
+</html>
