@@ -1,0 +1,14 @@
+/* 🎨 هوية العميل: الألوان والخطوط. تستخدمها صفحة الزبون وصفحة الإدارة */
+:root{
+  --brand:#4a2b12;        /* لون الخلفية الأساسي والعناوين */
+  --brand-deep:#2e1a0a;   /* درجة أغمق منه للظلال */
+  --card:#d6c8bd;         /* لون بطاقة المنيو والأزرار */
+  --card-soft:#e6dbd2;    /* درجة أفتح من البطاقة */
+  --paper:#f6efe9;        /* لون لوحة الطلب */
+  --ink:#3d230f;          /* لون النص */
+  --muted:#7a6150;        /* لون النص الثانوي */
+  --display:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",system-ui,sans-serif;  /* خط العناوين */
+  --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; /* خط النص */
+  --wave:1;               /* 1 = حواف متموجة للمنيو، 0 = حواف عادية */
+  --ok:#2f7d5b; color-scheme:light;
+}
