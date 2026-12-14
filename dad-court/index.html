@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محكمة الضاد</title>
+<meta name="claude:search" content="لعبة صفية لليوم العالمي للغة العربية بعنوان محكمة الضاد. تظهر على الشاشة جملة متهمة بخطأ لغوي شائع، والفرق تصوّت بريئة أو مذنبة خلال وقت محدد، ثم يدق القاضي المطرقة ويُعلن الحكم مع التصحيح والسبب. طابع قاعة محكمة بخشب وورق قديم، وتشبه مسابقات الفرق على البروجكتر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Lalezar&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wood:#4a2414;--wood2:#7a3d1f;--paper:#f7eed9;--ink:#2a1a10;--gold:#e8b84a;--ok:#1f8f5a;--bad:#c62f2f;--d:'Lalezar','Tajawal',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.55 'Tajawal',sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:46px;padding:8px 22px;font-weight:800}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
+.view{position:fixed;inset:0;display:none;overflow:auto;background:radial-gradient(120% 80% at 50% 0%,#8a4a26,var(--wood) 70%)}
+.view.on{display:block}
+.btn{background:var(--gold);color:#2a1a00;box-shadow:0 5px 0 #a87a1c}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a87a1c}
+.ghost{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.4)}
+.bar{position:fixed;top:12px;inset-inline-start:12px;z-index:50;display:flex;gap:8px}
+.bar button{min-height:40px;padding:6px 14px;font-size:14px;background:rgba(0,0,0,.35);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:76px 20px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="bFull" type="button">ملء الشاشة</button>
+  <button id="bSnd" type="button">الصوت: يعمل</button>
+  <button id="bHome" type="button">الرئيسية</button>
+</div>
+
+<!-- ============ INTRO ============ -->
+<style>
+.hero{min-height:100%;display:grid;place-items:center;text-align:center;color:#fff;padding:80px 20px 60px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(60px,12vw,140px);color:var(--gold);text-shadow:0 6px 0 rgba(0,0,0,.3)}
+.hero p{font-size:clamp(18px,2.6vw,28px);margin:6px 0 28px}
+.scales{width:min(300px,60vw);margin:0 auto 6px;animation:sway 4s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes sway{50%{transform:rotate(4deg)}0%,100%{transform:rotate(-4deg)}}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 16px;font-weight:700;margin-bottom:10px}
+.letters{position:absolute;inset:0;pointer-events:none}
+.letters span{position:absolute;font-family:'Amiri',serif;font-size:42px;color:rgba(232,184,74,.13)}
+</style>
+<section class="view on" id="intro">
+  <div class="hero">
+    <div class="letters" id="lets"></div>
+    <div style="position:relative">
+      <svg class="scales" viewBox="0 0 300 220" aria-hidden="true"><g stroke="#e8b84a" stroke-width="6" fill="none" stroke-linecap="round"><path d="M150 20V200M90 200h120M40 50h220"/><path d="M60 50L30 130M60 50l30 80M240 50l-30 80M240 50l30 80"/></g><g fill="#e8b84a"><circle cx="150" cy="20" r="12"/><path d="M20 130h80a40 22 0 0 1-80 0zM200 130h80a40 22 0 0 1-80 0z"/></g></svg>
+      <span class="tag">اليوم العالمي للغة العربية</span>
+      <h1>محكمة الضاد</h1>
+      <p>كلمات وجمل متّهمة… وأنتم هيئة المحلّفين</p>
+      <button class="btn" id="start" type="button" style="font-size:22px;padding:12px 40px">افتتاح الجلسة</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<style>
+#setup .wrap{color:#fff}
+#setup h2{font-size:clamp(38px,6vw,64px);text-align:center;color:var(--gold)}
+.lead{text-align:center;font-size:19px;opacity:.92;margin:6px 0 24px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-bottom:24px}
+.how div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;font-weight:700;display:flex;gap:12px;align-items:center}
+.how b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2a1a00;display:grid;place-items:center;font-size:20px}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:20px;margin-bottom:16px}
+.card h3{font-size:28px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row button{background:#eadbb8;color:var(--ink)}
+.row button.on{background:var(--wood);color:#fff}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+.names label{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #e3d3ad;border-radius:14px;padding:6px 10px}
+.names span{width:16px;height:16px;border-radius:50%;flex:none}
+.names input{border:0;font:inherit;font-size:17px;font-weight:700;width:100%;padding:8px 0;background:transparent;color:var(--ink)}
+.names input:focus{outline:none}
+.go{text-align:center;margin-top:8px}
+.go button{font-size:22px;padding:12px 40px}
+</style>
+<section class="view" id="setup">
+  <div class="wrap">
+    <h2>إجراءات المحكمة</h2>
+    <p class="lead">في كل قضية جملة متّهمة بخطأ لغوي… هل هي بريئة أم مذنبة؟</p>
+    <div class="how">
+      <div><b>١</b>تُعرض الجملة المتّهمة على الشاشة</div>
+      <div><b>٢</b>كل فريق يتشاور ويختار: بريئة أو مذنبة</div>
+      <div><b>٣</b>القاضي يدق المطرقة ويعلن الحكم مع التصحيح</div>
+      <div><b>٤</b>كل حكم صحيح = نقطة للفريق</div>
+    </div>
+    <div class="card">
+      <h3>هيئة المحلّفين</h3>
+      <div class="row" id="tcnt"></div>
+      <div class="names" id="tnames"></div>
+    </div>
+    <div class="card">
+      <h3>مدة المداولة</h3>
+      <div class="row" id="tsec"></div>
+    </div>
+    <div class="go"><button class="btn" id="open" type="button">ابدأ القضية الأولى</button></div>
+  </div>
+</section>
+
+<!-- ============ CASE ============ -->
+<style>
+#case{color:#fff}
+.cw{max-width:1000px;margin:0 auto;padding:66px 18px 30px;display:flex;flex-direction:column;align-items:center}
+.ctop{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{background:rgba(0,0,0,.3);border-radius:999px;padding:6px 16px;font-weight:800}
+.timer{position:relative;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-family:var(--d);font-size:30px;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.15) 0)}
+.timer::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--wood)}
+.timer span{position:relative}
+.dock{position:relative;width:100%;margin-top:14px;background:var(--paper);color:var(--ink);border-radius:24px;padding:26px 20px 22px;text-align:center;box-shadow:0 14px 0 #2e160b}
+.dock .lab{font-weight:800;color:var(--wood2);font-size:18px}
+.acc{font-family:'Amiri',serif;font-size:clamp(40px,7.5vw,84px);line-height:1.5;margin:4px 0;color:var(--ink)}
+.acc mark{background:none;color:var(--bad);text-decoration:underline wavy rgba(198,47,47,.5) 3px;text-underline-offset:12px}
+.hint{color:#7a5a40;font-weight:700}
+.votes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;width:100%;margin-top:18px}
+.vt{border-radius:18px;padding:10px;color:#fff}
+.vt h4{margin:0 0 8px;font-size:19px;display:flex;justify-content:space-between}
+.vt h4 b{background:rgba(255,255,255,.9);color:var(--ink);border-radius:999px;padding:0 12px}
+.vb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vb button{background:rgba(255,255,255,.92);color:var(--ink);min-height:52px;font-size:18px;border:3px solid transparent}
+.vb button.sel.i{background:var(--ok);color:#fff;border-color:#fff}
+.vb button.sel.g{background:var(--bad);color:#fff;border-color:#fff}
+.vt.ok{outline:4px solid #7dffb5}.vt.no{opacity:.6}
+.judge{margin-top:18px;font-size:22px;padding:12px 34px}
+.verdict{display:none;margin-top:16px;border-top:3px dashed #d9c79d;padding-top:16px}
+.verdict.on{display:block}
+.vstamp{display:inline-block;font-family:var(--d);font-size:clamp(34px,5vw,54px);border:6px double currentColor;border-radius:16px;padding:2px 26px;transform:rotate(-6deg);animation:slam .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{from{transform:rotate(-6deg) scale(2.6);opacity:0}}
+.fix{font-family:'Amiri',serif;font-size:clamp(32px,5vw,56px);color:var(--ok);margin:8px 0}
+.why{background:var(--wood);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:19px;max-width:700px;margin:6px auto 14px}
+.gavel{position:fixed;top:30%;left:50%;width:220px;margin-left:-110px;z-index:30;pointer-events:none;display:none;transform-origin:85% 85%}
+.gavel.on{display:block;animation:bang .7s ease-in forwards}
+@keyframes bang{0%{transform:rotate(-50deg);opacity:0}40%{opacity:1;transform:rotate(-50deg)}70%{transform:rotate(12deg)}85%{transform:rotate(0)}100%{opacity:0}}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:29}
+.flash.on{animation:fl .5s .45s}
+@keyframes fl{20%{opacity:.5}}
+</style>
+<section class="view" id="case">
+  <div class="cw">
+    <div class="ctop">
+      <span class="pill" id="cno"></span>
+      <div class="timer" id="tm" style="--p:100"><span id="tmv"></span></div>
+      <span class="pill" id="cleft"></span>
+    </div>
+    <div class="dock">
+      <div class="lab">المتّهمة</div>
+      <div class="acc" id="acc"></div>
+      <div class="hint" id="hint"></div>
+      <div class="verdict" id="ver">
+        <div class="vstamp" id="vst"></div>
+        <div class="fix" id="vfix"></div>
+        <div class="why" id="vwhy"></div>
+        <button class="btn" id="nextc" type="button">القضية التالية</button>
+      </div>
+    </div>
+    <div class="votes" id="votes"></div>
+    <button class="btn judge" id="judge" type="button">النطق بالحكم</button>
+  </div>
+  <svg class="gavel" id="gavel" viewBox="0 0 220 220" aria-hidden="true"><g transform="rotate(-35 110 110)"><rect x="40" y="60" width="120" height="56" rx="12" fill="#8a4a26" stroke="#e8b84a" stroke-width="6"/><rect x="92" y="112" width="16" height="104" rx="6" fill="#5c2e15"/></g></svg>
+  <div class="flash" id="flash"></div>
+</section>
+
+<!-- ============ END ============ -->
+<style>
+.ew{max-width:1000px;margin:0 auto;padding:80px 20px 50px;text-align:center;color:#fff}
+.ew h2{font-size:clamp(46px,8vw,100px);color:var(--gold)}
+.ew .msg{font-family:var(--d);font-size:clamp(26px,4vw,42px);margin:10px 0 22px}
+.rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:26px}
+.rk{background:var(--paper);color:var(--ink);border-radius:20px;padding:16px;text-align:start;border-top:12px solid}
+.rk.first{outline:5px solid var(--gold)}
+.rk small{font-weight:800;color:var(--wood2)}
+.rk h3{font-size:30px}
+.rk b{font-size:38px;font-family:var(--d);font-weight:400}
+.conf{position:fixed;top:-20px;width:12px;height:18px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<section class="view" id="end">
+  <div class="ew">
+    <h2>رُفعت الجلسة</h2>
+    <div class="msg" id="emsg"></div>
+    <div class="rank" id="erank"></div>
+    <button class="btn" id="again" type="button">جلسة جديدة</button>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* g=مذنبة (فيها خطأ)  i=بريئة (صحيحة) */
+const CASES=[
+ {s:'<mark>إنشاء</mark> الله نلتقي غدًا',v:'g',f:'إن شاء الله نلتقي غدًا',w:'«إنشاء» تعني البناء والتأليف، أما المقصود فهو «إنْ» الشرطية + «شاء الله».'},
+ {s:'<mark>سوف لن</mark> أتأخر عن الحصة',v:'g',f:'لن أتأخر عن الحصة',w:'«سوف» تدل على المستقبل المثبت، و«لن» تنفي المستقبل وحدها، فلا تجتمعان.'},
+ {s:'رجعتُ إلى البيت بعد المدرسة',v:'i',f:'رجعتُ إلى البيت بعد المدرسة',w:'بريئة! «رجع» فعل عربي فصيح ورد في القرآن الكريم، وليس من العامية.'},
+ {s:'<mark>إنتهى</mark> الدرس',v:'g',f:'انتهى الدرس',w:'همزة «انتهى» همزة وصل لأنه فعل ماضٍ خماسي، فلا تُكتب عليها همزة.'},
+ {s:'<mark>ذهبوا</mark> الطلابُ إلى الرحلة',v:'g',f:'ذهبَ الطلابُ إلى الرحلة',w:'إذا تقدّم الفعل على فاعله الظاهر يبقى مفردًا: ذهبَ الطلاب، والطلاب ذهبوا.'},
+ {s:'ركبنا السيارة إلى المطار',v:'i',f:'ركبنا السيارة إلى المطار',w:'بريئة! «السيارة» كلمة عربية فصيحة وردت في سورة يوسف بمعنى القافلة السائرة.'},
+ {s:'<mark>جائت</mark> المعلمة مبكرًا',v:'g',f:'جاءت المعلمة مبكرًا',w:'الهمزة المفتوحة بعد ألف ساكنة تُكتب على السطر: جاءت، قراءة، سماءَه.'},
+ {s:'<mark>هاذا</mark> كتابي الجديد',v:'g',f:'هذا كتابي الجديد',w:'في «هذا» ألف نسمعها ولا نكتبها، ومثلها: هذه، ذلك، لكن، الله.'},
+ {s:'طلع الفجر فصلّينا',v:'i',f:'طلع الفجر فصلّينا',w:'بريئة! «طلع» فصيحة، وفي القرآن: «سلامٌ هي حتى مطلعِ الفجر».'},
+ {s:'<mark>لاكن</mark> الجو كان جميلًا',v:'g',f:'لكنّ الجو كان جميلًا',w:'«لكن» تُنطق بألف بعد اللام ولا تُكتب، مثل «هذا».'},
+ {s:'<mark>لا زال</mark> المطر ينزل',v:'g',f:'ما زال المطر ينزل',w:'للاستمرار نقول «ما زال»، أما «لا زال» فتأتي غالبًا للدعاء مثل: لا زلتَ بخير.'},
+ {s:'حكى لنا جدي قصة جميلة',v:'i',f:'حكى لنا جدي قصة جميلة',w:'بريئة! «حكى» فعل فصيح بمعنى روى ونقل الحديث، ومنه «الحكاية».'},
+ {s:'هل <mark>كتبتوا</mark> الواجب؟',v:'g',f:'هل كتبتُم الواجب؟',w:'ضمير جماعة المخاطبين في الماضي هو «تُم»: كتبتُم، قرأتُم، فهمتُم.'},
+ {s:'هل نسيتَ <mark>شيئ</mark>ًا؟',v:'g',f:'هل نسيتَ شيئًا؟',w:'الهمزة في آخر «شيء» تأتي بعد ياء ساكنة فتُكتب على السطر: شيء، شيئًا.'}
+];
+const TC=['#2f6fb0','#b0412f','#2f8f5a','#7a4fb0'];
+let S={n:2,sec:20,names:['الفريق الأول','الفريق الثاني','الفريق الثالث','الفريق الرابع'],teams:[],ci:0,order:[],votes:[],judged:false,snd:true};
+
+/* sound */
+let ac;
+function tone(f,d,t='sine',w=0,v=.2){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+w+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+w);o.stop(ac.currentTime+w+d)}catch(e){}}
+const bang=()=>{tone(70,.3,'square',.45,.35);tone(110,.25,'triangle',.45,.3);tone(70,.3,'square',.75,.3)};
+const tick=()=>tone(1200,.04,'square',0,.06);
+const fan=()=>{tone(523,.2,'triangle');tone(659,.2,'triangle',.15);tone(784,.4,'triangle',.3)};
+
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('#'+id).scrollTop=0}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+$('#lets').innerHTML='ض ع غ ق ص ط ظ ح خ ج'.split(' ').map((l,i)=>`<span style="top:${(i*29)%85+5}%;right:${(i*41)%90+3}%">${l}</span>`).join('');
+
+/* setup */
+function renderSetup(){
+ $('#tcnt').innerHTML='<strong>عدد الفرق:</strong>'+[2,3,4].map(n=>`<button type="button" data-n="${n}" class="${S.n==n?'on':''}">${['','','فريقان','٣ فرق','٤ فرق'][n]}</button>`).join('');
+ $('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<label><span style="background:${TC[i]}"></span><input id="tn${i}" value="${esc(n)}" aria-label="اسم الفريق ${i+1}"></label>`).join('');
+ $('#tsec').innerHTML=[10,20,30,0].map(s=>`<button type="button" data-s="${s}" class="${S.sec==s?'on':''}">${s?s+' ثانية':'بدون مؤقت'}</button>`).join('');
+}
+function saveNames(){for(let i=0;i<S.n;i++){const v=$('#tn'+i);if(v)S.names[i]=v.value.trim()||('الفريق '+(i+1))}}
+$('#tcnt').onclick=e=>{const b=e.target.closest('[data-n]');if(b){saveNames();S.n=+b.dataset.n;renderSetup()}};
+$('#tsec').onclick=e=>{const b=e.target.closest('[data-s]');if(b){saveNames();S.sec=+b.dataset.s;renderSetup()}};
+renderSetup();
+$('#start').onclick=()=>{fan();show('setup')};
+$('#open').onclick=()=>{saveNames();S.teams=S.names.slice(0,S.n).map((name,i)=>({name,col:TC[i],pts:0}));S.order=CASES.map((_,i)=>i).sort(()=>Math.random()-.5);S.ci=0;renderCase();show('case')};
+
+/* case */
+let tt=null,left=0;
+function renderCase(){
+ const c=CASES[S.order[S.ci]];S.votes=S.teams.map(()=>null);S.judged=false;
+ $('#cno').textContent=`القضية رقم ${S.ci+1}`;$('#cleft').textContent=`من ${CASES.length} قضية`;
+ $('#acc').innerHTML=c.s;$('#hint').textContent='هل هذه الجملة صحيحة لغويًا؟';
+ $('#ver').classList.remove('on');$('#judge').style.display='';
+ renderVotes();
+ clearInterval(tt);
+ if(S.sec){left=S.sec;$('#tm').style.display='';upd();tt=setInterval(()=>{left--;upd();if(left<=5&&left>0)tick();if(left<=0){clearInterval(tt);tone(300,.5,'sawtooth',0,.15)}},1000)}else $('#tm').style.display='none';
+}
+function upd(){$('#tmv').textContent=Math.max(left,0);$('#tm').style.setProperty('--p',Math.max(left,0)/S.sec*100)}
+function renderVotes(){
+ const c=CASES[S.order[S.ci]];
+ $('#votes').innerHTML=S.teams.map((t,i)=>{const v=S.votes[i],r=S.judged?(v===c.v?'ok':'no'):'';
+  return `<div class="vt ${r}" style="background:${t.col}"><h4>${esc(t.name)}<b>${t.pts}</b></h4><div class="vb"><button type="button" data-t="${i}" data-v="i" class="i ${v==='i'?'sel':''}" ${S.judged?'disabled':''}>بريئة ✅</button><button type="button" data-t="${i}" data-v="g" class="g ${v==='g'?'sel':''}" ${S.judged?'disabled':''}>مذنبة ❌</button></div></div>`}).join('');
+}
+$('#votes').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||S.judged)return;S.votes[+b.dataset.t]=b.dataset.v;tone(700,.08,'triangle');renderVotes()};
+$('#judge').onclick=()=>{
+ if(S.judged)return;S.judged=true;clearInterval(tt);
+ const c=CASES[S.order[S.ci]];
+ S.teams.forEach((t,i)=>{if(S.votes[i]===c.v)t.pts++});
+ const g=$('#gavel');g.classList.remove('on');void g.offsetWidth;g.classList.add('on');
+ const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');bang();
+ setTimeout(()=>{
+  $('#judge').style.display='none';
+  $('#vst').textContent=c.v==='g'?'مذنبة':'بريئة';$('#vst').style.color=c.v==='g'?'var(--bad)':'var(--ok)';
+  $('#vfix').textContent=c.v==='g'?'التصحيح: '+c.f:'✓ '+c.f;
+  $('#vwhy').textContent=c.w;$('#hint').textContent='';
+  $('#nextc').textContent=S.ci===CASES.length-1?'رفع الجلسة':'القضية التالية';
+  $('#ver').classList.add('on');renderVotes();setTimeout(fan,200);
+ },700);
+};
+$('#nextc').onclick=()=>{if(S.ci<CASES.length-1){S.ci++;renderCase()}else finish()};
+
+/* end */
+function finish(){
+ clearInterval(tt);
+ const r=[...S.teams].sort((a,b)=>b.pts-a.pts),top=r[0].pts,w=r.filter(t=>t.pts===top);
+ $('#emsg').textContent=w.length>1?'تعادل! لقب «حُماة الضاد» يذهب إلى: '+w.map(t=>t.name).join(' و '):'لقب «حُماة الضاد» من نصيب: '+w[0].name;
+ const pl=['الأول','الثاني','الثالث','الرابع'];
+ $('#erank').innerHTML=r.map((t,i)=>`<div class="rk ${t.pts===top?'first':''}" style="border-color:${t.col}"><small>المركز ${pl[i]}</small><h3>${esc(t.name)}</h3><b>${t.pts}</b> حكمًا صحيحًا</div>`).join('');
+ show('end');bang();setTimeout(fan,500);
+ const cols=['#e8b84a','#fff','#2f8f5a','#c62f2f','#2f6fb0'];
+ for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf';d.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%5]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;$('#end').appendChild(d);setTimeout(()=>d.remove(),7000)}
+}
+$('#again').onclick=()=>show('setup');
+
+/* bar */
+$('#bHome').onclick=()=>{clearInterval(tt);show('intro')};
+$('#bSnd').onclick=()=>{S.snd=!S.snd;$('#bSnd').textContent='الصوت: '+(S.snd?'يعمل':'متوقف')};
+$('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+}
+</script>
+</body>
+</html>

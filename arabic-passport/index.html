@@ -50,7 +50,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
 .cloud::before{content:"";position:absolute;width:50%;height:200%;background:#fff;border-radius:50%;top:-80%;right:20%}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
 .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 16px;font-weight:700;margin-bottom:14px}
-.floatw{position:absolute;font-weight:800;opacity:.22;font-size:22px;animation:bob 6s ease-in-out infinite}
+.floatw{pointer-events:none;position:absolute;font-weight:800;opacity:.22;font-size:22px;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-14px)}}
 </style>
 <section class="view on" id="intro">
@@ -114,10 +114,20 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
   </div>
 </section>
 
+<!-- ============ TOAST (captain) ============ -->
+<style>
+.toast{position:fixed;top:64px;left:50%;transform:translate(-50%,-160%);z-index:60;background:#fff;color:var(--ink);border-radius:18px;padding:10px 18px 10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .5s cubic-bezier(.2,1.4,.4,1);width:min(620px,92vw)}
+.toast.on{transform:translate(-50%,0)}
+.toast .ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+.toast small{display:block;color:var(--coral);font-weight:800;font-size:13px}
+.toast b{font-size:clamp(16px,2vw,20px)}
+</style>
+<div class="toast" id="toast" role="status"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="2.2" stroke-linecap="round"><path d="M3 10v4h3l5 4V6L6 10z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></div><div><small>إعلان من قائد الرحلة</small><b id="toastT"></b></div></div>
+
 <!-- ============ TEAMS ============ -->
 <style>
 #teams{background:linear-gradient(135deg,#0f6b5c,#0d3f6b);color:#fff}
-.wrap{max-width:1100px;margin:0 auto;padding:76px 20px 40px}
+.wrap{max-width:1180px;margin:0 auto;padding:76px 20px 40px}
 .wrap>h2{font-size:clamp(38px,6vw,64px);text-align:center}
 .lead{text-align:center;font-size:19px;opacity:.9;margin:6px 0 26px}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-bottom:26px}
@@ -135,66 +145,135 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
 .names input:focus{outline:none}
 .go{text-align:center;margin-top:20px}
 .go button{font-size:22px;padding:12px 40px}
+/* passport cover (shared) */
+.pcov{position:relative;width:150px;aspect-ratio:5/7;border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,var(--pc,#0f5a46),color-mix(in srgb,var(--pc,#0f5a46) 70%,#000));box-shadow:inset -8px 0 0 rgba(0,0,0,.18),0 10px 22px rgba(0,0,0,.3);color:#f3d27a;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 8px;text-align:center;font-weight:800;font-size:12px;line-height:1.2}
+.pcov .em{width:60%;aspect-ratio:1;border:3px solid #f3d27a;border-radius:50%;display:grid;place-items:center;font-family:'Amiri','Lalezar',serif;font-size:44px;line-height:1}
+.pcov .nm{font-family:var(--d);font-weight:400;font-size:17px;color:#fff}
+.covers{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:20px}
 </style>
 <section class="view" id="teams">
   <div class="wrap">
-    <h2>طريقة السفر</h2>
-    <p class="lead">كل بوابة دولة، وفي كل دولة ٤ أسئلة عن كلمات سافرت من العربية</p>
+    <h2>إصدار جوازات السفر</h2>
+    <p class="lead">كل فريق يحصل على جواز سفر الكلمات… وكل إجابة صحيحة ختم جديد</p>
     <div class="how">
-      <div><b>١</b>اختاروا بوابة دولة من بوابات المغادرة</div>
-      <div><b>٢</b>الفريق صاحب الدور يجاوب على السؤال</div>
+      <div><b>١</b>اختاروا رحلة من شاشة المغادرة</div>
+      <div><b>٢</b>استلموا بطاقة الصعود وحلّقوا إلى الدولة</div>
       <div><b>٣</b>إجابة صحيحة = ختم على جواز الفريق</div>
       <div><b>٤</b>خطأ؟ البوابة تُغلق وينتقل السؤال للفريق التالي</div>
     </div>
     <div class="tset">
-      <h3>جوازات الفرق</h3>
-      <div class="cnt" id="tcnt"><strong>عدد الفرق:</strong></div>
+      <h3>المسافرون</h3>
+      <div class="cnt" id="tcnt"></div>
       <div class="names" id="tnames"></div>
+      <div class="covers" id="tcovers"></div>
     </div>
-    <div class="go"><button class="btn" id="toGates" type="button">إلى بوابات المغادرة</button></div>
+    <div class="go"><button class="btn" id="toGates" type="button">إلى صالة المغادرة</button></div>
   </div>
 </section>
 
-<!-- ============ GATES ============ -->
+<!-- ============ DEPARTURES BOARD ============ -->
 <style>
-#gates{background:linear-gradient(#0b2a6b,#183f8f);color:#fff}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin:22px 0}
-.gate{position:relative;text-align:start;border-radius:18px;padding:0;overflow:hidden;background:var(--paper);color:var(--ink);display:flex;min-height:118px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
-.gate .gl{width:92px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--d);font-size:20px;line-height:1.1;text-align:center;padding:8px}
-.gate .gl em{font-style:normal;font-size:34px;display:block}
-.gate .gr{padding:14px 16px;flex:1}
-.gate h3{font-size:30px}
-.gate small{font-weight:700;color:#5d6577;font-size:15px}
-.gate .st{margin-top:6px;font-weight:800;font-size:14px;color:var(--ok)}
-.gate.done{opacity:.72}
-.gate.done::after{content:"تم الختم";position:absolute;top:14px;inset-inline-end:10px;transform:rotate(-14deg);border:3px solid var(--ok);color:var(--ok);border-radius:10px;padding:2px 10px;font-weight:800}
-.pps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
-.pp{background:#123a2e;border-radius:16px;padding:12px;color:#fff;border:2px solid rgba(255,255,255,.15)}
-.pp.turn{outline:4px solid var(--sun)}
-.pp h4{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between;gap:8px}
-.pp h4 b{background:var(--sun);color:#2a1a00;border-radius:999px;padding:0 12px}
-.stamps{display:flex;flex-wrap:wrap;gap:5px;min-height:34px}
-.stp{width:34px;height:34px;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-size:11px;font-weight:800;transform:rotate(-12deg);background:rgba(255,255,255,.9)}
-.gfoot{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+#gates{background:#0b1730;color:#fff}
+.fids{background:#111;border-radius:18px;padding:16px;border:6px solid #2b2f36;box-shadow:0 20px 40px rgba(0,0,0,.5),inset 0 0 0 2px #000}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 6px 12px}
+.fh h2{font-size:clamp(30px,4.5vw,52px);color:var(--sun);display:flex;align-items:center;gap:12px}
+.fh h2 span{font-family:'Tajawal';font-weight:800;font-size:.38em;letter-spacing:3px;color:#cfd6e4;direction:ltr}
+.clock{font-family:ui-monospace,monospace;font-size:clamp(26px,3.5vw,40px);color:var(--sun);direction:ltr;background:#000;border-radius:10px;padding:2px 14px}
+.frow{display:grid;grid-template-columns:1fr 2.4fr 1fr 1fr 1.6fr;gap:6px;align-items:center}
+.fcol{color:#8f9bb3;font-weight:800;font-size:14px;padding:0 6px 6px}
+.fl{width:100%;text-align:start;background:none;border-radius:10px;padding:4px;min-height:0;font-weight:700}
+.fl:hover .cell,.fl:focus-visible .cell{background:#232a36}
+.cell{background:#1b1f27;border-radius:6px;padding:8px 10px;font-size:clamp(16px,2.2vw,26px);color:#fff3c4;position:relative;overflow:hidden;animation:flip .5s both;transform-origin:50% 50%;white-space:nowrap;text-overflow:ellipsis}
+.cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#000}
+.cell.lt{direction:ltr;text-align:center;font-family:ui-monospace,monospace;color:var(--sun)}
+@keyframes flip{0%{transform:rotateX(90deg);filter:brightness(2)}60%{transform:rotateX(-20deg)}100%{transform:none}}
+.s-ok{color:#5cff9d!important}.s-go{color:#ffd23c!important;animation:flip .5s both,blink 1s 1s infinite}.s-done{color:#8f9bb3!important}
+@keyframes blink{50%{opacity:.35}}
+.ticker{margin-top:12px;background:var(--coral);color:#fff;border-radius:10px;overflow:hidden;white-space:nowrap;font-weight:800;font-size:18px;padding:8px 0;display:flex;gap:10px;align-items:center}
+.ticker b{flex:none;background:#fff;color:var(--coral);border-radius:8px;padding:0 10px;margin-inline-start:8px;position:relative;z-index:1}
+.ticker{position:relative}.ticker span{display:inline-block;animation:tick 22s -7s linear infinite}
+@keyframes tick{from{transform:translateX(-100vw)}to{transform:translateX(100%)}}
+.lounge{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:26px 0 10px}
+.lounge button{background:none;padding:0;border-radius:14px;position:relative}
+.lounge .cnt2{position:absolute;top:-10px;inset-inline-start:-10px;background:var(--sun);color:#2a1a00;border-radius:999px;min-width:38px;height:38px;display:grid;place-items:center;font-size:18px;z-index:2;box-shadow:0 3px 0 #c7920f}
+.lounge .turn .pcov{outline:4px solid var(--sun);outline-offset:4px}
+.lnote{text-align:center;color:#aeb8cc;font-weight:700}
+.gfoot{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+@media(max-width:640px){.cell{font-size:14px;padding:8px 6px}.frow{grid-template-columns:1.2fr 2fr 1.5fr}.frow>:nth-child(3),.frow>:nth-child(4){display:none}}
 </style>
 <section class="view" id="gates">
   <div class="wrap">
-    <h2>بوابات المغادرة</h2>
-    <p class="lead">اختاروا وجهتكم القادمة</p>
-    <div class="board" id="board"></div>
-    <div class="pps" id="pps"></div>
+    <div class="fids">
+      <div class="fh"><h2>المغادرة <span>DEPARTURES</span></h2><div class="clock" id="clock"></div></div>
+      <div class="frow"><div class="fcol">الرحلة</div><div class="fcol">الوجهة</div><div class="fcol">البوابة</div><div class="fcol">الوقت</div><div class="fcol">الحالة</div></div>
+      <div id="board"></div>
+      <div class="ticker"><b>نداء أخير</b><span id="ticker"></span></div>
+    </div>
+    <div class="lounge" id="pps"></div>
+    <p class="lnote">اضغطوا على أي جواز لتفتحوه وتشوفوا أختامه</p>
     <div class="gfoot"><button class="ghost" id="endTrip" type="button">إنهاء الرحلة وإعلان الفائز</button></div>
   </div>
+</section>
+
+<!-- ============ BOARDING PASS ============ -->
+<style>
+#board-v{background:linear-gradient(#0d2f73,#1d5fd1);color:#fff}
+.bpw{min-height:100%;display:grid;place-items:center;padding:80px 16px 40px}
+.ticket{display:flex;width:min(900px,100%);background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35);animation:tkin .8s cubic-bezier(.2,1.2,.4,1)}
+@keyframes tkin{from{transform:translateY(80px) rotate(-4deg);opacity:0}}
+.tk-main{flex:1;padding:22px 26px}
+.tk-head{display:flex;justify-content:space-between;align-items:center;margin:-22px -26px 18px;padding:14px 26px;color:#fff}
+.tk-head h3{font-size:28px}
+.tk-route{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.tk-route div b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.1}
+.tk-route small,.tk-grid small{color:#6b6f7b;font-weight:700;font-size:13px}
+.tk-route .pl{flex:1;border-top:3px dashed #d4c3a2;position:relative;height:0}
+.tk-route .pl svg{position:absolute;top:-17px;left:50%;margin-left:-20px}
+.tk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.tk-grid b{display:block;font-size:22px;font-weight:800}
+.tk-pax{margin-top:14px;font-weight:800}
+.tk-pax span{display:inline-block;border-radius:999px;color:#fff;padding:2px 12px;margin:3px 0 0 6px;font-size:15px}
+.tk-stub{width:190px;flex:none;border-inline-start:3px dashed #d4c3a2;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative}
+.tk-stub::before,.tk-stub::after{content:"";position:absolute;inset-inline-start:-16px;width:30px;height:30px;border-radius:50%;background:#1a4fb3}
+.tk-stub::before{top:-15px}.tk-stub::after{bottom:-15px}
+.bars{display:flex;gap:2px;height:70px;width:100%;justify-content:center}
+.bars i{background:var(--ink);display:block}
+@media(max-width:640px){.ticket{flex-direction:column}.tk-stub{width:auto;border-inline-start:0;border-top:3px dashed #d4c3a2}.tk-stub::before,.tk-stub::after{display:none}.tk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.board-btn{margin-top:22px;text-align:center}
+.board-btn button{font-size:22px;padding:12px 40px}
+</style>
+<section class="view" id="board-v"><div class="bpw"><div style="width:100%;display:grid;justify-items:center">
+  <div class="ticket" id="ticket"></div>
+  <div class="board-btn"><button class="btn" id="boardGo" type="button">اصعدوا إلى الطائرة</button></div>
+</div></div></section>
+
+<!-- ============ FLIGHT ============ -->
+<style>
+#flight{background:linear-gradient(#5aa7ff,#bfe3ff);overflow:hidden}
+.fwin{position:absolute;inset:0;display:grid;place-items:center}
+.porthole{height:min(60vh,520px);max-width:80vw;aspect-ratio:3/4;margin-bottom:12vh;border-radius:46%/38%;border:24px solid #e9e4d8;box-shadow:0 0 0 10px #cfc8b8,0 30px 60px rgba(0,0,0,.25),inset 0 0 40px rgba(0,0,0,.25);overflow:hidden;position:relative;background:linear-gradient(var(--fs1,#7cc4ff),var(--fs2,#e6f6ff))}
+.porthole .cl{position:absolute;background:#fff;border-radius:50px;height:28px;opacity:.95;animation:pass 1.6s linear infinite}
+.porthole .cl::before{content:"";position:absolute;width:55%;height:180%;background:#fff;border-radius:50%;top:-70%;left:20%}
+@keyframes pass{from{transform:translateX(-160%)}to{transform:translateX(560%)}}
+.porthole .lm{position:absolute;bottom:0;left:0;right:0;transform:translateY(100%);transition:transform 1.8s 1.4s ease-out;display:flex;justify-content:center}
+.porthole .lm svg{width:70%;height:auto}
+#flight.landed .lm{transform:none}
+.fcap{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-family:var(--d);font-size:clamp(28px,4.5vw,50px);color:var(--deep)}
+.wing{position:absolute;bottom:-20px;inset-inline-start:-40px;width:min(380px,50vw);opacity:.9}
+</style>
+<section class="view" id="flight">
+  <div class="fwin"><div class="porthole" id="porth"></div></div>
+  <div class="fcap" id="fcap"></div>
 </section>
 
 <!-- ============ QUESTION ============ -->
 <style>
 #quiz{color:var(--ink);transition:background .6s}
 .qwrap{min-height:100%;position:relative;overflow:hidden;padding:70px 20px 40px;display:flex;flex-direction:column;align-items:center}
-.qtop{width:min(900px,100%);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qtop{width:min(900px,100%);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
 .pill{background:#fff;border-radius:999px;padding:6px 16px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.1)}
 .turnp{background:var(--deep);color:#fff}
-.qcard{position:relative;z-index:2;width:min(760px,100%);margin-top:20px;background:rgba(255,255,255,.93);border-radius:26px;padding:24px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.15)}
+.qcard{position:relative;z-index:2;width:min(760px,100%);margin-top:20px;background:rgba(255,255,255,.94);border-radius:26px;padding:24px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.15)}
 .qcard .ask{font-weight:800;font-size:clamp(19px,2.4vw,26px)}
 .word{display:inline-block;margin:14px 0 6px;padding:10px 36px;border-radius:20px;background:#fff;border:4px solid var(--sun);font-family:var(--d);font-size:clamp(46px,8vw,92px);line-height:1.2;color:var(--coral)}
 .word.ltr{direction:ltr}
@@ -213,9 +292,6 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
 .pair .f{direction:ltr;color:var(--coral)}
 .pair .a{color:var(--deep)}
 .fact{background:var(--deep);color:#fff;border-radius:16px;padding:12px 16px;font-weight:700;font-size:18px;margin:10px auto 14px;max-width:600px}
-.seal{position:absolute;top:14px;inset-inline-start:14px;width:110px;height:110px;border-radius:50%;border:4px double var(--ok);color:var(--ok);display:grid;place-items:center;text-align:center;font-weight:800;font-size:16px;line-height:1.2;transform:rotate(-16deg) scale(2.4);opacity:0;background:rgba(255,255,255,.85)}
-.seal.on{animation:stamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
-@keyframes stamp{to{transform:rotate(-16deg) scale(1);opacity:1}}
 .closed{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:linear-gradient(#3a0f2e,#6b1838);color:#fff;text-align:center;padding:20px}
 .closed.on{display:grid}
 .closed h2{font-size:clamp(40px,7vw,80px)}
@@ -233,7 +309,6 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
       <span class="pill" id="qn"></span>
     </div>
     <div class="qcard">
-      <div class="seal" id="seal"></div>
       <div class="ask" id="qask"></div>
       <div class="word" id="qword"></div>
       <div class="wl" id="qwl"></div>
@@ -257,35 +332,81 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
   </div>
 </section>
 
+<!-- ============ PASSPORT OVERLAY ============ -->
+<style>
+.pov{position:fixed;inset:0;z-index:45;display:none;place-items:center;background:rgba(8,16,36,.82);padding:60px 12px 20px;overflow:auto}
+.pov.on{display:grid}
+.book{perspective:1800px;width:min(860px,100%)}
+.spread{display:flex;background:#f6efdf;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.5);position:relative;min-height:min(440px,70vh);background-image:repeating-linear-gradient(45deg,rgba(29,95,209,.04) 0 2px,transparent 2px 12px)}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(0,0,0,.12)}
+.page{flex:1;padding:22px 22px 18px;position:relative}
+.page h4{margin:0 0 12px;font-family:var(--d);font-weight:400;font-size:24px;color:var(--deep);display:flex;justify-content:space-between}
+.page h4 small{font-family:'Tajawal';font-size:13px;color:#8a8f9c;font-weight:800;letter-spacing:1px;direction:ltr}
+.bio{display:flex;gap:14px}
+.photo{width:110px;flex:none;aspect-ratio:3/4;border-radius:8px;display:grid;place-items:center;color:#fff;font-family:var(--d);font-size:54px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.4)}
+.fields{display:grid;gap:6px;font-size:15px}
+.fields small{display:block;color:#8a8f9c;font-weight:800;font-size:11px}
+.fields b{font-size:17px}
+.mrz{margin-top:16px;font-family:ui-monospace,monospace;direction:ltr;font-size:clamp(10px,1.4vw,14px);letter-spacing:2px;color:#3a3f4b;background:rgba(255,255,255,.6);padding:8px;border-radius:6px;overflow-wrap:anywhere;line-height:1.5}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center;justify-items:center}
+.stmp{width:min(100%,104px);aspect-ratio:1;display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.15;border:3px solid currentColor;padding:6px;background:rgba(255,255,255,.35);mix-blend-mode:multiply}
+.stmp b{display:block;font-family:var(--d);font-weight:400;font-size:20px}
+.stmp i{font-style:normal;font-size:10px;opacity:.85;display:block}
+.sh-c{border-radius:50%;border-style:double;border-width:5px}
+.sh-r{border-radius:10px;aspect-ratio:4/3}
+.sh-o{border-radius:50%/36%;aspect-ratio:4/3}
+.sh-t{border-radius:30% 8% 30% 8%}
+.sh-d{border-radius:50%;border-style:dashed}
+.sh-s{border-radius:18px;border-width:4px}
+.stmp.new{animation:slam .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes slam{from{transform:scale(3) rotate(var(--r,0deg));opacity:0}to{transform:rotate(var(--r,0deg))}}
+.empty{width:min(100%,104px);aspect-ratio:1;border:2px dashed rgba(0,0,0,.1);border-radius:50%}
+.cover3d{position:absolute;inset:0 0 0 50%;transform-origin:left center;transform-style:preserve-3d;animation:openc 1s .2s cubic-bezier(.4,.1,.3,1) both;z-index:3}
+.cover3d .pcov{width:100%;height:100%;aspect-ratio:auto;border-radius:6px 14px 14px 6px;font-size:16px;backface-visibility:hidden}
+.cover3d .pcov .em{font-size:90px;width:46%}
+.cover3d .pcov .nm{font-size:28px}
+@keyframes openc{to{transform:rotateY(-180deg)}}
+.pov-act{text-align:center;margin-top:18px}
+@media(max-width:640px){.spread{flex-direction:column}.spread::after,.cover3d{display:none}}
+</style>
+<div class="pov" id="pov"><div class="book"><div id="book"></div><div class="pov-act"><button class="btn" id="povClose" type="button">إغلاق الجواز</button></div></div></div>
+
 <!-- ============ COUNTRY DONE ============ -->
 <style>
 #cdone{color:#fff;text-align:center;transition:background .6s}
 .cd{min-height:100%;display:grid;place-items:center;padding:80px 20px}
-.bigseal{width:min(260px,60vw);aspect-ratio:1;border-radius:50%;border:8px double #fff;margin:0 auto 20px;display:grid;place-items:center;font-family:var(--d);font-size:clamp(34px,6vw,56px);line-height:1.1;transform:rotate(-12deg);background:rgba(255,255,255,.12);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
-.bigseal small{display:block;font-family:'Tajawal';font-size:16px;font-weight:800}
+.cd h2{font-size:clamp(34px,5.5vw,60px);margin:8px 0 6px}
+.cd p{font-size:20px;font-weight:700;margin:0 0 22px;opacity:.92}
+.cdrow{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:24px}
+.cdp{background:rgba(255,255,255,.12);border-radius:18px;padding:12px 16px;min-width:170px}
+.cdp h4{margin:0 0 6px;font-size:18px}
+.cdp .row{display:flex;gap:4px;justify-content:center;min-height:56px;flex-wrap:wrap}
+.cdp .stmp{width:56px;font-size:9px;padding:3px;color:#fff;mix-blend-mode:normal;background:rgba(255,255,255,.1)}
+.cdp .stmp b{font-size:12px}
+.bigseal{width:min(220px,50vw);aspect-ratio:1;border-radius:50%;border:8px double #fff;margin:0 auto 8px;display:grid;place-items:center;font-family:var(--d);font-size:clamp(30px,5vw,48px);line-height:1.1;transform:rotate(-12deg);background:rgba(255,255,255,.12);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.bigseal small{display:block;font-family:'Tajawal';font-size:15px;font-weight:800}
 @keyframes pop{from{transform:rotate(-12deg) scale(2.5);opacity:0}}
-.cd h2{font-size:clamp(34px,5.5vw,60px);margin-bottom:22px}
 </style>
 <section class="view" id="cdone"><div class="cd"><div>
   <div class="bigseal" id="cdseal"></div>
   <h2 id="cdtxt"></h2>
-  <button class="btn" id="cdback" type="button">العودة إلى بوابات المغادرة</button>
+  <p>أختام الفرق في هذه الدولة</p>
+  <div class="cdrow" id="cdrow"></div>
+  <button class="btn" id="cdback" type="button">العودة إلى صالة المغادرة</button>
 </div></div></section>
 
 <!-- ============ END ============ -->
 <style>
 #end{background:linear-gradient(#ff8a5c,#ffc36b 55%,#f2b066);color:#3a1d00}
-.ew{max-width:1000px;margin:0 auto;padding:80px 20px 60px;text-align:center;position:relative;z-index:2}
+.ew{max-width:1100px;margin:0 auto;padding:80px 20px 140px;text-align:center;position:relative;z-index:2}
 .ew h2{font-size:clamp(44px,8vw,96px);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.15)}
 .ew .lead{color:#3a1d00;opacity:1;font-weight:800}
-.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:24px 0}
-.pass{background:var(--paper);border-radius:20px;padding:16px;text-align:start;box-shadow:0 10px 0 rgba(0,0,0,.12);color:var(--ink)}
-.pass.first{outline:5px solid #fff;transform:scale(1.04)}
-.pass h3{font-size:30px;display:flex;justify-content:space-between}
-.pass h3 b{font-family:'Tajawal';font-weight:800;font-size:18px;background:var(--deep);color:#fff;border-radius:999px;padding:2px 12px;align-self:center}
-.pass .rk{font-weight:800;color:var(--coral)}
-.pass .stamps .stp{color:var(--deep)}
 .msg{font-family:var(--d);font-size:clamp(26px,4vw,40px);margin:10px 0 22px}
+.podium{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;margin:24px 0}
+.pod{display:grid;justify-items:center;gap:8px}
+.pod .rk{font-weight:800;background:#fff;border-radius:999px;padding:2px 14px;color:var(--coral)}
+.pod.first .pcov{transform:scale(1.12);outline:5px solid #fff;outline-offset:5px}
+.pod button{background:none;padding:0;border-radius:14px}
 .conf{position:fixed;top:-20px;width:12px;height:18px;z-index:1;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .dunes{position:fixed;bottom:0;left:0;right:0;height:120px;background:radial-gradient(60% 100% at 25% 100%,#e09a4b 60%,transparent 61%),radial-gradient(60% 100% at 80% 100%,#d68a3c 60%,transparent 61%)}
@@ -296,6 +417,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
     <p class="lead">وصلنا إلى وطن الكلمة… العربية لغةٌ لا تحتاج تأشيرة</p>
     <div class="msg" id="ewin"></div>
     <div class="podium" id="epod"></div>
+    <p class="lead">اضغطوا على أي جواز لتشوفوا أختامه</p>
     <button class="btn" id="again" type="button">رحلة جديدة</button>
   </div>
   <div class="dunes"></div>
@@ -385,24 +507,92 @@ $('#goStory').onclick=()=>{si=0;splay=true;$('#sPlay').textContent='إيقاف';
 $('#goGame').onclick=()=>show('teams');
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
 
+/* ---------- extra data ---------- */
+const SH=['sh-c','sh-r','sh-o','sh-t','sh-d','sh-s'],TIMES=['08:05','08:40','09:15','09:50','10:25','11:00'];
+C.forEach((c,i)=>{c.fn='AR'+String(101+i);c.gate=i+1;c.t=TIMES[i];c.sh=SH[i];c.rot=[-14,8,-6,12,-10,6][i]});
+const PC=['#7a1f2b','#0f4f7a','#0f5a46','#4b2a7a'];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const AN=['أ','ب','ج','د'];
+
+/* ---------- captain toast ---------- */
+let toT;
+function captain(t){$('#toastT').textContent=t;$('#toast').classList.add('on');tone(659,.5,'sine');tone(523,.7,'sine',.35);clearTimeout(toT);toT=setTimeout(()=>$('#toast').classList.remove('on'),4200)}
+
+/* ---------- passport bits ---------- */
+const cover=(t,i)=>`<div class="pcov" style="--pc:${PC[i]}"><div>جواز سفر الكلمات<br><span style="font-size:.8em;opacity:.8;letter-spacing:1px">WORDS PASSPORT</span></div><div class="em">ض</div><div class="nm">${esc(t.name)}</div></div>`;
+const stampHTML=(id,isNew)=>{const c=C.find(x=>x.id===id);return `<div class="stmp ${c.sh} ${isNew?'new':''}" style="color:${c.col};--r:${c.rot}deg;transform:rotate(${c.rot}deg)"><div><i>مطار الكلمات</i><b>${c.name}</b><i>${c.flag} · ١٨ ديسمبر</i></div></div>`};
+function openPassport(ti,newIdx){
+ const t=S.teams[ti];
+ const st=t.st.map((id,k)=>stampHTML(id,k===newIdx)).join('')+Array(Math.max(0,9-t.st.length)).fill('<div class="empty"></div>').join('');
+ $('#book').innerHTML=`<div class="spread">
+  <div class="page"><h4>بيانات المسافر<small>P · ARB</small></h4>
+   <div class="bio"><div class="photo" style="background:${t.col}">${AN[ti]}</div>
+   <div class="fields"><div><small>الاسم</small><b>${esc(t.name)}</b></div><div><small>الجنسية</small><b>عربي</b></div><div><small>اللغة الأم</small><b>العربية · لغة الضاد</b></div><div><small>رقم الجواز</small><b style="direction:ltr;display:inline-block">ARB-${1001+ti}</b></div></div></div>
+   <div class="mrz">P&lt;ARB&lt;&lt;DAD&lt;&lt;WORDS&lt;PASSPORT&lt;&lt;&lt;&lt;&lt;&lt;<br>ARB${1001+ti}&lt;&lt;1812&lt;&lt;ARABIC&lt;LANGUAGE&lt;DAY&lt;&lt;</div>
+  </div>
+  <div class="page"><h4>التأشيرات والأختام<small>VISAS</small></h4><div class="sgrid">${st}</div></div>
+  ${newIdx==null?'<div class="cover3d">'+cover(t,ti)+'</div>':''}
+ </div>`;
+ $('#pov').classList.add('on');
+ if(newIdx!=null)setTimeout(sStamp,250);
+}
+$('#povClose').onclick=()=>{$('#pov').classList.remove('on');if(povNext){const f=povNext;povNext=null;f()}};
+let povNext=null;
+
 /* ---------- teams ---------- */
 function renderTeams(){
  $('#tcnt').innerHTML='<strong>عدد الفرق:</strong>'+[2,3,4].map(n=>`<button type="button" data-n="${n}" class="${S.n==n?'on':''}">${['','','فريقان','٣ فرق','٤ فرق'][n]}</button>`).join('');
- $('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<label><span style="background:${TC[i]}"></span><input id="tn${i}" value="${n.replace(/"/g,'&quot;')}" aria-label="اسم الفريق ${i+1}"></label>`).join('');
+ $('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<label><span style="background:${PC[i]}"></span><input id="tn${i}" value="${esc(n)}" aria-label="اسم الفريق ${i+1}"></label>`).join('');
+ covers();
 }
+function covers(){$('#tcovers').innerHTML=S.names.slice(0,S.n).map((n,i)=>cover({name:n},i)).join('')}
+$('#tnames').oninput=()=>{saveNames();covers()};
 $('#tcnt').onclick=e=>{const b=e.target.closest('[data-n]');if(b){saveNames();S.n=+b.dataset.n;renderTeams()}};
 function saveNames(){for(let i=0;i<S.n;i++){const v=$('#tn'+i);if(v)S.names[i]=v.value.trim()||('الفريق '+(i+1))}}
 renderTeams();
-$('#toGates').onclick=()=>{saveNames();if(!S.teams.length||S.teams.length!==S.n){S.teams=S.names.slice(0,S.n).map((name,i)=>({name,col:TC[i],st:[]}));S.turn=0;S.done={}}else S.teams.forEach((t,i)=>t.name=S.names[i]);renderGates();show('gates')};
+$('#toGates').onclick=()=>{saveNames();if(!S.teams.length||S.teams.length!==S.n){S.teams=S.names.slice(0,S.n).map((name,i)=>({name,col:PC[i],st:[]}));S.turn=0;S.done={}}else S.teams.forEach((t,i)=>t.name=S.names[i]);renderGates();show('gates');setTimeout(()=>captain('أهلًا بكم في صالة المغادرة… اختاروا رحلتكم الأولى'),500)};
 
-/* ---------- gates ---------- */
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const stamps=t=>t.st.map(id=>{const c=C.find(x=>x.id===id);return `<span class="stp" style="color:${c.col}" title="${c.name}">${c.flag}</span>`}).join('');
+/* ---------- departures ---------- */
+function clock(){const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+setInterval(clock,10000);clock();
 function renderGates(){
- $('#board').innerHTML=C.map((c,i)=>`<button type="button" class="gate ${S.done[c.id]?'done':''}" data-c="${i}"><div class="gl" style="background:${c.col}"><div><em>${c.flag}</em>بوابة ${i+1}</div></div><div class="gr"><h3>${c.name}</h3><small>اللغة: ${c.lang} · ٤ أسئلة</small><div class="st">${S.done[c.id]?'':'في الموعد ✈'}</div></div></button>`).join('');
- $('#pps').innerHTML=S.teams.map((t,i)=>`<div class="pp ${i==S.turn?'turn':''}" style="background:${t.col}"><h4>${esc(t.name)}<b>${t.st.length}</b></h4><div class="stamps">${stamps(t)}</div></div>`).join('');
+ const next=C.find(c=>!S.done[c.id]);
+ $('#board').innerHTML=C.map((c,i)=>{const d=S.done[c.id],go=!d&&c===next;
+  const st=d?['s-done','غادرت ✓']:go?['s-go','صعود الآن']:['s-ok','في الموعد'];
+  const dl=k=>`style="animation-delay:${(i*5+k)*70}ms"`;
+  return `<button type="button" class="fl frow" data-c="${i}" aria-label="رحلة ${c.fn} إلى ${c.name}"><div class="cell lt" ${dl(0)}>${c.fn}</div><div class="cell" ${dl(1)}>${c.name}</div><div class="cell lt" ${dl(2)}>${c.gate}</div><div class="cell lt" ${dl(3)}>${c.t}</div><div class="cell ${st[0]}" ${dl(4)}>${st[1]}</div></button>`}).join('');
+ $('#ticker').textContent=next?`نداء أخير للمسافرين على الرحلة ${next.fn} المتجهة إلى ${next.name}، يُرجى التوجه إلى البوابة ${next.gate} وتجهيز جوازات السفر… ✈ `:'جميع الرحلات غادرت… حان وقت العودة إلى وطن الكلمة ✈ ';
+ $('#pps').innerHTML=S.teams.map((t,i)=>`<button type="button" data-p="${i}" class="${i==S.turn?'turn':''}" aria-label="جواز ${esc(t.name)}"><span class="cnt2">${t.st.length}</span>${cover(t,i)}</button>`).join('');
+ tone(1800,.03,'square',0,.04);tone(1600,.03,'square',.15,.04);tone(1900,.03,'square',.3,.04);
 }
-$('#board').onclick=e=>{const g=e.target.closest('[data-c]');if(!g)return;const c=C[+g.dataset.c];if(S.done[c.id])return;S.cur=c;S.qi=0;sDing();renderQ();show('quiz')};
+$('#pps').onclick=e=>{const b=e.target.closest('[data-p]');if(b)openPassport(+b.dataset.p)};
+$('#board').onclick=e=>{const g=e.target.closest('[data-c]');if(!g)return;const c=C[+g.dataset.c];if(S.done[c.id]){captain(`رحلة ${c.name} غادرت… اختاروا رحلة ثانية`);return}S.cur=c;S.qi=0;showTicket()};
+
+/* ---------- boarding pass ---------- */
+function showTicket(){
+ const c=S.cur;
+ const bars=Array.from({length:38},(_,i)=>`<i style="width:${[2,1,3,1,2,4][(i*7+c.gate)%6]}px"></i>`).join('');
+ $('#ticket').innerHTML=`<div class="tk-main"><div class="tk-head" style="background:${c.col}"><h3>بطاقة صعود</h3><b style="direction:ltr">BOARDING PASS</b></div>
+  <div class="tk-route"><div><small>من</small><b>مطار الكلمات</b><small>العربية</small></div><div class="pl"><svg width="40" height="34" viewBox="0 0 24 24" fill="${c.col}"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(-90 12 12)"/></svg></div><div style="text-align:left"><small>إلى</small><b>${c.name}</b><small>${c.lang}</small></div></div>
+  <div class="tk-grid"><div><small>الرحلة</small><b style="direction:ltr;text-align:right">${c.fn}</b></div><div><small>البوابة</small><b>${c.gate}</b></div><div><small>الإقلاع</small><b style="direction:ltr;text-align:right">${c.t}</b></div><div><small>الدرجة</small><b>الأولى</b></div></div>
+  <div class="tk-pax">المسافرون:<br>${S.teams.map(t=>`<span style="background:${t.col}">${esc(t.name)}</span>`).join('')}</div></div>
+  <div class="tk-stub"><div><small style="color:#6b6f7b;font-weight:700">المقعد</small><div style="font-family:var(--d);font-size:46px;line-height:1">${c.gate}ض</div></div><div class="bars">${bars}</div><small style="font-weight:800;color:${c.col}">٤ أسئلة بانتظاركم</small></div>`;
+ show('board-v');sDing();
+}
+$('#boardGo').onclick=fly;
+
+/* ---------- flight ---------- */
+function fly(){
+ const c=S.cur;
+ $('#flight').classList.remove('landed');
+ const m=c.sky.match(/#[0-9a-f]{6}/gi)||['#7cc4ff','#e6f6ff'];
+ $('#porth').style.setProperty('--fs1',m[0]);$('#porth').style.setProperty('--fs2',m[1]);
+ $('#porth').innerHTML=[0,1,2,3].map(i=>`<div class="cl" style="top:${15+i*20}%;width:${60+i*15}px;animation-delay:-${i*.4}s;animation-duration:${1.2+i*.3}s"></div>`).join('')+`<div class="lm">${LAND[c.land]}</div>`;
+ $('#fcap').textContent='نحلّق الآن…';
+ show('flight');tone(120,2.2,'sawtooth',0,.05);
+ setTimeout(()=>{captain(`نحلّق الآن فوق ${c.name}… يُرجى ربط الأحزمة استعدادًا للهبوط`);$('#flight').classList.add('landed');$('#fcap').textContent=`أهلًا بكم في ${c.name}`},900);
+ setTimeout(()=>{renderQ();show('quiz')},4600);
+}
 
 /* ---------- quiz ---------- */
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -412,29 +602,27 @@ function renderQ(){
  const others=shuf(c.w.filter(x=>x!==w)).slice(0,2);
  Q={w,typeA,opts:shuf([w,...others])};
  $('#quiz').style.background=c.sky;
- $('#qc').textContent=c.name;
+ $('#qc').textContent=c.fn+' · '+c.name;
  $('#qn').textContent=`السؤال ${S.qi+1} من 4`;
- const t=S.teams[S.turn];
- $('#qt').textContent='الدور: '+t.name;$('#qt').style.background=t.col;
+ setTurn();
  $('#qask').textContent=typeA?'من أين جاءت هذه الكلمة؟':`كيف تُكتب هذه الكلمة بال${c.lang.slice(2)}؟`;
  $('#qword').textContent=typeA?w[0]:w[1];$('#qword').className='word'+(typeA?' ltr':'');
  $('#qwl').textContent=typeA?'باللغة '+c.lang:'باللغة العربية';
  $('#qopts').innerHTML=Q.opts.map((o,i)=>`<button type="button" class="opt ${typeA?'':'ltr'}" data-o="${i}">${typeA?o[1]:o[0]}</button>`).join('');
- $('#qres').classList.remove('on');$('#seal').className='seal';
+ $('#qres').classList.remove('on');
  $('#qscene').innerHTML=`<div class="qground" style="background:${c.gr}"></div><div class="qland">${LAND[c.land]}</div>`;
 }
+function setTurn(){const t=S.teams[S.turn];$('#qt').textContent='الدور: '+t.name;$('#qt').style.background=t.col}
 $('#qopts').onclick=e=>{
- const b=e.target.closest('[data-o]');if(!b||b.classList.contains('no')||!$('#qres').classList.contains('on')===false)return;
+ const b=e.target.closest('[data-o]');if(!b||b.disabled||$('#qres').classList.contains('on'))return;
  const o=Q.opts[+b.dataset.o];
  if(o===Q.w){
-  b.classList.add('yes');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-  const t=S.teams[S.turn];t.st.push(S.cur.id);
-  $('#seal').innerHTML=`مسموح<br>بالعبور<br>${esc(t.name)}`;$('#seal').style.color=t.col;$('#seal').style.borderColor=t.col;
-  setTimeout(()=>{$('#seal').classList.add('on');sStamp()},350);
+  b.classList.add('yes');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);sOk();
+  const ti=S.turn,t=S.teams[ti];t.st.push(S.cur.id);
   $('#qpair').innerHTML=`<span class="f">${Q.w[0]}</span><span>←</span><span class="a">${Q.w[1]}</span>`;
   $('#qfact').textContent='هل تعلمون؟ '+Q.w[2];
-  $('#qnext').textContent=S.qi===3?'ختم الجواز':'التالي';
-  $('#qres').classList.add('on');sOk();
+  $('#qnext').textContent=S.qi===3?'ختم الخروج من '+S.cur.name:'السؤال التالي';
+  setTimeout(()=>{openPassport(ti,t.st.length-1);povNext=()=>$('#qres').classList.add('on')},700);
  }else{
   b.classList.add('no');b.disabled=true;sBad();
   const from=S.teams[S.turn].name;S.turn=(S.turn+1)%S.teams.length;
@@ -442,26 +630,30 @@ $('#qopts').onclick=e=>{
   $('#closed').classList.add('on');
  }
 };
-$('#cback').onclick=()=>{$('#closed').classList.remove('on');const t=S.teams[S.turn];$('#qt').textContent='الدور: '+t.name;$('#qt').style.background=t.col};
+$('#cback').onclick=()=>{$('#closed').classList.remove('on');setTurn()};
 $('#qnext').onclick=()=>{
  S.turn=(S.turn+1)%S.teams.length;
  if(S.qi<3){S.qi++;renderQ()}
  else{S.done[S.cur.id]=1;const c=S.cur;$('#cdone').style.background=`linear-gradient(${c.col},#1b2437)`;
-  $('#cdseal').innerHTML=`<div>${c.name}<small>مطار الكلمات</small></div>`;
-  $('#cdtxt').textContent=`تم ختم جوازاتكم في ${c.name}!`;show('cdone');sStamp();setTimeout(sDing,250)}
+  $('#cdseal').innerHTML=`<div>${c.name}<small>تم ختم الجوازات</small></div>`;
+  $('#cdtxt').textContent=`انتهت زيارتكم إلى ${c.name}!`;
+  $('#cdrow').innerHTML=S.teams.map(t=>{const n=t.st.filter(x=>x===c.id).length;return `<div class="cdp"><h4>${esc(t.name)}</h4><div class="row">${n?Array(n).fill(stampHTML(c.id)).join(''):'<span style="opacity:.7;align-self:center">بدون ختم هالمرة</span>'}</div></div>`}).join('');
+  show('cdone');sStamp();setTimeout(sDing,250)}
 };
-$('#cdback').onclick=()=>{if(C.every(c=>S.done[c.id]))finish();else{renderGates();show('gates')}};
+$('#cdback').onclick=()=>{if(C.every(c=>S.done[c.id]))finish();else{renderGates();show('gates');setTimeout(()=>captain('عدنا إلى صالة المغادرة… رحلتكم التالية بانتظاركم'),500)}};
 
 /* ---------- end ---------- */
 function finish(){
- const r=[...S.teams].sort((a,b)=>b.st.length-a.st.length),top=r[0]?r[0].st.length:0;
- const winners=r.filter(t=>t.st.length===top&&top>0);
- $('#ewin').textContent=winners.length===0?'رحلة موفقة للجميع':winners.length>1?'تعادل! الفائزون: '+winners.map(t=>t.name).join(' و '):'الفريق صاحب الأختام الأكثر: '+winners[0].name;
- $('#epod').innerHTML=r.map((t,i)=>`<div class="pass ${t.st.length===top&&top>0?'first':''}"><div class="rk">المركز ${['الأول','الثاني','الثالث','الرابع'][i]}</div><h3>${esc(t.name)}<b>${t.st.length} أختام</b></h3><div class="stamps">${stamps(t)}</div></div>`).join('');
- show('end');sDing();
+ const order=S.teams.map((t,i)=>i).sort((a,b)=>S.teams[b].st.length-S.teams[a].st.length),top=S.teams[order[0]].st.length;
+ const winners=order.filter(i=>S.teams[i].st.length===top&&top>0).map(i=>S.teams[i].name);
+ $('#ewin').textContent=winners.length===0?'رحلة موفقة للجميع':winners.length>1?'تعادل! أكثر الجوازات أختامًا: '+winners.join(' و '):'أكثر الجوازات أختامًا: '+winners[0];
+ const pl=['الأول','الثاني','الثالث','الرابع'];
+ $('#epod').innerHTML=order.map((i,k)=>{const t=S.teams[i];return `<div class="pod ${t.st.length===top&&top>0?'first':''}"><span class="rk">المركز ${pl[k]} · ${t.st.length} أختام</span><button type="button" data-p="${i}">${cover(t,i)}</button></div>`}).join('');
+ show('end');sDing();captain('هبطنا بسلامة في وطن الكلمة… شكرًا لسفركم معنا');
  const cols=['#ff5a3c','#1d5fd1','#1f9d63','#ffc93c','#fff','#9b3fd1'];
  for(let i=0;i<90;i++){const d=document.createElement('div');d.className='conf';d.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%6]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;$('#end').appendChild(d);setTimeout(()=>d.remove(),7000)}
 }
+$('#epod').onclick=e=>{const b=e.target.closest('[data-p]');if(b)openPassport(+b.dataset.p)};
 $('#endTrip').onclick=finish;
 $('#again').onclick=()=>{S.teams=[];S.done={};S.turn=0;show('teams')};
 
@@ -469,7 +661,7 @@ $('#again').onclick=()=>{S.teams=[];S.done={};S.turn=0;show('teams')};
 $('#bHome').onclick=()=>show('intro');
 $('#bSnd').onclick=()=>{S.snd=!S.snd;$('#bSnd').textContent='الصوت: '+(S.snd?'يعمل':'متوقف')};
 $('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
-document.addEventListener('keydown',e=>{if(!$('#story').classList.contains('on'))return;if(e.key==='ArrowLeft')$('#sNext').click();if(e.key==='ArrowRight')$('#sPrev').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pov').classList.contains('on'))$('#povClose').click();if(!$('#story').classList.contains('on'))return;if(e.key==='ArrowLeft')$('#sNext').click();if(e.key==='ArrowRight')$('#sPrev').click()});
 }
 </script>
 </body>
