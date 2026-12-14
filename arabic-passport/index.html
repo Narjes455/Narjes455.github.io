@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جواز سفر الكلمات العربية</title>
+<meta name="claude:search" content="لعبة صفية تفاعلية لليوم العالمي للغة العربية بعنوان جواز سفر الكلمات. تبدأ برحلة متحركة بين الدول تعرض كلمات أجنبية أصلها عربي، ثم بوابات مغادرة لكل دولة فيها أسئلة، وكل إجابة صحيحة تضيف ختمًا على جواز الفريق. تشبه مسابقات الفرق على البروجكتر بطابع المطار وبطاقات الصعود.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#1d5fd1;--deep:#0d2f73;--paper:#fff8ea;--ink:#1b2437;--coral:#ff5a3c;--sun:#ffc93c;--ok:#1f9d63;--bad:#d7263d;--d:'Lalezar','Tajawal',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 'Tajawal',sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:46px;padding:8px 22px;font-weight:800}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
+.view{position:fixed;inset:0;display:none;overflow:auto}
+.view.on{display:block}
+.btn{background:var(--sun);color:#2a1a00;box-shadow:0 5px 0 #c7920f}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c7920f}
+.ghost{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.5)}
+.bar{position:fixed;top:12px;inset-inline-start:12px;z-index:50;display:flex;gap:8px}
+.bar button{min-height:40px;padding:6px 14px;font-size:14px;background:rgba(0,0,0,.35);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button id="bFull" type="button">ملء الشاشة</button>
+  <button id="bSnd" type="button">الصوت: يعمل</button>
+  <button id="bHome" type="button">الرئيسية</button>
+</div>
+
+<!-- ============ INTRO ============ -->
+<style>
+#intro{background:linear-gradient(#0b2a6b 0%,#1d5fd1 55%,#ff9c6b 100%);color:#fff}
+.istage{min-height:100%;display:grid;place-items:center;text-align:center;padding:80px 20px 140px;position:relative;overflow:hidden}
+.istage h1{font-size:clamp(54px,11vw,130px);text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.istage p{font-size:clamp(18px,2.6vw,28px);margin:10px 0 30px;opacity:.95}
+.istage .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.istage .row button{font-size:20px;padding:12px 30px}
+.runway{position:absolute;bottom:0;left:0;right:0;height:90px;background:#2c3446}
+.runway::after{content:"";position:absolute;top:42px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--sun) 0 50px,transparent 50px 90px)}
+.plane{position:absolute;width:150px;animation:fly 9s linear infinite}
+.plane.p1{top:16%}
+@keyframes fly{from{right:-180px}to{right:110%}}
+.cloud{position:absolute;background:#fff;opacity:.85;border-radius:60px;height:34px;animation:drift 40s linear infinite}
+.cloud::before{content:"";position:absolute;width:50%;height:200%;background:#fff;border-radius:50%;top:-80%;right:20%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 16px;font-weight:700;margin-bottom:14px}
+.floatw{position:absolute;font-weight:800;opacity:.22;font-size:22px;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+</style>
+<section class="view on" id="intro">
+  <div class="istage">
+    <div class="cloud" style="top:22%;width:140px;animation-delay:-8s"></div>
+    <div class="cloud" style="top:48%;width:100px;animation-delay:-25s"></div>
+    <svg class="plane p1" viewBox="0 0 160 60" aria-hidden="true"><path d="M10 30 Q20 24 120 24 Q150 24 155 30 Q150 36 120 36 L20 36 Q10 36 10 30Z" fill="#fff"/><path d="M70 26 L50 2 L64 2 L96 26Z M70 34 L50 58 L64 58 L96 34Z M126 26 L138 8 L146 8 L142 26Z" fill="#e8eefc"/><g fill="#1d5fd1"><circle cx="40" cy="30" r="2.5"/><circle cx="50" cy="30" r="2.5"/><circle cx="60" cy="30" r="2.5"/><circle cx="100" cy="30" r="2.5"/><circle cx="110" cy="30" r="2.5"/></g><path d="M12 30 Q16 26 24 27 L24 33 Q16 34 12 30Z" fill="#ff5a3c"/></svg>
+    <div id="fw"></div>
+    <div>
+      <span class="tag">اليوم العالمي للغة العربية · ١٨ ديسمبر</span>
+      <h1>مطار الكلمات</h1>
+      <p>رحلة حول العالم مع كلمات أصلها عربي</p>
+      <div class="row">
+        <button class="btn" id="goStory" type="button">شاهدوا الرحلة</button>
+        <button class="ghost" id="goGame" type="button">ابدؤوا اللعبة مباشرة</button>
+      </div>
+    </div>
+    <div class="runway"></div>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<style>
+#story{color:#fff;transition:background .8s}
+.sstage{min-height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 20px 130px}
+.sstage h2{font-size:clamp(34px,6vw,72px);text-shadow:0 4px 0 rgba(0,0,0,.15)}
+.sstage .sub{font-size:clamp(18px,2.4vw,28px);margin-top:12px;font-weight:700}
+.ctry{position:absolute;top:66px;inset-inline-end:20px;background:#fff;color:var(--ink);border-radius:999px;padding:6px 18px;font-weight:800}
+.land{position:absolute;bottom:0;inset-inline-end:2%;width:min(34vw,330px);opacity:.95}
+.ground{position:absolute;bottom:0;left:0;right:0;height:46px}
+.cards{display:flex;flex-direction:column;gap:14px;margin-top:26px;width:min(560px,100%)}
+.bp{display:flex;align-items:center;background:var(--paper);color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.18);opacity:0;transform:translateY(24px) rotate(-1deg);animation:in .6s forwards}
+.bp>div{flex:1;padding:12px 16px}
+.bp small{display:block;font-size:13px;color:#6b6f7b;font-weight:700}
+.bp b{font-size:clamp(24px,3.4vw,38px);font-family:var(--d);font-weight:400;line-height:1.15}
+.bp .fx{direction:ltr;text-align:left;color:var(--coral);border-inline-end:2px dashed #e5d7bd}
+.bp .ar{color:var(--deep)}
+.bp i{font-style:normal;font-size:24px;padding:0 6px;color:#9aa3b5}
+@keyframes in{to{opacity:1;transform:none}}
+.fade{opacity:0;animation:in .8s forwards}
+.scon{position:fixed;bottom:16px;left:0;right:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;z-index:20;padding:0 12px}
+.scon button{min-width:60px}
+.dots{position:fixed;bottom:76px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:20}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots span.on{background:#fff;width:24px;border-radius:9px}
+.win{display:flex;gap:4vw;margin-top:24px}
+.win span{width:clamp(70px,12vw,130px);aspect-ratio:3/4;border-radius:50%/40%;background:linear-gradient(#7cc4ff,#d8f0ff);border:10px solid #d9d2c3;box-shadow:inset 0 0 0 4px #b9b1a2}
+.cloud2{position:absolute;font-size:0}
+.globe{width:min(260px,50vw);margin-top:20px;animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.big{font-family:var(--d);font-size:clamp(60px,12vw,150px);color:var(--sun);text-shadow:0 0 40px rgba(255,201,60,.6);line-height:1}
+.rays{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 10deg,transparent 10deg 20deg);animation:spin 60s linear infinite}
+</style>
+<section class="view" id="story">
+  <div class="sstage" id="sst"></div>
+  <div class="dots" id="sdots"></div>
+  <div class="scon">
+    <button class="ghost" id="sPrev" type="button">السابق</button>
+    <button class="ghost" id="sPlay" type="button">إيقاف</button>
+    <button class="btn" id="sNext" type="button">التالي</button>
+  </div>
+</section>
+
+<!-- ============ TEAMS ============ -->
+<style>
+#teams{background:linear-gradient(135deg,#0f6b5c,#0d3f6b);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:76px 20px 40px}
+.wrap>h2{font-size:clamp(38px,6vw,64px);text-align:center}
+.lead{text-align:center;font-size:19px;opacity:.9;margin:6px 0 26px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-bottom:26px}
+.how div{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;font-weight:700;display:flex;gap:12px;align-items:center}
+.how b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sun);color:#2a1a00;display:grid;place-items:center;font-size:20px}
+.tset{background:var(--paper);color:var(--ink);border-radius:22px;padding:20px}
+.tset h3{font-size:28px;margin-bottom:10px}
+.cnt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cnt button{background:#eee3cc;color:var(--ink)}
+.cnt button.on{background:var(--deep);color:#fff}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+.names label{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #e9dcc2;border-radius:14px;padding:6px 10px}
+.names span{width:16px;height:16px;border-radius:50%;flex:none}
+.names input{border:0;font:inherit;font-size:17px;font-weight:700;width:100%;padding:8px 0;background:transparent;color:var(--ink)}
+.names input:focus{outline:none}
+.go{text-align:center;margin-top:20px}
+.go button{font-size:22px;padding:12px 40px}
+</style>
+<section class="view" id="teams">
+  <div class="wrap">
+    <h2>طريقة السفر</h2>
+    <p class="lead">كل بوابة دولة، وفي كل دولة ٤ أسئلة عن كلمات سافرت من العربية</p>
+    <div class="how">
+      <div><b>١</b>اختاروا بوابة دولة من بوابات المغادرة</div>
+      <div><b>٢</b>الفريق صاحب الدور يجاوب على السؤال</div>
+      <div><b>٣</b>إجابة صحيحة = ختم على جواز الفريق</div>
+      <div><b>٤</b>خطأ؟ البوابة تُغلق وينتقل السؤال للفريق التالي</div>
+    </div>
+    <div class="tset">
+      <h3>جوازات الفرق</h3>
+      <div class="cnt" id="tcnt"><strong>عدد الفرق:</strong></div>
+      <div class="names" id="tnames"></div>
+    </div>
+    <div class="go"><button class="btn" id="toGates" type="button">إلى بوابات المغادرة</button></div>
+  </div>
+</section>
+
+<!-- ============ GATES ============ -->
+<style>
+#gates{background:linear-gradient(#0b2a6b,#183f8f);color:#fff}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin:22px 0}
+.gate{position:relative;text-align:start;border-radius:18px;padding:0;overflow:hidden;background:var(--paper);color:var(--ink);display:flex;min-height:118px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.gate .gl{width:92px;flex:none;display:grid;place-items:center;color:#fff;font-family:var(--d);font-size:20px;line-height:1.1;text-align:center;padding:8px}
+.gate .gl em{font-style:normal;font-size:34px;display:block}
+.gate .gr{padding:14px 16px;flex:1}
+.gate h3{font-size:30px}
+.gate small{font-weight:700;color:#5d6577;font-size:15px}
+.gate .st{margin-top:6px;font-weight:800;font-size:14px;color:var(--ok)}
+.gate.done{opacity:.72}
+.gate.done::after{content:"تم الختم";position:absolute;top:14px;inset-inline-end:10px;transform:rotate(-14deg);border:3px solid var(--ok);color:var(--ok);border-radius:10px;padding:2px 10px;font-weight:800}
+.pps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.pp{background:#123a2e;border-radius:16px;padding:12px;color:#fff;border:2px solid rgba(255,255,255,.15)}
+.pp.turn{outline:4px solid var(--sun)}
+.pp h4{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.pp h4 b{background:var(--sun);color:#2a1a00;border-radius:999px;padding:0 12px}
+.stamps{display:flex;flex-wrap:wrap;gap:5px;min-height:34px}
+.stp{width:34px;height:34px;border-radius:50%;border:2px dashed currentColor;display:grid;place-items:center;font-size:11px;font-weight:800;transform:rotate(-12deg);background:rgba(255,255,255,.9)}
+.gfoot{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+</style>
+<section class="view" id="gates">
+  <div class="wrap">
+    <h2>بوابات المغادرة</h2>
+    <p class="lead">اختاروا وجهتكم القادمة</p>
+    <div class="board" id="board"></div>
+    <div class="pps" id="pps"></div>
+    <div class="gfoot"><button class="ghost" id="endTrip" type="button">إنهاء الرحلة وإعلان الفائز</button></div>
+  </div>
+</section>
+
+<!-- ============ QUESTION ============ -->
+<style>
+#quiz{color:var(--ink);transition:background .6s}
+.qwrap{min-height:100%;position:relative;overflow:hidden;padding:70px 20px 40px;display:flex;flex-direction:column;align-items:center}
+.qtop{width:min(900px,100%);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:999px;padding:6px 16px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.turnp{background:var(--deep);color:#fff}
+.qcard{position:relative;z-index:2;width:min(760px,100%);margin-top:20px;background:rgba(255,255,255,.93);border-radius:26px;padding:24px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.15)}
+.qcard .ask{font-weight:800;font-size:clamp(19px,2.4vw,26px)}
+.word{display:inline-block;margin:14px 0 6px;padding:10px 36px;border-radius:20px;background:#fff;border:4px solid var(--sun);font-family:var(--d);font-size:clamp(46px,8vw,92px);line-height:1.2;color:var(--coral)}
+.word.ltr{direction:ltr}
+.wl{font-size:14px;color:#6b6f7b;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{background:#fff;color:var(--ink);border:3px solid #d8dce6;border-radius:18px;font-family:var(--d);font-weight:400;font-size:clamp(24px,3.4vw,36px);min-height:74px}
+.opt.ltr{direction:ltr}
+.opt:hover{border-color:var(--deep)}
+.opt.no{background:#ffe3e6;border-color:var(--bad);color:var(--bad);text-decoration:line-through;cursor:default}
+.opt.yes{background:#dff7ea;border-color:var(--ok);color:var(--ok)}
+.res{display:none;margin-top:16px}
+.res.on{display:block}
+.res h3{font-size:clamp(30px,4vw,44px);color:var(--ok)}
+.pair{display:inline-flex;gap:14px;align-items:center;margin:8px 0;font-family:var(--d);font-size:clamp(28px,4vw,42px)}
+.pair .f{direction:ltr;color:var(--coral)}
+.pair .a{color:var(--deep)}
+.fact{background:var(--deep);color:#fff;border-radius:16px;padding:12px 16px;font-weight:700;font-size:18px;margin:10px auto 14px;max-width:600px}
+.seal{position:absolute;top:14px;inset-inline-start:14px;width:110px;height:110px;border-radius:50%;border:4px double var(--ok);color:var(--ok);display:grid;place-items:center;text-align:center;font-weight:800;font-size:16px;line-height:1.2;transform:rotate(-16deg) scale(2.4);opacity:0;background:rgba(255,255,255,.85)}
+.seal.on{animation:stamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{to{transform:rotate(-16deg) scale(1);opacity:1}}
+.closed{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:linear-gradient(#3a0f2e,#6b1838);color:#fff;text-align:center;padding:20px}
+.closed.on{display:grid}
+.closed h2{font-size:clamp(40px,7vw,80px)}
+.closed p{font-size:clamp(20px,2.8vw,30px);font-weight:700;margin:8px 0 26px}
+.barrier{width:min(520px,80vw);height:26px;margin:0 auto 26px;border-radius:13px;background:repeating-linear-gradient(90deg,#fff 0 40px,var(--bad) 40px 80px);transform-origin:right center;animation:down .7s ease-out}
+@keyframes down{from{transform:rotate(-70deg)}to{transform:none}}
+.qland{position:absolute;bottom:0;inset-inline-start:1%;width:min(26vw,260px);z-index:1}
+.qground{position:absolute;bottom:0;left:0;right:0;height:36px;z-index:1}
+</style>
+<section class="view" id="quiz">
+  <div class="qwrap">
+    <div class="qtop">
+      <span class="pill" id="qc"></span>
+      <span class="pill turnp" id="qt"></span>
+      <span class="pill" id="qn"></span>
+    </div>
+    <div class="qcard">
+      <div class="seal" id="seal"></div>
+      <div class="ask" id="qask"></div>
+      <div class="word" id="qword"></div>
+      <div class="wl" id="qwl"></div>
+      <div class="opts" id="qopts"></div>
+      <div class="res" id="qres">
+        <h3>إجابة صحيحة!</h3>
+        <div class="pair" id="qpair"></div>
+        <div class="fact" id="qfact"></div>
+        <button class="btn" id="qnext" type="button">التالي</button>
+      </div>
+    </div>
+    <div id="qscene"></div>
+  </div>
+  <div class="closed" id="closed">
+    <div>
+      <div class="barrier"></div>
+      <h2>عذرًا… البوابة مغلقة</h2>
+      <p id="cmsg"></p>
+      <button class="btn" id="cback" type="button">ارجعوا للسؤال</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COUNTRY DONE ============ -->
+<style>
+#cdone{color:#fff;text-align:center;transition:background .6s}
+.cd{min-height:100%;display:grid;place-items:center;padding:80px 20px}
+.bigseal{width:min(260px,60vw);aspect-ratio:1;border-radius:50%;border:8px double #fff;margin:0 auto 20px;display:grid;place-items:center;font-family:var(--d);font-size:clamp(34px,6vw,56px);line-height:1.1;transform:rotate(-12deg);background:rgba(255,255,255,.12);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.bigseal small{display:block;font-family:'Tajawal';font-size:16px;font-weight:800}
+@keyframes pop{from{transform:rotate(-12deg) scale(2.5);opacity:0}}
+.cd h2{font-size:clamp(34px,5.5vw,60px);margin-bottom:22px}
+</style>
+<section class="view" id="cdone"><div class="cd"><div>
+  <div class="bigseal" id="cdseal"></div>
+  <h2 id="cdtxt"></h2>
+  <button class="btn" id="cdback" type="button">العودة إلى بوابات المغادرة</button>
+</div></div></section>
+
+<!-- ============ END ============ -->
+<style>
+#end{background:linear-gradient(#ff8a5c,#ffc36b 55%,#f2b066);color:#3a1d00}
+.ew{max-width:1000px;margin:0 auto;padding:80px 20px 60px;text-align:center;position:relative;z-index:2}
+.ew h2{font-size:clamp(44px,8vw,96px);color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.15)}
+.ew .lead{color:#3a1d00;opacity:1;font-weight:800}
+.podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:24px 0}
+.pass{background:var(--paper);border-radius:20px;padding:16px;text-align:start;box-shadow:0 10px 0 rgba(0,0,0,.12);color:var(--ink)}
+.pass.first{outline:5px solid #fff;transform:scale(1.04)}
+.pass h3{font-size:30px;display:flex;justify-content:space-between}
+.pass h3 b{font-family:'Tajawal';font-weight:800;font-size:18px;background:var(--deep);color:#fff;border-radius:999px;padding:2px 12px;align-self:center}
+.pass .rk{font-weight:800;color:var(--coral)}
+.pass .stamps .stp{color:var(--deep)}
+.msg{font-family:var(--d);font-size:clamp(26px,4vw,40px);margin:10px 0 22px}
+.conf{position:fixed;top:-20px;width:12px;height:18px;z-index:1;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.dunes{position:fixed;bottom:0;left:0;right:0;height:120px;background:radial-gradient(60% 100% at 25% 100%,#e09a4b 60%,transparent 61%),radial-gradient(60% 100% at 80% 100%,#d68a3c 60%,transparent 61%)}
+</style>
+<section class="view" id="end">
+  <div class="ew">
+    <h2>حمدًا لله على السلامة</h2>
+    <p class="lead">وصلنا إلى وطن الكلمة… العربية لغةٌ لا تحتاج تأشيرة</p>
+    <div class="msg" id="ewin"></div>
+    <div class="podium" id="epod"></div>
+    <button class="btn" id="again" type="button">رحلة جديدة</button>
+  </div>
+  <div class="dunes"></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const C=[
+ {id:'es',name:'إسبانيا',lang:'الإسبانية',flag:'ES',sky:'linear-gradient(#ffb48f,#ffe0b0)',col:'#c8553d',gr:'#3f8f3a',land:'castle',
+  line:'هنا عاشت العربية قرونًا طويلة في الأندلس',
+  w:[['Aceite','الزَّيت','الإسبان يسمّون الزيت Aceite، أخذوها من «الزيت» العربية مع «ال» التعريف.'],
+     ['Azúcar','السُّكَّر','Azúcar جاءت من «السُّكَّر»، ولاحظوا «ال» العربية في أولها.'],
+     ['Almohada','المِخَدَّة','Almohada تعني الوسادة بالإسبانية، وأصلها «المِخَدَّة».'],
+     ['Ojalá','لو شاء الله','يقولها الإسبان حين يتمنّون شيئًا، وأصلها العربي «لو شاء الله».']]},
+ {id:'it',name:'إيطاليا',lang:'الإيطالية',flag:'IT',sky:'linear-gradient(#8fd3ff,#e3f6ff)',col:'#2b8a3e',gr:'#7cc36b',land:'pisa',
+  line:'نقترب الآن من إيطاليا… بلد التجارة والموانئ',
+  w:[['Magazzino','مَخازِن','المستودع بالإيطالية Magazzino من «مخازن»، ومنها جاءت كلمة Magazine الإنجليزية.'],
+     ['Dogana','دِيوان','الجمارك بالإيطالية Dogana، وأصلها «الديوان» الذي تُسجَّل فيه البضائع.'],
+     ['Zucchero','سُكَّر','السكر بالإيطالية Zucchero من «سُكَّر» العربية.'],
+     ['Zero','صِفْر','نقل العلماء العرب «الصفر» إلى أوروبا، فصار zefiro بالإيطالية ثم Zero.']]},
+ {id:'uk',name:'بريطانيا',lang:'الإنجليزية',flag:'GB',sky:'linear-gradient(#6d63d9,#a9b4ff)',col:'#3b2fa8',gr:'#4c56a8',land:'clock',
+  line:'نهبط الآن في لندن… حتى الرياضيات هنا تتكلم عربي',
+  w:[['Algebra','الجَبْر','Algebra من كتاب الخوارزمي الشهير «الجبر والمقابلة».'],
+     ['Algorithm','الخوارِزمي','الكلمة مأخوذة من اسم العالم المسلم محمد بن موسى الخوارزمي.'],
+     ['Cotton','قُطْن','Cotton جاءت من «القطن» العربية.'],
+     ['Coffee','قَهْوة','سافرت «القهوة» إلى التركية Kahve ثم إلى أوروبا فصارت Coffee.']]},
+ {id:'tr',name:'تركيا',lang:'التركية',flag:'TR',sky:'linear-gradient(#ff7b7b,#ffd1c4)',col:'#c62828',gr:'#9c4b3a',land:'mosque',
+  line:'فوق إسطنبول… كلمات كثيرة هنا نعرفها',
+  w:[['Kitap','كِتاب','الكتاب بالتركية Kitap، والأصل «كتاب».'],
+     ['Kalem','قَلَم','القلم بالتركية Kalem.'],
+     ['Saat','ساعة','Saat بالتركية تعني الساعة.'],
+     ['Merhaba','مَرْحَبًا','التحية التركية المشهورة Merhaba أصلها «مرحبًا».']]},
+ {id:'af',name:'شرق أفريقيا',lang:'السواحيلية',flag:'KE',sky:'linear-gradient(#ff8c3a,#ffd27a)',col:'#d4600e',gr:'#c98a3b',land:'mount',
+  line:'نواصل رحلتنا نحو أفريقيا… إلى اللغة السواحيلية',
+  w:[['Safari','سَفَر','Safari بالسواحيلية تعني الرحلة، من «سفر»، ثم انتشرت في لغات العالم.'],
+     ['Kitabu','كِتاب','الكتاب بالسواحيلية Kitabu.'],
+     ['Habari','خَبَر','يسألون: Habari? يعني «ما الأخبار؟»، من «خبر».'],
+     ['Elimu','عِلْم','Elimu تعني التعليم، وأصلها «علم».']]},
+ {id:'my',name:'ماليزيا وإندونيسيا',lang:'الملايوية',flag:'MY',sky:'linear-gradient(#35d6b6,#b8fff0)',col:'#0f8a74',gr:'#1aa88d',land:'twin',
+  line:'نحن الآن فوق ماليزيا وإندونيسيا',
+  w:[['Waktu','وَقْت','Waktu بالملايوية تعني الوقت.'],
+     ['Kursi','كُرْسي','الكرسي بالملايوية Kursi.'],
+     ['Selamat','سَلامة','Selamat pagi تعني «صباح الخير»، وSelamat من «سلامة».'],
+     ['Fikir','فِكْر','Fikir تعني يفكّر، وأصلها «فِكر».']]}
+];
+const TC=['#ff5a3c','#1d5fd1','#1f9d63','#9b3fd1'];
+const LAND={
+ castle:'<svg viewBox="0 0 220 150"><g fill="#c8553d"><rect x="10" y="40" width="40" height="110"/><rect x="170" y="30" width="44" height="120"/><rect x="50" y="70" width="120" height="80"/><path d="M10 40h8v-10h8v10h8v-10h8v10h8v-12H10zM170 30h8v-10h8v10h8v-10h8v10h12v-12h-44z"/></g><g fill="#7a2a1a"><path d="M66 150v-36a10 10 0 0 1 20 0v36zM100 150v-36a10 10 0 0 1 20 0v36zM134 150v-36a10 10 0 0 1 20 0v36z"/><rect x="22" y="60" width="14" height="22" rx="7"/><rect x="185" y="52" width="14" height="22" rx="7"/></g></svg>',
+ pisa:'<svg viewBox="0 0 160 230"><g transform="rotate(5 80 230)"><g fill="#f3d9a4" stroke="#c99a52" stroke-width="2">'+[0,1,2,3,4,5,6].map(i=>`<rect x="${42+(i==6?8:0)}" y="${200-i*28}" width="${76-(i==6?16:0)}" height="28"/>`).join('')+'</g><g fill="#c99a52">'+[0,1,2,3,4,5].map(i=>`<rect x="50" y="${206-i*28}" width="8" height="16" rx="4"/><rect x="76" y="${206-i*28}" width="8" height="16" rx="4"/><rect x="102" y="${206-i*28}" width="8" height="16" rx="4"/>`).join('')+'</g></g></svg>',
+ clock:'<svg viewBox="0 0 120 260"><rect x="35" y="90" width="50" height="170" fill="#d9a13b"/><rect x="28" y="60" width="64" height="40" fill="#c48a2a"/><circle cx="60" cy="80" r="16" fill="#fff8e1" stroke="#7a5512" stroke-width="3"/><path d="M60 80V70M60 80h8" stroke="#222" stroke-width="3"/><path d="M30 60L60 4 90 60z" fill="#5a3d0e"/><g fill="#a26f1c">'+[0,1,2,3,4].map(i=>`<rect x="44" y="${110+i*28}" width="8" height="18"/><rect x="68" y="${110+i*28}" width="8" height="18"/>`).join('')+'</g></svg>',
+ mosque:'<svg viewBox="0 0 240 170"><g fill="#8e3b2e"><rect x="14" y="30" width="12" height="140"/><path d="M14 30l6-26 6 26z"/><rect x="214" y="30" width="12" height="140"/><path d="M214 30l6-26 6 26z"/><rect x="50" y="100" width="140" height="70"/><path d="M60 100a60 56 0 0 1 120 0z"/><rect x="117" y="30" width="6" height="16"/></g><g fill="#5c2219"><path d="M80 170v-34a10 10 0 0 1 20 0v34zM140 170v-34a10 10 0 0 1 20 0v34z"/></g></svg>',
+ mount:'<svg viewBox="0 0 260 150"><path d="M0 150L90 30 180 150z" fill="#7a4a8c"/><path d="M68 60L90 30l22 30-12-6-10 8-10-8z" fill="#fff"/><circle cx="200" cy="40" r="26" fill="#fff3b0"/><rect x="200" y="90" width="6" height="60" fill="#4a2e12"/><path d="M160 92q43-22 86 0z" fill="#2e4d17"/></svg>',
+ twin:'<svg viewBox="0 0 160 280"><g fill="#e8f2f5" stroke="#8fb3bd" stroke-width="2"><path d="M25 280V70l15-20 15 20v210z"/><path d="M105 280V70l15-20 15 20v210z"/><rect x="55" y="120" width="50" height="10"/></g><path d="M40 50V8M120 50V8" stroke="#8fb3bd" stroke-width="3"/><g stroke="#b6cfd6">'+[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M28 ${90+i*18}h24M108 ${90+i*18}h24"/>`).join('')+'</g></svg>'
+};
+let S={n:4,names:['الفريق الأول','الفريق الثاني','الفريق الثالث','الفريق الرابع'],teams:[],turn:0,done:{},cur:null,qi:0,snd:true};
+
+/* ---------- sound ---------- */
+let ac;
+function tone(f,d,t='sine',w=0){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.2,ac.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+w+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+w);o.stop(ac.currentTime+w+d)}catch(e){}}
+const sOk=()=>{tone(660,.15,'triangle');tone(880,.25,'triangle',.12);tone(1320,.3,'triangle',.24)};
+const sBad=()=>{tone(180,.35,'sawtooth');tone(140,.4,'sawtooth',.15)};
+const sStamp=()=>tone(90,.18,'square');
+const sDing=()=>{tone(784,.4);tone(988,.5,'sine',.3)};
+
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('#'+id).scrollTop=0;if(id!=='story')stopStory()}
+
+/* ---------- intro floating words ---------- */
+$('#fw').innerHTML=C.flatMap(c=>c.w.map(w=>w[0])).map((w,i)=>`<span class="floatw" style="top:${8+(i*37)%70}%;right:${(i*53)%92}%;animation-delay:-${i%6}s;direction:ltr">${w}</span>`).join('');
+
+/* ---------- story ---------- */
+const bp=(w,c,i)=>`<div class="bp" style="animation-delay:${1+i*1.3}s"><div class="ar"><small>بالعربية</small><b>${w[1]}</b></div><i>✈</i><div class="fx"><small>${c.lang}</small><b>${w[0]}</b></div></div>`;
+const scenes=[
+ {bg:'linear-gradient(#071b4a,#123a8a)',t:5000,h:()=>`<h2 class="fade">هل تعلمون أنكم تتحدثون العربية…</h2><div class="sub fade" style="animation-delay:1.4s">وأنتم تتحدثون الإنجليزية؟</div><div class="cards" style="width:min(420px,100%)">${bp(['Sugar','سُكَّر'],{lang:'الإنجليزية'},1.2)}</div>`},
+ {bg:'linear-gradient(#f6efe0,#efe4cc)',t:4500,dark:1,h:()=>`<h2 class="fade" style="color:var(--deep)">يرحّب بكم قائد الرحلة</h2><div class="win fade" style="animation-delay:.6s"><span></span><span></span><span></span></div><div class="sub fade" style="color:var(--coral);animation-delay:1.6s">يُرجى ربط الأحزمة… رحلتنا ستدور حول العالم</div>`},
+ ...C.map(c=>({bg:c.sky,t:9000,c,h:()=>`<span class="ctry">${c.name}</span><h2 class="fade" style="color:${c.col};text-shadow:none">${c.line}</h2><div class="cards">${c.w.slice(0,3).map((w,i)=>bp(w,c,i)).join('')}</div><div class="ground" style="background:${c.gr}"></div><div class="land">${LAND[c.land]}</div>`})),
+ {bg:'linear-gradient(#2a1450,#d0457a 60%,#ffb36b)',t:5000,h:()=>`<h2 class="fade">بدأنا الهبوط نحو وطن الكلمة</h2><div class="sub fade" style="animation-delay:1.2s">عادت الكلمات إلى بيتها… وجوازها ممتلئ بالأختام</div>`},
+ {bg:'#071b4a',t:7000,h:()=>`<div class="rays"></div><div class="big fade" style="position:relative">العربية</div><div class="sub fade" style="position:relative;animation-delay:1.2s">لغةٌ سافرت كلماتها إلى كل مكان، وما زالت تعيش على ألسنة الملايين</div><div class="fade" style="position:relative;margin-top:26px;animation-delay:2.4s"><button class="btn" type="button" data-go="teams">إلى بوابات المغادرة</button></div>`}
+];
+let si=0,stim=null,splay=true;
+function renderScene(){const sc=scenes[si];$('#story').style.background=sc.bg;$('#sst').innerHTML=sc.h();$('#sdots').innerHTML=scenes.map((_,i)=>`<span class="${i==si?'on':''}"></span>`).join('');clearTimeout(stim);if(splay&&si<scenes.length-1)stim=setTimeout(()=>{si++;renderScene()},sc.t);if(sc.c)tone(520,.2,'sine')}
+function stopStory(){clearTimeout(stim)}
+$('#sNext').onclick=()=>{if(si<scenes.length-1){si++;renderScene()}else show('teams')};
+$('#sPrev').onclick=()=>{if(si>0){si--;renderScene()}};
+$('#sPlay').onclick=()=>{splay=!splay;$('#sPlay').textContent=splay?'إيقاف':'تشغيل';renderScene()};
+$('#goStory').onclick=()=>{si=0;splay=true;$('#sPlay').textContent='إيقاف';show('story');renderScene();sDing()};
+$('#goGame').onclick=()=>show('teams');
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+
+/* ---------- teams ---------- */
+function renderTeams(){
+ $('#tcnt').innerHTML='<strong>عدد الفرق:</strong>'+[2,3,4].map(n=>`<button type="button" data-n="${n}" class="${S.n==n?'on':''}">${['','','فريقان','٣ فرق','٤ فرق'][n]}</button>`).join('');
+ $('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<label><span style="background:${TC[i]}"></span><input id="tn${i}" value="${n.replace(/"/g,'&quot;')}" aria-label="اسم الفريق ${i+1}"></label>`).join('');
+}
+$('#tcnt').onclick=e=>{const b=e.target.closest('[data-n]');if(b){saveNames();S.n=+b.dataset.n;renderTeams()}};
+function saveNames(){for(let i=0;i<S.n;i++){const v=$('#tn'+i);if(v)S.names[i]=v.value.trim()||('الفريق '+(i+1))}}
+renderTeams();
+$('#toGates').onclick=()=>{saveNames();if(!S.teams.length||S.teams.length!==S.n){S.teams=S.names.slice(0,S.n).map((name,i)=>({name,col:TC[i],st:[]}));S.turn=0;S.done={}}else S.teams.forEach((t,i)=>t.name=S.names[i]);renderGates();show('gates')};
+
+/* ---------- gates ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const stamps=t=>t.st.map(id=>{const c=C.find(x=>x.id===id);return `<span class="stp" style="color:${c.col}" title="${c.name}">${c.flag}</span>`}).join('');
+function renderGates(){
+ $('#board').innerHTML=C.map((c,i)=>`<button type="button" class="gate ${S.done[c.id]?'done':''}" data-c="${i}"><div class="gl" style="background:${c.col}"><div><em>${c.flag}</em>بوابة ${i+1}</div></div><div class="gr"><h3>${c.name}</h3><small>اللغة: ${c.lang} · ٤ أسئلة</small><div class="st">${S.done[c.id]?'':'في الموعد ✈'}</div></div></button>`).join('');
+ $('#pps').innerHTML=S.teams.map((t,i)=>`<div class="pp ${i==S.turn?'turn':''}" style="background:${t.col}"><h4>${esc(t.name)}<b>${t.st.length}</b></h4><div class="stamps">${stamps(t)}</div></div>`).join('');
+}
+$('#board').onclick=e=>{const g=e.target.closest('[data-c]');if(!g)return;const c=C[+g.dataset.c];if(S.done[c.id])return;S.cur=c;S.qi=0;sDing();renderQ();show('quiz')};
+
+/* ---------- quiz ---------- */
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let Q=null;
+function renderQ(){
+ const c=S.cur,w=c.w[S.qi],typeA=S.qi%2===0;
+ const others=shuf(c.w.filter(x=>x!==w)).slice(0,2);
+ Q={w,typeA,opts:shuf([w,...others])};
+ $('#quiz').style.background=c.sky;
+ $('#qc').textContent=c.name;
+ $('#qn').textContent=`السؤال ${S.qi+1} من 4`;
+ const t=S.teams[S.turn];
+ $('#qt').textContent='الدور: '+t.name;$('#qt').style.background=t.col;
+ $('#qask').textContent=typeA?'من أين جاءت هذه الكلمة؟':`كيف تُكتب هذه الكلمة بال${c.lang.slice(2)}؟`;
+ $('#qword').textContent=typeA?w[0]:w[1];$('#qword').className='word'+(typeA?' ltr':'');
+ $('#qwl').textContent=typeA?'باللغة '+c.lang:'باللغة العربية';
+ $('#qopts').innerHTML=Q.opts.map((o,i)=>`<button type="button" class="opt ${typeA?'':'ltr'}" data-o="${i}">${typeA?o[1]:o[0]}</button>`).join('');
+ $('#qres').classList.remove('on');$('#seal').className='seal';
+ $('#qscene').innerHTML=`<div class="qground" style="background:${c.gr}"></div><div class="qland">${LAND[c.land]}</div>`;
+}
+$('#qopts').onclick=e=>{
+ const b=e.target.closest('[data-o]');if(!b||b.classList.contains('no')||!$('#qres').classList.contains('on')===false)return;
+ const o=Q.opts[+b.dataset.o];
+ if(o===Q.w){
+  b.classList.add('yes');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+  const t=S.teams[S.turn];t.st.push(S.cur.id);
+  $('#seal').innerHTML=`مسموح<br>بالعبور<br>${esc(t.name)}`;$('#seal').style.color=t.col;$('#seal').style.borderColor=t.col;
+  setTimeout(()=>{$('#seal').classList.add('on');sStamp()},350);
+  $('#qpair').innerHTML=`<span class="f">${Q.w[0]}</span><span>←</span><span class="a">${Q.w[1]}</span>`;
+  $('#qfact').textContent='هل تعلمون؟ '+Q.w[2];
+  $('#qnext').textContent=S.qi===3?'ختم الجواز':'التالي';
+  $('#qres').classList.add('on');sOk();
+ }else{
+  b.classList.add('no');b.disabled=true;sBad();
+  const from=S.teams[S.turn].name;S.turn=(S.turn+1)%S.teams.length;
+  $('#cmsg').textContent=`لا بأس يا ${from}! ينتقل السؤال إلى ${S.teams[S.turn].name}`;
+  $('#closed').classList.add('on');
+ }
+};
+$('#cback').onclick=()=>{$('#closed').classList.remove('on');const t=S.teams[S.turn];$('#qt').textContent='الدور: '+t.name;$('#qt').style.background=t.col};
+$('#qnext').onclick=()=>{
+ S.turn=(S.turn+1)%S.teams.length;
+ if(S.qi<3){S.qi++;renderQ()}
+ else{S.done[S.cur.id]=1;const c=S.cur;$('#cdone').style.background=`linear-gradient(${c.col},#1b2437)`;
+  $('#cdseal').innerHTML=`<div>${c.name}<small>مطار الكلمات</small></div>`;
+  $('#cdtxt').textContent=`تم ختم جوازاتكم في ${c.name}!`;show('cdone');sStamp();setTimeout(sDing,250)}
+};
+$('#cdback').onclick=()=>{if(C.every(c=>S.done[c.id]))finish();else{renderGates();show('gates')}};
+
+/* ---------- end ---------- */
+function finish(){
+ const r=[...S.teams].sort((a,b)=>b.st.length-a.st.length),top=r[0]?r[0].st.length:0;
+ const winners=r.filter(t=>t.st.length===top&&top>0);
+ $('#ewin').textContent=winners.length===0?'رحلة موفقة للجميع':winners.length>1?'تعادل! الفائزون: '+winners.map(t=>t.name).join(' و '):'الفريق صاحب الأختام الأكثر: '+winners[0].name;
+ $('#epod').innerHTML=r.map((t,i)=>`<div class="pass ${t.st.length===top&&top>0?'first':''}"><div class="rk">المركز ${['الأول','الثاني','الثالث','الرابع'][i]}</div><h3>${esc(t.name)}<b>${t.st.length} أختام</b></h3><div class="stamps">${stamps(t)}</div></div>`).join('');
+ show('end');sDing();
+ const cols=['#ff5a3c','#1d5fd1','#1f9d63','#ffc93c','#fff','#9b3fd1'];
+ for(let i=0;i<90;i++){const d=document.createElement('div');d.className='conf';d.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%6]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;$('#end').appendChild(d);setTimeout(()=>d.remove(),7000)}
+}
+$('#endTrip').onclick=finish;
+$('#again').onclick=()=>{S.teams=[];S.done={};S.turn=0;show('teams')};
+
+/* ---------- bar ---------- */
+$('#bHome').onclick=()=>show('intro');
+$('#bSnd').onclick=()=>{S.snd=!S.snd;$('#bSnd').textContent='الصوت: '+(S.snd?'يعمل':'متوقف')};
+$('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('keydown',e=>{if(!$('#story').classList.contains('on'))return;if(e.key==='ArrowLeft')$('#sNext').click();if(e.key==='ArrowRight')$('#sPrev').click()});
+}
+</script>
+</body>
+</html>
