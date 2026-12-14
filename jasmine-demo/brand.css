@@ -1,0 +1,16 @@
+/* 🎨 هوية Jasmines Sweets: الألوان والخطوط. تستخدمها صفحة الزبون وصفحة الإدارة */
+:root{
+  --brand:#d9497a;        /* وردي الإطار المتموج */
+  --brand-deep:#a83159;   /* درجة أغمق للظلال */
+  --card:#fbe4a8;         /* أصفر بطاقات الكوكيز */
+  --card-soft:#fdf0cf;    /* أصفر أفتح */
+  --paper:#fffaf2;        /* كريمي */
+  --ink:#5c2f1d;          /* بني النصوص */
+  --muted:#8b6552;        /* بني ثانوي */
+  --orange:#ef8a3c; --olive:#8d9a2c; --peach:#f8d2bb;
+  --display:"Amiri","IBM Plex Sans Arabic",serif;
+  --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --script:"Pacifico",cursive;
+  --wave:1;
+  --ok:#2f7d5b; color-scheme:light;
+}
