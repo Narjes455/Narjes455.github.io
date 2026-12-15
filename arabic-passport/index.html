@@ -277,6 +277,8 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
 .qcard .ask{font-weight:800;font-size:clamp(19px,2.4vw,26px)}
 .word{display:inline-block;margin:14px 0 6px;padding:10px 36px;border-radius:20px;background:#fff;border:4px solid var(--sun);font-family:var(--d);font-size:clamp(46px,8vw,92px);line-height:1.2;color:var(--coral)}
 .word.ltr{direction:ltr}
+.wrow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.spk{width:58px;height:58px;padding:0;display:grid;place-items:center;background:var(--deep);color:#fff;box-shadow:0 4px 0 #071b4a}
 .wl{font-size:14px;color:#6b6f7b;font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 @media(max-width:560px){.opts{grid-template-columns:1fr}}
@@ -310,7 +312,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.1;margin:0}
     </div>
     <div class="qcard">
       <div class="ask" id="qask"></div>
-      <div class="word" id="qword"></div>
+      <div class="wrow"><div class="word" id="qword"></div><button class="spk" id="qspk" type="button" aria-label="استمع للكلمة"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 10v4h3l5 4V6L6 10z" fill="currentColor"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></button></div>
       <div class="wl" id="qwl"></div>
       <div class="opts" id="qopts"></div>
       <div class="res" id="qres">
@@ -489,17 +491,37 @@ function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.togg
 $('#fw').innerHTML=C.flatMap(c=>c.w.map(w=>w[0])).map((w,i)=>`<span class="floatw" style="top:${8+(i*37)%70}%;right:${(i*53)%92}%;animation-delay:-${i%6}s;direction:ltr">${w}</span>`).join('');
 
 /* ---------- story ---------- */
-const bp=(w,c,i)=>`<div class="bp" style="animation-delay:${1+i*1.3}s"><div class="ar"><small>بالعربية</small><b>${w[1]}</b></div><i>✈</i><div class="fx"><small>${c.lang}</small><b>${w[0]}</b></div></div>`;
+const bp=(w,c,i)=>`<div class="bp" data-w="${w[0]}" data-l="${c.id||'en'}" style="animation-delay:${1+i*1.3}s;cursor:pointer"><div class="ar"><small>بالعربية</small><b>${w[1]}</b></div><i>✈</i><div class="fx"><small>${c.lang}</small><b>${w[0]}</b></div></div>`;
+/* ---------- voice ---------- */
+const SP=window.speechSynthesis;
+const LC={es:'es-ES',it:'it-IT',uk:'en-GB',tr:'tr-TR',af:'sw-KE',my:'ms-MY',en:'en-GB',ar:'ar-SA'},FB={ms:['id'],sw:['en']};
+let VO=[];const lv=()=>{try{VO=SP.getVoices()}catch(e){}};lv();try{SP.addEventListener('voiceschanged',lv)}catch(e){}
+function voice(l){const p=l.split('-')[0],m=v=>v.lang.replace('_','-').toLowerCase();return VO.find(v=>m(v)===l.toLowerCase())||VO.find(v=>m(v).startsWith(p))||(FB[p]||[]).map(f=>VO.find(v=>m(v).startsWith(f))).find(Boolean)}
+let SQ=0;window._u=[];
+function say(list,done){
+ const q=++SQ;hush(true);
+ if(!SP||!S.snd||!list.length){done&&done();return}
+ let i=0;const nx=()=>{if(q!==SQ)return;if(i>=list.length){done&&done();return}
+  const [t,k]=list[i++],l=LC[k]||k,u=new SpeechSynthesisUtterance(t.replace(/[«»…]/g,'، '));
+  u.lang=l;const v=voice(l);if(v)u.voice=v;u.rate=k==='ar'?.95:.8;
+  let ok=false;const go=()=>{if(ok)return;ok=true;setTimeout(nx,350)};u.onend=go;u.onerror=go;setTimeout(go,Math.max(2500,t.length*190));
+  window._u.push(u);if(window._u.length>40)window._u.shift();SP.speak(u)};
+ setTimeout(nx,60);
+}
+function hush(keep){if(!keep)SQ++;try{SP&&SP.cancel()}catch(e){}}
 const scenes=[
- {bg:'linear-gradient(#071b4a,#123a8a)',t:5000,h:()=>`<h2 class="fade">هل تعلمون أنكم تتحدثون العربية…</h2><div class="sub fade" style="animation-delay:1.4s">وأنتم تتحدثون الإنجليزية؟</div><div class="cards" style="width:min(420px,100%)">${bp(['Sugar','سُكَّر'],{lang:'الإنجليزية'},1.2)}</div>`},
- {bg:'linear-gradient(#f6efe0,#efe4cc)',t:4500,dark:1,h:()=>`<h2 class="fade" style="color:var(--deep)">يرحّب بكم قائد الرحلة</h2><div class="win fade" style="animation-delay:.6s"><span></span><span></span><span></span></div><div class="sub fade" style="color:var(--coral);animation-delay:1.6s">يُرجى ربط الأحزمة… رحلتنا ستدور حول العالم</div>`},
- ...C.map(c=>({bg:c.sky,t:9000,c,h:()=>`<span class="ctry">${c.name}</span><h2 class="fade" style="color:${c.col};text-shadow:none">${c.line}</h2><div class="cards">${c.w.slice(0,3).map((w,i)=>bp(w,c,i)).join('')}</div><div class="ground" style="background:${c.gr}"></div><div class="land">${LAND[c.land]}</div>`})),
- {bg:'linear-gradient(#2a1450,#d0457a 60%,#ffb36b)',t:5000,h:()=>`<h2 class="fade">بدأنا الهبوط نحو وطن الكلمة</h2><div class="sub fade" style="animation-delay:1.2s">عادت الكلمات إلى بيتها… وجوازها ممتلئ بالأختام</div>`},
- {bg:'#071b4a',t:7000,h:()=>`<div class="rays"></div><div class="big fade" style="position:relative">العربية</div><div class="sub fade" style="position:relative;animation-delay:1.2s">لغةٌ سافرت كلماتها إلى كل مكان، وما زالت تعيش على ألسنة الملايين</div><div class="fade" style="position:relative;margin-top:26px;animation-delay:2.4s"><button class="btn" type="button" data-go="teams">إلى بوابات المغادرة</button></div>`}
+ {bg:'linear-gradient(#071b4a,#123a8a)',t:5000,say:[['هل تعلمون أنكم تتحدثون العربية، وأنتم تتحدثون الإنجليزية؟','ar'],['Sugar','en'],['أصلها العربي: سُكَّر','ar']],h:()=>`<h2 class="fade">هل تعلمون أنكم تتحدثون العربية…</h2><div class="sub fade" style="animation-delay:1.4s">وأنتم تتحدثون الإنجليزية؟</div><div class="cards" style="width:min(420px,100%)">${bp(['Sugar','سُكَّر'],{lang:'الإنجليزية'},1.2)}</div>`},
+ {bg:'linear-gradient(#f6efe0,#efe4cc)',t:4500,say:[['يرحّب بكم قائد الرحلة. يُرجى ربط الأحزمة، رحلتنا ستدور حول العالم','ar']],dark:1,h:()=>`<h2 class="fade" style="color:var(--deep)">يرحّب بكم قائد الرحلة</h2><div class="win fade" style="animation-delay:.6s"><span></span><span></span><span></span></div><div class="sub fade" style="color:var(--coral);animation-delay:1.6s">يُرجى ربط الأحزمة… رحلتنا ستدور حول العالم</div>`},
+ ...C.map(c=>({bg:c.sky,t:9000,c,say:[[c.line,'ar'],...c.w.slice(0,3).flatMap(w=>[[w[0],c.id],[w[1],'ar']])],h:()=>`<span class="ctry">${c.name}</span><h2 class="fade" style="color:${c.col};text-shadow:none">${c.line}</h2><div class="cards">${c.w.slice(0,3).map((w,i)=>bp(w,c,i)).join('')}</div><div class="ground" style="background:${c.gr}"></div><div class="land">${LAND[c.land]}</div>`})),
+ {bg:'linear-gradient(#2a1450,#d0457a 60%,#ffb36b)',t:5000,say:[['بدأنا الهبوط نحو وطن الكلمة. عادت الكلمات إلى بيتها، وجوازها ممتلئ بالأختام','ar']],h:()=>`<h2 class="fade">بدأنا الهبوط نحو وطن الكلمة</h2><div class="sub fade" style="animation-delay:1.2s">عادت الكلمات إلى بيتها… وجوازها ممتلئ بالأختام</div>`},
+ {bg:'#071b4a',t:7000,say:[['العربية، لغةٌ سافرت كلماتها إلى كل مكان، وما زالت تعيش على ألسنة الملايين','ar']],h:()=>`<div class="rays"></div><div class="big fade" style="position:relative">العربية</div><div class="sub fade" style="position:relative;animation-delay:1.2s">لغةٌ سافرت كلماتها إلى كل مكان، وما زالت تعيش على ألسنة الملايين</div><div class="fade" style="position:relative;margin-top:26px;animation-delay:2.4s"><button class="btn" type="button" data-go="teams">إلى بوابات المغادرة</button></div>`}
 ];
 let si=0,stim=null,splay=true;
-function renderScene(){const sc=scenes[si];$('#story').style.background=sc.bg;$('#sst').innerHTML=sc.h();$('#sdots').innerHTML=scenes.map((_,i)=>`<span class="${i==si?'on':''}"></span>`).join('');clearTimeout(stim);if(splay&&si<scenes.length-1)stim=setTimeout(()=>{si++;renderScene()},sc.t);if(sc.c)tone(520,.2,'sine')}
-function stopStory(){clearTimeout(stim)}
+function renderScene(){const sc=scenes[si];$('#story').style.background=sc.bg;$('#sst').innerHTML=sc.h();$('#sdots').innerHTML=scenes.map((_,i)=>`<span class="${i==si?'on':''}"></span>`).join('');clearTimeout(stim);clearTimeout(ssafe);const tok=++stok,adv=()=>{if(tok===stok&&splay&&si<scenes.length-1){si++;renderScene()}};if(sc.c)tone(520,.2,'sine');
+ if(SP&&S.snd){const t0=Date.now();say(sc.say||[],()=>{if(tok===stok)stim=setTimeout(adv,Math.max(1500,sc.t*.6-(Date.now()-t0)))});ssafe=setTimeout(adv,sc.t*4)}else stim=setTimeout(adv,sc.t)}
+let ssafe=null,stok=0;
+$('#sst').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){const ar=b.querySelector('.ar b').textContent;say([[b.dataset.w,b.dataset.l],[ar,'ar']])}});
+function stopStory(){clearTimeout(stim);clearTimeout(ssafe);stok++;hush()}
 $('#sNext').onclick=()=>{if(si<scenes.length-1){si++;renderScene()}else show('teams')};
 $('#sPrev').onclick=()=>{if(si>0){si--;renderScene()}};
 $('#sPlay').onclick=()=>{splay=!splay;$('#sPlay').textContent=splay?'إيقاف':'تشغيل';renderScene()};
@@ -516,7 +538,7 @@ const AN=['أ','ب','ج','د'];
 
 /* ---------- captain toast ---------- */
 let toT;
-function captain(t){$('#toastT').textContent=t;$('#toast').classList.add('on');tone(659,.5,'sine');tone(523,.7,'sine',.35);clearTimeout(toT);toT=setTimeout(()=>$('#toast').classList.remove('on'),4200)}
+function captain(t){$('#toastT').textContent=t;setTimeout(()=>say([[t,'ar']]),900);$('#toast').classList.add('on');tone(659,.5,'sine');tone(523,.7,'sine',.35);clearTimeout(toT);toT=setTimeout(()=>$('#toast').classList.remove('on'),4200)}
 
 /* ---------- passport bits ---------- */
 const cover=(t,i)=>`<div class="pcov" style="--pc:${PC[i]}"><div>جواز سفر الكلمات<br><span style="font-size:.8em;opacity:.8;letter-spacing:1px">WORDS PASSPORT</span></div><div class="em">ض</div><div class="nm">${esc(t.name)}</div></div>`;
@@ -591,7 +613,7 @@ function fly(){
  $('#fcap').textContent='نحلّق الآن…';
  show('flight');tone(120,2.2,'sawtooth',0,.05);
  setTimeout(()=>{captain(`نحلّق الآن فوق ${c.name}… يُرجى ربط الأحزمة استعدادًا للهبوط`);$('#flight').classList.add('landed');$('#fcap').textContent=`أهلًا بكم في ${c.name}`},900);
- setTimeout(()=>{renderQ();show('quiz')},4600);
+ setTimeout(()=>{renderQ();show('quiz')},6500);
 }
 
 /* ---------- quiz ---------- */
@@ -607,6 +629,7 @@ function renderQ(){
  setTurn();
  $('#qask').textContent=typeA?'من أين جاءت هذه الكلمة؟':`كيف تُكتب هذه الكلمة بال${c.lang.slice(2)}؟`;
  $('#qword').textContent=typeA?w[0]:w[1];$('#qword').className='word'+(typeA?' ltr':'');
+ say(typeA?[[$('#qask').textContent,'ar'],[w[0],c.id]]:[[$('#qask').textContent,'ar'],[w[1],'ar']]);
  $('#qwl').textContent=typeA?'باللغة '+c.lang:'باللغة العربية';
  $('#qopts').innerHTML=Q.opts.map((o,i)=>`<button type="button" class="opt ${typeA?'':'ltr'}" data-o="${i}">${typeA?o[1]:o[0]}</button>`).join('');
  $('#qres').classList.remove('on');
@@ -619,7 +642,7 @@ $('#qopts').onclick=e=>{
  if(o===Q.w){
   b.classList.add('yes');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);sOk();
   const ti=S.turn,t=S.teams[ti];t.st.push(S.cur.id);
-  $('#qpair').innerHTML=`<span class="f">${Q.w[0]}</span><span>←</span><span class="a">${Q.w[1]}</span>`;
+  say([[Q.w[0],S.cur.id],['أصلها العربي: '+Q.w[1],'ar']]);$('#qpair').innerHTML=`<span class="f">${Q.w[0]}</span><span>←</span><span class="a">${Q.w[1]}</span>`;
   $('#qfact').textContent='هل تعلمون؟ '+Q.w[2];
   $('#qnext').textContent=S.qi===3?'ختم الخروج من '+S.cur.name:'السؤال التالي';
   setTimeout(()=>{openPassport(ti,t.st.length-1);povNext=()=>$('#qres').classList.add('on')},700);
@@ -659,7 +682,8 @@ $('#again').onclick=()=>{S.teams=[];S.done={};S.turn=0;show('teams')};
 
 /* ---------- bar ---------- */
 $('#bHome').onclick=()=>show('intro');
-$('#bSnd').onclick=()=>{S.snd=!S.snd;$('#bSnd').textContent='الصوت: '+(S.snd?'يعمل':'متوقف')};
+$('#qspk').onclick=()=>{const c=S.cur;say(Q.typeA?[[Q.w[0],c.id]]:[[Q.w[1],'ar']])};
+$('#bSnd').onclick=()=>{S.snd=!S.snd;if(!S.snd)hush();$('#bSnd').textContent='الصوت: '+(S.snd?'يعمل':'متوقف')};
 $('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pov').classList.contains('on'))$('#povClose').click();if(!$('#story').classList.contains('on'))return;if(e.key==='ArrowLeft')$('#sNext').click();if(e.key==='ArrowRight')$('#sPrev').click()});
 }
