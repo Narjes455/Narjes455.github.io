@@ -1,6 +1,6 @@
 /* ============ آراء العملاء ============
    الزائر يكتب رأيه ← يروح لقائمة الانتظار (reviews_pending)
-   نرجس توافق من صفحة /reviews-admin/ ← ينتقل للآراء المنشورة (reviews)
+   الزائر يكتب رأيه ← ينشر على طول في (reviews)، ونرجس تقدر تخفيه من /reviews-admin/
    قاعدة البيانات: نفس مشروع Firebase حق سَمرة */
 window.REVIEWS_FIREBASE = window.REVIEWS_FIREBASE || {
   apiKey: "AIzaSyCUwlu7RRaewC-SHPOVrYwAxE1TkYvlskI",
@@ -77,9 +77,12 @@ window.REVIEWS_FIREBASE = window.REVIEWS_FIREBASE || {
       const u = await signIn();
       const data = { uid: u.uid, name: name.slice(0, 40), text: text.slice(0, 500), t: firebase.database.ServerValue.TIMESTAMP };
       if (work) data.work = work.slice(0, 60);
-      await db.ref("reviews_pending/" + u.uid).set(data);
+      // ينشر الرأي على طول؛ ولو قواعد Firebase ما سمحت، يروح لقائمة الانتظار
+      let live = true;
+      try { await db.ref("reviews/" + u.uid).set(data); }
+      catch (e1) { live = false; await db.ref("reviews_pending/" + u.uid).set(data); }
       form.reset(); $("#rcnt").textContent = "0";
-      msg.textContent = "وصل رأيك، شكراً لك 💜 بيظهر هنا بعد ما أراجعه";
+      msg.textContent = live ? "وصل رأيك، شكراً لك 💜" : "وصل رأيك، شكراً لك 💜 بيظهر هنا بعد ما أراجعه";
       if (typeof burst === "function") burst(innerWidth / 2, innerHeight / 2, 120);
       setTimeout(close, 2600);
     } catch (err) {
