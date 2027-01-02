@@ -14,8 +14,13 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--brand);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;direction:rtl;padding-bottom:104px}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header .wrap{padding-block:26px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.logo{width:132px;height:132px;border-radius:50%;object-fit:cover;background:var(--paper);box-shadow:0 8px 0 var(--brand-deep)}
+header .wrap{padding-block:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.logo{width:124px;height:124px;border-radius:50%;object-fit:cover;background:var(--paper);box-shadow:0 8px 0 var(--brand-deep)}
+/* صورة الغلاف: الشعار على الجدار، والطاولة تذوب في خلفية الصفحة */
+header{position:relative}
+header::before{content:"";position:absolute;inset:0 0 auto;height:370px;background:url(img/cover.webp) center top/auto 100% no-repeat;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+header .wrap{position:relative}
+header .lgw{margin-bottom:172px}
 header h1{font-family:var(--display);font-weight:800;color:var(--card);font-size:2.4rem;margin:6px 0 0;line-height:1}
 header p{margin:0;color:var(--paper);opacity:.9;font-size:.92rem}
 
@@ -34,7 +39,7 @@ section + section{border-top:2px dashed color-mix(in srgb,var(--brand) 35%,trans
 section h2{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--brand);margin:0 0 6px;line-height:1.2}
 .item{display:flex;align-items:center;gap:12px;padding-block:10px}
 .item .txt{min-width:0;flex:1}
-.item .thumb{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--paper);box-shadow:0 4px 0 var(--brand-deep),0 6px 14px rgba(0,0,0,.18);transition:transform .25s}
+.item .thumb{width:88px;height:88px;background:var(--card-soft);border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--paper);box-shadow:0 4px 0 var(--brand-deep),0 6px 14px rgba(0,0,0,.18);transition:transform .25s}
 .item:hover .thumb{transform:rotate(-6deg) scale(1.05)}
 .lgw{position:relative;display:inline-block}
 .mascot .mf{display:none}
@@ -177,6 +182,7 @@ select{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--ca
 .done .num{direction:ltr;unicode-bidi:isolate;font:800 2.2rem var(--display);color:var(--brand);font-variant-numeric:tabular-nums}
 .done .logo{width:84px;height:84px;box-shadow:none}
 .empty{color:var(--muted);text-align:center;padding:20px 0}
+.pack{display:block;width:100%;height:auto;border-radius:18px;margin-block:34px 14px}
 footer{color:var(--card);font-size:.8rem;text-align:center;padding-block:18px}
 footer b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.2}
 @media (prefers-reduced-motion:no-preference){.panel{animation:up .25s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.6}}
@@ -191,8 +197,8 @@ footer b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1
 <defs><path id="lgt" d="M50 102a50 50 0 0 1 100 0"/><path id="lgb" d="M36 100a64 64 0 0 0 128 0"/></defs>
 <circle cx="100" cy="100" r="100" fill="#fff3de"/>
 <circle cx="182.0" cy="100.0" r="9" fill="#b62f26"/><circle cx="179.2" cy="121.2" r="9" fill="#b62f26"/><circle cx="171.0" cy="141.0" r="9" fill="#b62f26"/><circle cx="158.0" cy="158.0" r="9" fill="#b62f26"/><circle cx="141.0" cy="171.0" r="9" fill="#b62f26"/><circle cx="121.2" cy="179.2" r="9" fill="#b62f26"/><circle cx="100.0" cy="182.0" r="9" fill="#b62f26"/><circle cx="78.8" cy="179.2" r="9" fill="#b62f26"/><circle cx="59.0" cy="171.0" r="9" fill="#b62f26"/><circle cx="42.0" cy="158.0" r="9" fill="#b62f26"/><circle cx="29.0" cy="141.0" r="9" fill="#b62f26"/><circle cx="20.8" cy="121.2" r="9" fill="#b62f26"/><circle cx="18.0" cy="100.0" r="9" fill="#b62f26"/><circle cx="20.8" cy="78.8" r="9" fill="#b62f26"/><circle cx="29.0" cy="59.0" r="9" fill="#b62f26"/><circle cx="42.0" cy="42.0" r="9" fill="#b62f26"/><circle cx="59.0" cy="29.0" r="9" fill="#b62f26"/><circle cx="78.8" cy="20.8" r="9" fill="#b62f26"/><circle cx="100.0" cy="18.0" r="9" fill="#b62f26"/><circle cx="121.2" cy="20.8" r="9" fill="#b62f26"/><circle cx="141.0" cy="29.0" r="9" fill="#b62f26"/><circle cx="158.0" cy="42.0" r="9" fill="#b62f26"/><circle cx="171.0" cy="59.0" r="9" fill="#b62f26"/><circle cx="179.2" cy="78.8" r="9" fill="#b62f26"/><circle cx="100" cy="100" r="82" fill="#b62f26"/><circle cx="100" cy="100" r="74" fill="#e59fc3"/><circle cx="100" cy="100" r="70" fill="none" stroke="#b62f26" stroke-width="1.5" stroke-dasharray="3 4"/>
-<text font-family="Baloo Bhaijaan 2,Arial Black,sans-serif" font-weight="800" font-size="21" fill="#b62f26" letter-spacing="1.5"><textPath href="#lgt" startOffset="50%" text-anchor="middle">MOODY</textPath></text>
-<text font-family="Baloo Bhaijaan 2,Arial,sans-serif" font-weight="800" font-size="10.5" fill="#b62f26" letter-spacing="1.2"><textPath href="#lgb" startOffset="50%" text-anchor="middle">GOOD SWEET • GOOD MOOD</textPath></text>
+<text font-family="'Baloo Bhaijaan 2',Arial Black,sans-serif" font-weight="800" font-size="21" fill="#b62f26" letter-spacing="1.5"><textPath href="#lgt" startOffset="50%" text-anchor="middle">MOODY</textPath></text>
+<text font-family="'Baloo Bhaijaan 2',Arial,sans-serif" font-weight="800" font-size="10.5" fill="#b62f26" letter-spacing="1.2"><textPath href="#lgb" startOffset="50%" text-anchor="middle">GOOD SWEET • GOOD MOOD</textPath></text>
 <g transform="translate(100 108) scale(.8) translate(-100 -112)"><g class="cup">
  <path class="tuft" d="M101 74c-8-6 2-12-3-18 9 2 11 10 6 15" fill="#b62f26"/>
  <path d="M70 92h60l-7 62a6 6 0 0 1-6 5H83a6 6 0 0 1-6-5z" fill="#fff3de" stroke="#b62f26" stroke-width="4" stroke-linejoin="round"/>
@@ -200,7 +206,7 @@ footer b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1
  <rect x="64" y="80" width="72" height="13" rx="6.5" fill="#b62f26"/><rect x="80" y="73" width="40" height="9" rx="4.5" fill="#8f2019"/>
  <path d="M130 104c14 0 14 22 0 22" fill="none" stroke="#b62f26" stroke-width="5" stroke-linecap="round"/>
  <ellipse cx="80" cy="127" rx="5.5" ry="3.5" fill="#e59fc3"/><ellipse cx="120" cy="127" rx="5.5" ry="3.5" fill="#e59fc3"/>
- <g class="mf mf-happy"><g class="eyes"><ellipse cx="89" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><ellipse cx="111" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><circle cx="90.3" cy="116.4" r="1.3" fill="#fff"/><circle cx="112.3" cy="116.4" r="1.3" fill="#fff"/></g><path d="M92 128q8 8 16 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/></g><g class="mf mf-wink"><ellipse cx="89" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><path d="M106 119q5-6 10 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/><path d="M91 126q9 11 18 0z" fill="#b62f26" stroke="#5a1610" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 131q4 3 8 0" fill="#e59fc3"/></g><g class="mf mf-love"><path d="M89 123c-6-4-8-7-8-9.5a3.6 3.6 0 0 1 8-1.5 3.6 3.6 0 0 1 8 1.5c0 2.5-2 5.5-8 9.5z" fill="#b62f26"/><path d="M111 123c-6-4-8-7-8-9.5a3.6 3.6 0 0 1 8-1.5 3.6 3.6 0 0 1 8 1.5c0 2.5-2 5.5-8 9.5z" fill="#b62f26"/><path d="M91 127q9 11 18 0z" fill="#b62f26" stroke="#5a1610" stroke-width="2.5" stroke-linejoin="round"/></g><g class="mf mf-sleep"><path d="M84 119q5 4 10 0M106 119q5 4 10 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/><ellipse cx="100" cy="130" rx="3" ry="3.6" fill="#5a1610"/><text x="124" y="96" font-size="13" font-weight="800" fill="#b62f26" font-family="Baloo Bhaijaan 2,sans-serif">z</text><text x="132" y="86" font-size="10" font-weight="800" fill="#b62f26" font-family="Baloo Bhaijaan 2,sans-serif">z</text></g>
+ <g class="mf mf-happy"><g class="eyes"><ellipse cx="89" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><ellipse cx="111" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><circle cx="90.3" cy="116.4" r="1.3" fill="#fff"/><circle cx="112.3" cy="116.4" r="1.3" fill="#fff"/></g><path d="M92 128q8 8 16 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/></g><g class="mf mf-wink"><ellipse cx="89" cy="118" rx="3.6" ry="4.8" fill="#5a1610"/><path d="M106 119q5-6 10 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/><path d="M91 126q9 11 18 0z" fill="#b62f26" stroke="#5a1610" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 131q4 3 8 0" fill="#e59fc3"/></g><g class="mf mf-love"><path d="M89 123c-6-4-8-7-8-9.5a3.6 3.6 0 0 1 8-1.5 3.6 3.6 0 0 1 8 1.5c0 2.5-2 5.5-8 9.5z" fill="#b62f26"/><path d="M111 123c-6-4-8-7-8-9.5a3.6 3.6 0 0 1 8-1.5 3.6 3.6 0 0 1 8 1.5c0 2.5-2 5.5-8 9.5z" fill="#b62f26"/><path d="M91 127q9 11 18 0z" fill="#b62f26" stroke="#5a1610" stroke-width="2.5" stroke-linejoin="round"/></g><g class="mf mf-sleep"><path d="M84 119q5 4 10 0M106 119q5 4 10 0" fill="none" stroke="#5a1610" stroke-width="3" stroke-linecap="round"/><ellipse cx="100" cy="130" rx="3" ry="3.6" fill="#5a1610"/><text x="124" y="96" font-size="13" font-weight="800" fill="#b62f26" font-family="'Baloo Bhaijaan 2',sans-serif">z</text><text x="132" y="86" font-size="10" font-weight="800" fill="#b62f26" font-family="'Baloo Bhaijaan 2',sans-serif">z</text></g>
 </g></g></svg><span class="bub" id="bub" aria-live="polite"></span></div>
   <h1 id="shopName"></h1>
   <p id="tagline" hidden></p>
@@ -210,6 +216,7 @@ footer b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1
 
 <nav aria-label="أقسام المنيو"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap"><div class="card" id="menu"></div></main>
+<div class="wrap"><img class="pack" src="img/packaging.webp" width="1300" height="535" alt="كوب وبوكس وكيس وملصق بشعار مودي" loading="lazy"></div>
 <section class="wrap contact" id="contact" hidden aria-label="تواصل معنا"></section>
 <footer class="wrap"><b id="footTitle"></b><span id="footLine"></span><p class="made">نموذج من تصميم <b style="display:inline;font-size:inherit">نرجس العمري</b> · واتساب 0556211944 · <a href="https://narjes455.github.io/" target="_blank" rel="noopener">أعمالي</a></p></footer>
 
@@ -283,11 +290,13 @@ const priceOf = k => find(k.split("|")[0]).price;
 const money = n => n+" ريال";
 const totals = () => Object.entries(cart).reduce((a,[k,q])=>({n:a.n+q,s:a.s+q*priceOf(k)}),{n:0,s:0});
 
+// صورة لكل خيار: "حار.webp|بارد.webp" بنفس ترتيب الخيارات. والصنف بدون صورة ياخذ الشعار
+const thumbOf = it => {const p=(it.img||CONFIG.logo).split("|"); return p[it.opts?Math.max(0,it.opts.indexOf(choice[it.id]||it.opts[0])):0]||p[0];};
 function renderMenu(){
   if(!MENU.length){tabs.innerHTML=""; menu.innerHTML=`<p class="empty">${menuLoaded?"المنيو فاضي حالياً.":"جاري تحميل المنيو…"}</p>`; renderQty(); return;}
   tabs.innerHTML = MENU.map((c,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${esc(c.cat)}</button>`).join("");
   menu.innerHTML = MENU.map((c,i)=>`<section id="sec${i}"><h2>${esc(c.cat)}</h2>${
-    c.items.map(it=>`<div class="item${it.status===OUT?" out":""}">${it.img?`<img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">`:""}<div class="txt"><b>${esc(it.name)}</b>${it.desc?`<span>${esc(it.desc)}</span>`:""}${
+    c.items.map(it=>`<div class="item${it.status===OUT?" out":""}"><img class="thumb" src="${esc(thumbOf(it))}" alt="" loading="lazy"><div class="txt"><b>${esc(it.name)}</b>${it.desc?`<span>${esc(it.desc)}</span>`:""}${
       it.pre&&it.status!==OUT?`<em class="tag pre">🗓 طلب مسبق ${preTxt(it.pre)}</em>`:""}${
       it.status===LOW?`<em class="tag low">${it.left?"باقي "+it.left:"ينتهي قريباً"}</em>`:it.status===OUT?`<em class="tag">نفد</em>`:""}${
       it.opts&&it.status!==OUT?`<div class="opts" data-id="${esc(it.id)}">${it.opts.map((o,j)=>`<button type="button" data-o="${esc(o)}" class="${(choice[it.id]||it.opts[0])===o?'on':''}">${esc(o)}</button>`).join("")}</div>`:""
@@ -299,7 +308,8 @@ function renderMenu(){
   menu.onclick = e=>{
     const o=e.target.closest("button[data-o]");
     if(o){const box=o.parentElement; choice[box.dataset.id]=o.dataset.o;
-      box.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===o)); renderQty(); return;}
+      box.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===o));
+      o.closest(".item").querySelector(".thumb").src=thumbOf(find(box.dataset.id)); renderQty(); return;}
     const b=e.target.closest("button[data-d]"); if(b) change(keyOf(find(b.parentElement.dataset.id)),+b.dataset.d);
   };
   renderQty();
